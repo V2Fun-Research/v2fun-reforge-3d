@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' data:; img-src data: blob:; connect-src blob: data:; worker-src blob:">
+<title>质集 · 材质资产库</title>
+<style>@@css@@</style>
+<script type="importmap">@@vendor@@</script></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s-book" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z"/></symbol>
+<symbol id="s-upload" viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 16V3m5 5-5-5-5 5"/></symbol>
+<symbol id="s-down" viewBox="0 0 24 24"><path d="M4 16v4h16v-4M12 3v12m-5-5 5 5 5-5"/></symbol>
+<symbol id="s-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></symbol>
+<symbol id="s-cube" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></symbol>
+<symbol id="s-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol>
+<symbol id="s-reset" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 1 6"/></symbol>
+<symbol id="s-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+</defs></svg>
+<header>
+<div class="brand"><svg viewBox="0 0 40 40" width="35" height="35"><path fill="#f35a32" d="m2 11 18-9 18 9-18 9z"/><path fill="#ef743a" d="m2 16 18 9 18-9v6l-18 9L2 22z"/><path fill="#272a25" d="m2 25 18 9 18-9v5l-18 9L2 30z"/></svg><b>质集</b><small>SURFACE</small></div>
+<nav><button id="browse" class="active"><svg><use href="#s-grid"/></svg>材质库</button><button id="models"><svg><use href="#s-cube"/></svg>模型匹配</button></nav>
+<div class="push"></div><span class="local"><i></i>自研参数生成 · 离线运行</span><button class="primary" id="open"><svg><use href="#s-upload"/></svg>导入 GLB</button><input type="file" id="file" hidden accept=".glb">
+</header>
+<main>
+<aside id="side"><div id="navLib"><div id="groupAll"></div><div class="tagline">材质分类</div><div id="groups"></div></div>
+<div id="navModel" hidden><div class="tagline">材质槽 <span id="counts"></span></div><div id="slots"></div></div>
+<div class="push"></div><button id="demo"><svg><use href="#s-cube"/></svg>试用材质展台<svg><use href="#s-arrow"/></svg></button>
+</aside>
+<section id="gridArea">
+<div class="bar"><h1 id="heading">全部材质</h1><span id="total"></span><div class="push"></div><label id="finder"><svg><use href="#s-search"/></svg><input type="search" id="search" placeholder="搜索材质名称、工艺…" autocomplete="off"></label></div>
+<div id="grid"></div>
+</section>
+<section id="model" hidden>
+<div class="bar modbar"><h1 id="filename">模型匹配</h1><div class="push"></div><input hidden type="file" id="guideFile" accept="image/png,image/jpeg,image/webp"><button id="guideBtn"><svg><use href="#s-upload"/></svg>导入原画</button><button id="compare">查看原版</button><button id="frame" title="复位视角"><svg><use href="#s-reset"/></svg></button></div>
+<div id="pair"><section id="guide" hidden><div class="row bold">原画取色<div class="push"></div><button id="clearGuide">移除原画</button></div><div id="refarea"><canvas id="reference" title="点击基材中间色，避开阴影和高光"></canvas></div><div id="targetLine">在原画上点选当前材质的中间色</div></section><div id="modelStage" class="stage"><div id="empty"><svg><use href="#s-cube"/></svg><h2>导入模型与参考原画</h2><p>按槽推荐基材。导入原画后，逐区取色并调整纹理和细节。</p><button class="primary" id="load">选择本地文件</button><button id="try">试用材质展台</button><p>选择内嵌贴图的 GLB 2.0 文件。数据只在本地处理。</p></div></div>
+</div><div id="actionbar"><label id="status">尚未导入</label><div class="push"></div><button id="auto">批量微调</button><button class="primary" id="export"><svg><use href="#s-down"/></svg>导出 GLB</button></div>
+</section>
+<aside id="inspector">
+<div id="libInfo">
+<div class="row"><span class="cap" id="serial"></span><div class="push"></div><button id="fav" aria-label="收藏"><svg><use href="#s-book"/></svg></button></div>
+<h2 id="title"></h2><div id="en"></div>
+<div id="ballStage" class="stage"><div id="shape"><button class="active" id="ball">球体</button><button id="flat">平铺</button></div></div>
+<div id="ballTools" class="row sub"><span>拖动旋转 · 滚轮缩放</span><div class="push"></div><button id="ballSpin" aria-pressed="false">自动旋转</button><button id="ballHome" title="视角复位" aria-label="视角复位"><svg><use href="#s-reset"/></svg></button></div>
+<div class="row sub"><span id="span"></span><div class="push"></div><span>512 × 512</span></div>
+<p id="note"></p><div class="row bold">表面参数<div class="push"></div><button id="reset"><svg><use href="#s-reset"/></svg>恢复</button></div>
+<div id="params"></div>
+<button class="wide primary" id="download"><svg><use href="#s-down"/></svg>下载 PBR 贴图</button>
+<div class="sub center">程序生成 ZIP · 底色 / ORM / 法线</div>
+</div>
+<div id="matchInfo" hidden></div>
+</aside>
+</main>
+<div id="toast" hidden role="status"></div>
+<!-- @@license@@ -->
+<script type="module">@@scripts@@</script></body></html>

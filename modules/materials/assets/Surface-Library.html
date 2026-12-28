@@ -1,0 +1,1826 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>质集 · 表面素材工坊</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;--amber:#f3c588;--ink:#131616;--line:#323737}
+body{margin:0;background:var(--ink);color:#edeee9;font:14px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1720px;margin:auto;padding:24px 3.2vw 70px}
+header,nav,.row,.actions,.modes{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row{justify-content:space-between}header{margin-bottom:22px;border-bottom:1px solid var(--line);padding-bottom:17px}
+h1,h2,p{margin:0}h1{font-size:24px;letter-spacing:1.5px}h2{font-size:21px;font-weight:600}
+.eyebrow,output{font:12px ui-monospace,Consolas,monospace;letter-spacing:1px;color:var(--amber)}.eyebrow{letter-spacing:2px;margin-bottom:5px}
+small,#hint,.info{color:#acb3ae}button,input,select{font:inherit;min-width:0;border:1px solid #3a403f;background:#222726;color:inherit;border-radius:7px;padding:9px 12px;accent-color:var(--amber)}
+button,select{cursor:pointer}button:hover,button:focus-visible{border-color:var(--amber)}
+button.on,.save{background:var(--amber);color:#221e18;border-color:var(--amber)}
+section{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(418px,1fr);gap:2.6vw;align-items:start}
+nav{gap:7px;margin-top:14px}nav button{padding:7px 13px}#search{flex:1}#groups{max-width:44%}
+.mini{font-size:12px;padding:7px 11px}#count{margin:18px 0 11px}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:11px}
+#cards button{border:1px solid var(--line);background:#1d2120;padding:0;color:inherit;overflow:hidden;text-align:left}
+#cards button:hover,#cards button.on{border-color:var(--amber)}#cards button.on{color:var(--amber);background:#342e25}
+#cards img:not([src]){opacity:0}#cards img{width:100%;height:auto;aspect-ratio:1;display:block;background:#252828;object-fit:cover}
+#cards span{display:block;padding:9px 10px;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+aside{border:1px solid var(--line);background:#191d1c;padding:18px;border-radius:14px;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;scrollbar-width:thin;min-width:0}
+#hint{margin:6px 0 12px;font-size:13px;min-height:1.6em}
+.modes{gap:4px;margin-bottom:10px}.modes button{padding:6px 8px;flex:auto;font-size:13px}
+.canvas{display:flex;justify-content:center;background:#101212;border-radius:8px;overflow:hidden}
+canvas{display:block;width:min(100%,35vh,450px);height:auto;aspect-ratio:1}
+#stage.sphere{background:radial-gradient(ellipse 36% 7% at 50% 94%,#090a0b,transparent),radial-gradient(ellipse at 50% 32%,#454c4c,#232929 64%,#161919)}
+#orbit{touch-action:none;cursor:grab;outline-offset:-2px}#orbit:active{cursor:grabbing}
+#viewTools{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:7px}
+#viewTools button{font-size:12px;padding:5px 9px}#zoomRead{font-size:11px;text-align:center;min-width:40px;letter-spacing:0}
+#gesture{font-size:12px;color:#b5bcb8;flex:auto}
+@container(max-width:385px){#gesture{flex-basis:100%}#viewTools{justify-content:space-between}}
+#detail{container-type:inline-size}
+#knobs,#special{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px}
+#knobs{margin-top:11px}label{display:flex;align-items:center;justify-content:space-between;font-size:12px;gap:7px}
+input[type=range]{margin:3px 0 7px;padding:0;width:100%;display:block;height:14px}
+#special{background:#252927;padding:11px 11px 3px;border-radius:8px;margin:8px 0 13px}
+#special .full{grid-column:1/-1}
+#seed{max-width:108px}#save{flex:1;font-weight:600}
+.actions{gap:7px;margin-bottom:8px}.actions>*{font-size:13px}
+.info{font-size:12px;margin-top:10px}#error{color:#f9a48f}
+[hidden]{display:none!important}#top{position:fixed;bottom:12px;right:14px}
+@media(max-width:930px){section{grid-template-columns:1fr}aside{grid-row:1;position:static;max-height:none}main{padding:14px}canvas{width:min(100%,320px)}#cards{grid-template-columns:repeat(auto-fill,minmax(102px,1fr))}.row{gap:5px}#groups{max-width:40%}button,input,select{padding:7px 9px}#jump{display:block!important}}
+</style>
+<main><header><div><div class="eyebrow">SURFACE STUDIO　 /　02</div><h1>质集 · 表面素材工坊</h1></div><div><div id="stat"></div><small>自研参数生成　·　切线空间 +Y　·　离线运行</small></div></header>
+<section><article id="browse"><div class="row"><input type="search" id="search" placeholder="搜索血渍、棉布、磨损、拉丝…" aria-label="搜索"><select id="groups" aria-label="素材分类"></select></div>
+<nav id="sections"></nav><div id="count" class="eyebrow"></div><div id="cards"></div></article>
+<aside id="detail"><div class="row"><div><div class="eyebrow" id="group"></div><h2 id="title"></h2></div><div><button class="mini" id="reset">重置</button> <button style="display:none" class="mini" id="jump">选素材 ↓</button></div></div>
+<p id="hint"></p><div class="modes" id="channels"></div>
+<div class="canvas sphere" id="stage"><canvas id="hero" hidden></canvas>
+<canvas id="orbit" width="448" height="448" tabindex="0" aria-label="三维材质球，拖动或方向键旋转，滚轮或加减键缩放，双击或 Home 键复位"></canvas></div>
+<div id="viewTools"><span id="gesture">拖动旋转 · 滚轮缩放</span>
+<button id="spin" aria-pressed="false">自动旋转</button><button id="home">视角复位</button>
+<button id="smaller" aria-label="缩小">−</button><output id="zoomRead">100%</output><button id="larger" aria-label="放大">＋</button></div>
+<div id="knobs"></div><div id="special"></div>
+<div class="actions"><label>种子 <input id="seed" value="41" type="number" min="0" max="2147483647"></label><button id="vary">换分布</button><select id="dim" aria-label="贴图边长"><option>256</option><option selected>512</option><option>1024</option><option>2048</option></select><button id="open">载入参数</button><input type="file" accept=".json" hidden id="local"></div>
+<div class="actions"><button class="save" id="save">导出当前通道 PNG</button><button id="recipe">保存参数 JSON</button></div>
+<div id="error" role="status"></div><div class="info" id="info"></div>
+</aside></section></main><button id="top" aria-label="回到顶部">↑</button>
+<script id="pattern-engine">
+/* Surface events. Each family has four separate geometric constructions. */
+'use strict'
+function eventCatalog(){
+ const items=[]
+ const groups=[
+ ['drops','血渍 · 落滴','单滴毛边 多滴相接 斜落拖尾 干滴深环','滴落 血滴','局部',.44,'主滴颜色最浓，边缘与卫星点保留材质透色'],
+ ['flow','血渍 · 流挂','单线凝滴 分汊流痕 多股不等长流挂 包边下渗','流挂 重力','局部',.49,'按重力和毛细通道确定流向，末端局部堆积'],
+ ['wipe','血渍 · 擦印','横向擦开 弧形抹痕 指腹拖擦 折返擦拭','擦拭 迁色','局部',.21,'浓的一端与擦净路径分离，沿受力方向断续'],
+ ['soak','血渍 · 吸附','织物浸润 线迹洇色 交织渗染 折角吸色','吸附 渗色 布面','局部',.14,'让底纹穿过渗入区，微法线只留给表面残留'],
+ ['mist','血渍 · 飞溅','扇面细溅 甩落点链 局部雾点 侧向飞点','飞溅 斑点','局部',.34,'区分落点大小和密度，主次有别'],
+ ['clot','血渍 · 干结','龟裂结痂 剥落残斑 多层干斑 磨去中心','干涸 结痂','局部',.82,'干斑分深芯、浅渗、收缩边和零散残屑'],
+ ['oil','油脂与水迹','油污擦痕 指尖油膜 润滑环 油污甩线','油迹 机油','局部',.09,'薄膜以粗糙度为主，顺接触位置控制'],
+ ['water','油脂与水迹','杯底水圈 错位双圈 水垢边界 连珠水滴','水渍 潮湿 水垢','局部',.28,'水垢与水膜应有不同的光泽'],
+ ['run','油脂与水迹','雨淋竖痕 缝口滴漏 玻璃流道 扇形冲刷','雨水 水道 冲刷','沿边',.23,'对齐重力方向，源头落在真正的开口'],
+ ['mud','沉积与侵蚀','下沿泥斑 溅泥团块 嵌泥裂缝 泥浆龟裂','泥浆 泥块','局部',1,'厚处需调整介质，边缘保留破碎感'],
+ ['rust','沉积与侵蚀','锈蚀簇 钉头锈晕 锈水拖线 边缘锈皮','锈蚀 氧化','局部',.82,'从涂层破口和积水起始，保留完好的底层'],
+ ['salt','沉积与侵蚀','盐析晶点 多重潮线 粉化浮边 斑驳结霜','泛白 盐析 风化','局部',.63,'成因决定沉积边界，检查颗粒尺寸'],
+ ['dust','沉积与侵蚀','斜向风积 角落压尘 掸扫残留 凹槽粉尘','积灰 落尘','沿边',.13,'与可达性和擦扫遮罩相交，密闭区不自动积尘'],
+ ['burn','沉积与侵蚀','烟熏羽流 炭化裂边 火星散点 灼环','烧灼 烟熏','局部',.35,'仅按原画热损伤范围加色，焦痕不能作阴影'],
+ ['scuff','使用痕迹','鞋跟弧擦 交叉擦花 宽窄擦带 折线擦痕','擦伤 摩擦','局部',-.45,'方向跟随运动轨迹，局部压亮或磨粗'],
+ ['score','使用痕迹','扇状刀痕 并列细划 碎裂划线 单道深槽','深划 刮痕 刻痕','局部',-.84,'沟芯与翻起边缘分开，控制最大深度'],
+ ['wear','使用痕迹','包角掉色 斑点磕边 断续磨边 双唇擦亮','磨边 掉漆','沿边',-.38,'对齐真实凸缘，再判断是否磨穿'],
+ ['chip','使用痕迹','层片剥漆 鳞状破损 崩口碎块 外圈起泡','剥落 漆膜 起泡','局部',-.76,'确认涂层和基底的材质后调整金属度'],
+ ['impact','使用痕迹','放射裂纹 网裂中心 星状磕痕 凹坑碎屑','磕碰 凹坑','局部',-1,'中心压痕与向外衰减的碎裂分开表现'],
+ ['fold','软体压痕','牵拉扇褶 束口褶线 交叉压褶 叠压波折','褶皱 牵拉','局部',.83,'沿受力布置次级压褶，轮廓由几何表达'],
+ ['ink','涂绘与印记','缺墨滚涂 干刷飞白 尖锋收笔 交叉笔触','笔触 油墨','局部',.17,'按笔势显示底材，避开受保护标识'],
+ ['paint','涂绘与印记','厚涂堆脊 喷涂溢边 漆层流坠 遮蔽撕边','涂装 喷涂','沿边',.56,'按遮蔽边界与涂层厚度处理'],
+ ['print','涂绘与印记','双色网点 线状网屏 错版半调 碎边印泥','网点 褪色','面内',.12,'限制在已有印刷区，近看再分辨网点'],
+ ['glue','涂绘与印记','方贴胶痕 圆签残胶 封条撕痕 胶珠挤出','残胶 胶带','局部',.32,'先确定贴附范围，底色保留局部残胶'],
+ ['sand','颗粒与残留','碎砂散布 冲积细沙 足迹压砂 扫帚细路','尘沙 颗粒','局部',.63,'用接触路径区分散落与压实'],
+ ['flake','颗粒与残留','粉屑团块 金属碎屑 碎箔散点 毛絮缠结','残屑 碎片','面内',.78,'零散成组，保留大片空白'],
+ ['moss','颗粒与残留','苔斑绒边 裂缝青苔 岩面地衣 沿边霉菌','霉菌 苔藓','局部',.84,'依据水分与材质判断位置，保持物体原有轮廓'],
+ ['press','软体压痕','扣件挤压 弹带勒痕 缝孔压陷 环形压痕','压陷 勒痕','沿边',-.74,'由真实接触范围限定，不复制 AO 灰度']
+ ]
+ for(let [kind,group,names,tags,mode,relief,rule] of groups) names.split(' ').forEach((name,j)=>{
+ const blood=group.startsWith('血渍')
+ items.push({id:'fx-'+kind+'-'+(j+1),name,group,tags:[...tags.split(' '),...(blood?['血渍','血迹','blood']:[])],mode,relief,rule,blood,
+ fn:({rand,noise,vor,cl,smooth,edge,line,bell,wave,frac,D,F,k})=>{
+ const {sin,cos,atan2,hypot,abs,max,min,pow,floor,sqrt}=Math,pi=Math.PI,b=bell
+ const spots=(x,y,scale,cut=.66)=>{let i=floor(x*scale),l=floor(y*scale),m=rand(i,l)
+ if(m<cut)return 0
+ let a=frac(x*scale)-.22-.56*rand(i,l,6),c=frac(y*scale)-.22-.56*rand(i,l,3)
+ return b(hypot(a,c)/(.06+.19*rand(i,l,9)))*(.62+.38*m)}
+ const arc=(d,v,w)=>b((d-v)/w)
+ return (x,y)=>{
+ const X=x*D,Y=y*D,r=hypot(x,y),t=atan2(y,x),n=noise(X*7,Y*7,1),m=noise(X*27,Y*27,9),g=noise(X*108,Y*108,6)
+ const q=.048*(n-.5)+.019*(m-.5)+.008*(g-.5),u=x+q,v=y+q,R=r+q,
+ f=.48*n+.33*m+.19*g,z=.58+.25*m+.17*g,thread=noise(X*6,Y*129),salt=spots(X,Y,23),
+ w=.018*F,halo=(d,a)=>1-smooth(.5+(d-a)/w),blob=(d,a)=>cl(.88*halo(d,a)+.11*b(d/Math.max(.00001,a*1.25))+.12*arc(d,a,.016)),stripe=(d,a)=>b(d/a),drop=(ix,iy,sz)=>blob(hypot(u-ix,v-iy),sz),
+ tail=(xx,yy,len,wd)=>max(stripe(xx+.009*sin(27*y),wd*(1.1-.41*yy))*halo(abs(yy-len*.5),len*.5),blob(hypot(xx,yy-len),wd*1.87))
+ let h=0
+ switch(kind){
+ case 'drops':{
+ let d=R+(.013*sin(15*t+3*n)+.009*cos(21*t))*D
+ h=j===0?max(blob(d+.012*(g-.5),.149),salt*b(r/.32)):j===1?max(blob(hypot(u+.117,v+.061)+q*1.8,.083),blob(hypot(u-.054,v-.03)+q*1.7,.127),.81*drop(.21,.16,.029),.71*drop(-.21,.138,.042),salt*.84*b(r/.31)):j===2?max(drop(-.15,.03,.125),blob(hypot(.37*u,v+.12*x),.08-.1*x),.84*drop(.294,-.028,.041)):max(.44*blob(R,.226),arc(R,.21,.022),.79*arc(R,.172,.008)*m)
+ break}
+ case 'flow':
+ h=j===0?max(drop(0,-.26,.1),tail(u,y+.26,.56,.026)):j===1?max(tail(u+.06,y+.33,.60,.022),tail(u-.52*y-.02,y+.127,.33,.014),.77*drop(-.06,-.3,.078)):j===2?max(...[-.26,-.119,0,.054,.25].map((a,i)=>tail(u-a,v+.3,.2+.46*rand(i,5),.013+.016*rand(i,8)))):max(halo(abs(v+.214),.037)*b(x/.42),tail(u+.12,v+.21,.47,.029),tail(u-.16,v+.21,.235,.02),.71*b((v+.19)/.113)*b(x/.35)*thread)
+ break
+ case 'wipe':{
+ const drag=(a,c,d)=>b(c/d)*(.48+.52*noise(a*5,c*97*D))*(.24+.76*halo(abs(a+.12),.293+.17*thread))*b(a/.41)
+ h=j===0?drag(u,v+.065*sin(7*x),.112)*(.4+.6*thread):j===1?drag(u,v+.99*x*x-.066,.08):j===2?max(...[-.14,-.04,.071,.162].map((a,i)=>max(drag(x-.052*i,v-a+.054*x,.038),drop(-.32+.049*i,a,.037)))):max(drag(u,v+.27*x-.05,.063),drag(-u,v-.29*x+.055,.078))
+ break}
+ case 'soak':{
+ const bleed0=noise(5*X+5.1,6*Y-8.6,12),bleed1=noise(13*X+3.73,13*Y+4.1,49)
+ const weave=noise(103*X,6*Y,21)
+ const irregular=.16*(bleed0-.5)+.095*(bleed1-.5)+.63*q+.023*(thread+weave-1)+.017*(g-.5)
+ const d0=min(hypot(x*1.19,y+.012)-.17,hypot(x+.137,y+.078)-.094,hypot(x-.108,y-.113)-.126,hypot(x+.048,y-.189)-.077,hypot(x-.169,y+.121)-.065)+irregular
+ const rim=1-edge(d0+.017*(g-.5),.012,.066),center=1-edge(d0+.016*(m-.5),-.052,.049),fray=halo(d0+.077*(weave+thread-1),.021)
+ h=j===0?max(.113*fray+.434*rim*(.72+.28*thread)+.51*center*(.56+.33*n+.11*bleed1)+.145*g*rim,.87*salt*b(r/.39)):j===1?b((y+2*q)/.129)*(.47+.34*line(X*11,.25)+.28*thread):j===2?max(b(y/.049)*b(x/.385),b(x/.072)*b(y/.39),blob(r+q*3,.17)*(.4+.6*thread)):b((abs(u+.19)+abs(v-.23))/.38)*(.4+.6*edge(f,.43,.16))
+ break
+ }
+ case 'mist':
+ h=j===0?max(drop(-.29,.0,.053),max(spots(X,Y,34,.52),spots(X*1.2,Y*1.7,13,.63))*halo(abs(y)+q*3,.165+.44*x)*b((x+.09)/.45)):j===1?max(salt*.55,spots(X,Y,14,.11)*b((y+1.46*x*x-.13)/.085),drop(.06,.12,.035)):j===2?max(spots(X,Y,58,.25),spots(X,Y,18,.77))*b(r/.28):max(spots(X*1.4,Y*3,9,.37)*b((y+.29*x)/.23),salt*.5)
+ break
+ case 'clot':{
+ let d=vor(X*14,Y*14)[1]
+ h=j===0?blob(R,.219)*edge(d,.047,.049)*z:j===1?blob(r+q*3,.228)*edge(f+.12*g,.49,.17):j===2?max(.39*drop(-.107,.078,.218),.65*drop(.017,-.103,.244),drop(.147,.09,.135)):blob(R,.252)*max(.095,edge(R+.2*f,.301,.077))
+ break}
+ case 'oil':h=[thread*b(v/.083)*b(u/.46),blob(hypot(u,v*.76),.16)*(.4+.6*line(R*42,.18)),arc(R,.252,.034)*z,arc(R,.236,.115)*edge(noise(t*57,R*3),.61,.13)][j];break
+ case 'water':h=[arc(R,.278,.014)*z,max(arc(R,.21,.011),arc(hypot(u-.121,v-.086),.193,.022)),b((v+.068*sin(12*x))/.036)*g,max(spots(X,Y,8,.18),spots(X,Y,21,.63))][j];break
+ case 'run':{
+ let a=noise(X*44,Y*2),c=noise(X*14,Y*3)
+ h=[edge(a,.61,.21)*c,tail(u-.048,y+.32,.61,.032)*z+b((v+.33)/.067)*c,b((x+.034*sin(y*15)+q)/.12)*(.3+.7*a),b(x/(.25+.39*y))*noise(X*68/(y+.72),Y*6)][j];break}
+ case 'mud':h=[edge(v+.32*f,.37,.12),max(.67*salt,drop(.13,-.019,.184)*z,drop(-.13,.147,.083)),edge(.077,vor(X*5,Y*5)[1],.11)*z,edge(vor(X*9,Y*9)[1],.084,.05)*edge(f,.4,.11)*z][j];break
+ case 'rust':h=[edge(f,.55,.095)*z,arc(r+q*3,.162,.07)*z,max(arc(R,.116,.036),b((x+q)/.08)*b((y-.23)/.19)*thread),edge(.116+q*3,abs(v),.06)*edge(m+.4*n,.59,.18)][j];break
+ case 'salt':h=[spots(X,Y,35,.3)*edge(n,.37,.13),line(11*(r+q*2),.12)*b(R/.33)*z,b((v-.05*sin(12*x))/.112)*(.17+.83*g),edge(f+.18*wave(t*16),.67,.15)*b(y/.4)][j];break
+ case 'dust':h=[noise(5*X,34*(Y+.54*X))*b(v/.27),b(max(abs(u+.28),abs(v-.27))/.183)*z,max(0,f-.56*line((Y+.52*x*x)*13,.29)),line((Y+q*.37)*4,.14)*f][j];break
+ case 'burn':h=[b((x+.13*sin(y*7)+q*4)/(.27-.37*y))*b((y-.14)/.45)*f,edge(f+.09*g,.47,.09)*b((y+3*q)/.15),spots(X,Y,21,.65)*b(r/.4)+.46*b(R/.13),arc(R,.27,.051)*(.3+.7*m)][j];break
+ case 'scuff':h=[arc(R,.36,.039)*b((t-1.9)/.7)*g,max(line((Y+X)*11,.096),line((Y-.62*X)*18,.12))*b(r/.31),max(b((v-.105)/.009),b((v+.021)/.08)*thread)*b(x/.39),b((v-.8*abs(x)+.176)/.026)*z][j];break
+ case 'score':h=[line((t+.17*r)*4.1*D,.095)*b((r-.223)/.115)*z,line((Y+.27*X)*23,.102)*b(r/.235)*z,b((v+.133*sin(8*x))/.014)*edge(m,.48,.13),b((y+.42*x+.2*x*x+.19*q)/.008)*b(x/.35)][j];break
+ case 'wear':h=[arc(max(abs(u),abs(v)),.28,.047)*b((x+.27)/.2)*b((y+.27)/.24),b((v+.19)/.1)*max(salt,spots(X,Y,15,.43)),b((y+q)/.023)*edge(f,.49,.19),max(b((v-.051)/.019),b((v+.051)/.017))*z][j];break
+ case 'chip':{
+ const [a,c]=vor((X+q)*9,Y*19)
+ h=[edge(a+.18*n,.45,.078)*(.51+.49*thread)*edge(noise(6*X,13*Y),.41,.15),edge(.107,c,.095)*edge(n,.5,.094),edge(.213+q*2,r,.05)*(.41+.59*edge(c,.05,.039)),arc(a,.272,.091)*edge(n,.55,.2)][j];break}
+ case 'impact':{
+ let sp=arc(R,.20,.016)
+ h=[line((t+.098*m)*2.56*D,.057)*b(R/.262),b(r/.208)*b(vor(X*19,Y*19)[1]/.06),blob(R-.067*wave(t*1.43),.075),max(drop(0,0,.097),salt*arc(r,.23,.14),.45*sp)][j];break}
+ case 'fold':h=[line(5*(t+.3*r+q)*D,.16)*b((r-.168)/.23),line((x+q)*12*D+y*.64,.26)*b(y/.235),max(b((v+.57*u)/.049),b((u-.42*v)/.033))*b(r/.334),line((y+.095*cos(6*u)+q)*5*D,.25)*z][j];break
+ case 'ink':h=[halo(abs(y),.18)*edge(f+.33*thread,.51,.12),b(v/.17)*edge(thread,.63,.12),b((v+.078*sin(7*x))/(.102-.19*x))*b(x/.41)*z,max(thread*b(y/.137),noise(X*80,Y*7)*b(u/.156))*b(r/.33)][j];break
+ case 'paint':h=[wave(v*26)*halo(abs(v),.174)*(.34+.66*thread),edge(v+g*.13,.13,.32),max(edge(v,-.275,.039)*halo(v,-.143),tail(u+.16,y+.18,.44,.048),tail(u-.093,y+.19,.332,.025)),edge(v+q*4+.09*thread,0,.027)][j];break
+ case 'print':h=[wave(X*32)*wave(Y*32),line(Y*37+.28*wave(X*5),.17)*z,cl(wave(23*(X+Y))*wave(19*(Y-X))+.54*wave(16*Y)*wave(20*X)),halo(max(abs(u),abs(v)),.27)*edge(g+.5*n,.41,.27)][j];break
+ case 'glue':h=[arc(max(abs(u),abs(1.3*v)),.26,.065)*f,blob(R,.243)*edge(f,.48,.17),b((v+.17*x+.044*sin(21*x))/.148)*edge(thread+.33*m,.55,.11)*halo(abs(u),.27+.07*g),b((y+.034*sin(x*18)+q)/.038)*z][j];break
+ case 'sand':h=[salt,edge(g+.25*wave(12*(Y+q)),.64,.14),blob(hypot(u*1.5,v),.318)*line(Y*12+abs(X)*4,.25)*z,line(27*(Y+x*x*.17),.15)*edge(f,.43,.13)][j];break
+ case 'flake':h=[edge(m+.28*g,.81,.13),spots(6*X,Y,13,.43),edge(.29,abs(frac(X*22)-.5)+abs(frac(Y*22)-.5),.096)*edge(n,.53,.13),line(Y*29+2*noise(X*9,Y*4),.11)*m][j];break
+ case 'moss':h=[blob(hypot(x+.22,y*.87)+q*6,.223)*(.16+.84*g),b(vor(X*3,Y*4)[1]/.125)*f,edge(noise(4*X+3,8*Y+7)+.35*f,.75,.14)*(.44+.56*wave(g*2.2))*edge(vor(38*X,41*Y)[1],.077,.051),b((v+q*3)/.14)*max(salt,edge(g,.67,.14))][j];break
+ case 'press':h=[b(max(abs(u*1.31),abs(v))/.161),b((v+.03*sin(8*x))/.077),line(X*13,.241)*b((y+q*.4)/.028),b((r-.17)/.039)*z][j];break
+ }
+ return cl(h)
+ }
+ }})
+ })
+ return items
+}
+if(typeof module!=='undefined')module.exports=eventCatalog
+
+;
+/* Thread, cloth and leather masks. Coordinates follow the grain of the panel.
+   Edge patterns repeat in x, leaving the width of the binding independent. */
+function fiberCatalog(){
+ const items=[], {abs:a,min,max,floor,round,sin,cos,sqrt,exp,PI,atan2}=Math
+ const tau=PI*2, sq=t=>t*t, r=(x,y)=>sqrt(x*x+y*y), c=t=>t-round(t)
+ const mod=(t,n)=>t-n*floor(t/n), tri=t=>1-4*a(c(t)), sign=t=>t<0?-1:1
+ const diam=(x,y)=>a(x)+a(y), box=(x,y)=>max(a(x),a(y)), polar=(x,y)=>atan2(y,x)/tau
+
+ function seg(x,y,x0,y0,x1,y1){
+  const u=x1-x0,v=y1-y0,t=min(1,max(0,((x-x0)*u+(y-y0)*v)/(u*u+v*v)))
+  return r(x-x0-t*u,y-y0-t*v)
+ }
+ let group,mode
+ function add(id,name,tags,relief,rule,n,m,make){
+  const modeAtCreation=mode
+  items.push({id:'fib-'+id,name,group,mode,tags:tags.split(' '),rule,relief,fn:E=>{
+   const {cl,edge,bell,noise,D,F,rand}=E, softness=.48+.52*F
+   const b=(d,w)=>bell(d/(w*softness)), fill=(d,w)=>1-edge(d,w,w*.36)
+   const band=(x,w)=>fill(a(c(x)),w), thread=(x,w)=>b(c(x),w)
+   const f=make({...E,b,fill,band,thread})
+   const dx=n*(modeAtCreation==='局部'?D**.28:D)
+   const dy=m*(modeAtCreation==='面内'?D:modeAtCreation==='局部'?D**.28:1)
+   const ox=rand(9,3)*13,oy=rand(4,5)*17
+   return (x,y)=>{
+    const v=cl(f(x*dx,y*dy))
+    if(v<=0)return 0
+    return cl(v*(.95+.1*noise(x*73+ox,y*75+oy,41)))
+   }
+  }})
+ }
+ // A weave plan chooses the yarn crossing over its neighbour at each pick.
+ group='机织组织';mode='面内'
+ function draft(id,name,tags,rule,n,m,warp,wx,wy){
+  add(id,name,tags,.42,rule,n,m,({b,wave})=>(x,y)=>{
+   const i=round(x),j=round(y),up=warp(i,j)
+   const h=b(c(x),wx),v=b(c(y),wy)
+   return up?max(h*(.82+.18*wave(y)),.43*v*(1-h)):max(v*(.82+.18*wave(x)),.43*h*(1-v))
+  })
+ }
+ draft('oxford','牛津方平纹','衬衣 双股 经纬','每两根合股，交点保留细缝。',20,16,(i,j)=>(floor(i/2)+floor(j/2))&1,.32,.32)
+ draft('rep','横棱府绸','棉织 横向罗纹 细经粗纬','顺布边排细经纱，横棱按纬向校准。',27,12,(i,j)=>(i+floor(j/2))&1,.23,.47)
+ draft('satin','五枚经缎','缎面 浮长 丝绸','浮线沿经向延伸，降低法线强度。',20,20,(i,j)=>mod(i+2*j,5)!==0,.39,.22)
+ draft('broken','破斜纹','牛仔 错位斜纹 粗纺','斜纹每四列断开，沿裁片统一错位方向。',24,18,(i,j)=>mod(j+[0,1,2,3,1,0,3,2][mod(i,8)],4)<2,.36,.22)
+ draft('point','菱形斜纹','菱格 提花 织锦','让斜线在菱角回折，四角保持相同相位。',24,24,(i,j)=>a(mod(i,8)-4)+a(mod(j,8)-4)<4,.25,.4)
+ add('leno','绞纱纱罗','纱窗 透孔 纱巾',.5,'绞经绕过纬纱，透明度另按孔隙制作。',10,14,({b,thread})=>(x,y)=>{
+  const u=c(x),d=.27*sin(PI*y)
+  return max(b(u-d,.081),.82*b(u+d,.081),.63*thread(y,.13))
+ })
+ add('pique','珠地网眼','运动衫 凸粒 网眼布',.55,'小孔按行交错，小于一个纹素时减弱孔边。',15,13,({b,wave})=>(x,y)=>{
+  const u=c(x+round(y)/2),v=c(y)
+  return b(r(u,v*1.23)-.31,.145)*(.66+.34*wave(x*2+y))
+ })
+ add('waffle','蜂巢华夫格','浴巾 凹格 蜂巢织物',.68,'保留方格凹心，外框沿布边走向排列。',6,6,({b,wave})=>(x,y)=>{
+  const u=a(c(x)),v=a(c(y)),h=max(u,v)
+  return (.8*b(h-.42,.105)+.32*b(h-.24,.079))*(.7+.3*wave(7*min(u,v)))
+ })
+ add('seersucker','泡泡纱条','皱布 夏装 褶泡',.74,'平条与起皱条交替，皱幅随经纱张力变化。',5,12,({noise,wave,band})=>(x,y)=>{
+  const t=band(x+.024*sin(y*3),.29)
+  return t*wave(y+noise(x*4,y*.8))*.83+.17*wave(x*8)
+ })
+ add('ripstop','防撕裂加筋格','帐篷 尼龙 加固线',.34,'粗筋成对铺设，格内底纱减弱。',5,5,({b,wave})=>(x,y)=>{
+  const u=a(c(x)),v=a(c(y))
+  return max(.23*wave(x*6)*wave(y*6),b(u-.057,.036),b(v-.057,.036)*.9)
+ })
+
+ group='针织线圈'
+ const knit=(u,v,b)=>b(a(c(u))-.2-.15*tri(v),.108)
+ add('jersey','平针正面','针织衫 线圈 正针',.66,'针脚尖端同向，按成衣下摆校准。',12,12,({b,wave})=>(x,y)=>{
+  const u=a(c(x))
+  return b(c(y-1.15*u),.143)*(.7+.3*wave(x))
+ })
+ add('purl','反针横结','毛线 反面 珠针',.66,'横向弧结相扣，避免当作独立珠粒。',11,13,({b})=>(x,y)=>{
+  const u=c(x+round(y)*.5),v=c(y)
+  return b(v-.17+1.7*u*u,.158)*b(u,.46)
+ })
+ add('rib','双罗纹袖口','领口 弹力 罗纹',.7,'两列正针形成凸棱，伸缩方向横跨棱线。',16,12,({b,wave})=>(x,y)=>{
+  const h=wave((x-.5)/4)
+  return .32*h+(.22+.5*h)*b(c(y-1.1*a(c(x))),.17)
+ })
+ add('moss','桂花针','米粒针 正反交替 毛衣',.8,'正反针错开一列，保留颗粒间小凹口。',12,12,({b})=>(x,y)=>{
+  const u=c(x),v=c(y)
+  return (round(x)+round(y))&1?b(v+.1-1.1*a(u),.14):b(r(u*.76,v*1.35)-.21,.16)
+ })
+ add('cable-knit','交叉麻花针','绞花 毛衣 粗针',1,'交叉处按上下股遮挡，外侧留反针底。',3,3,({b,wave})=>(x,y)=>{
+  const u=c(x),d=.22*sin(tau*y),s=sign(cos(tau*y))
+  return max(b(u-s*d,.142)*(.68+.32*wave(y*7-3*a(u-s*d))),.59*b(u+s*d,.14),.28*b(u,.5)*wave(y*9))
+ })
+ add('netknit','漏针花孔','镂空 针织披肩 网针',.7,'用左右并针围住叶片形花孔。',6,5,({b,wave})=>(x,y)=>{
+  const u=a(c(x+round(y)*.5)),v=c(y)
+  return max(b(u-.35*sq(cos(PI*v)),.094)*(.73+.27*wave(y*6)),.39*knit(x*3,y*4,b)*b(u-.48,.15))
+ })
+ add('brioche','元宝针','双面针 厚针围巾 蓬松',.88,'拉长的针圈内保留细股，列间错半针。',9,7,({b})=>(x,y)=>{
+  const u=c(x),v=c(y+.5*round(x))
+  return max(b(r(u,v*.72)-.292,.105),.53*b(u,.12)*b(v,.33))
+ })
+ add('crochet','钩针扇贝花','钩花 罩衫 花簇',.78,'扇根收束，扇弧与上一行花簇相接。',5,6,({b,wave})=>(x,y)=>{
+  const u=c(x+round(y)*.5),v=c(y)-.39,h=r(u,.68*v)
+  return max(b(h-.51,.085),b(h-.32,.24)*wave(15*polar(u,v)))
+ })
+ add('bobble','爆米花针','立体球 毛线球 绒结',1.1,'球结错行分布，球面保留并股纹。',5,6,({b,wave})=>(x,y)=>{
+  const u=c(x+.5*round(y)),v=c(y)
+  return max(b(r(u,v),.29)*(.75+.25*wave(4*u+v*v)),.37*knit(x*3,y*2,b))
+ })
+ add('chevron-knit','波浪镂空针','波形下摆 花边针 织片',.73,'波峰加针，在波谷集中减针。',3,7,({b,thread,wave})=>(x,y)=>{
+  const v=y+.46*cos(tau*x)
+  return max(.91*thread(v,.14),.58*knit(x*7,v*2,b)*(1-wave(v)))
+ })
+
+ group='绒面与散纤'
+ add('terry','毛巾卷圈','毛圈布 浴巾 绒圈',.68,'线圈随绒向略偏斜，圈心留空。',17,15,({rand,b})=>(x,y)=>{
+  const i=round(x),j=round(y),v=c(y)+.13*(rand(i,j)-.5)
+  return b(r(c(x)+v*(rand(i,j,2)-.5),.8*v)-.255,.11)
+ })
+ add('corduroy','灯芯绒沟','条绒 植绒 裤料',.78,'绒条连续，沟底短毛密度低。',12,1,({b,noise})=>(x,y)=>
+  b(c(x)+.05*(noise(x,y*13)-.5),.3)*(.51+.6*noise(6*x,y*107)))
+ add('felt','毡化纤维','羊毛毡 毡帽 压绒',.27,'多方向纤维交错，避免形成规则经纬。',1,1,({noise,edge})=>(x,y)=>
+  edge(max(noise(9*x,63*y),noise(9*y,63*x,4),noise(7*(x+y),62*(x-y),2)),.705,.37))
+ add('boucle','圈圈纱结','泰迪绒 花式纱 外套',.62,'不规则绒团以卷曲细股相连。',13,13,({vor,b,noise})=>(x,y)=>{
+  const [d,e]=vor(x,y)
+  return max(b(d-.24-.094*noise(6*x,6*y),.089),.47*b(e,.12))
+ })
+ add('flock','短绒倒伏斑','植绒 沙发 倒毛',.25,'顺手扫过的方向分组改变粗糙度。',1,1,({noise,edge})=>(x,y)=>{
+  const n=noise(x*6,y*4)
+  return edge(n+.32*noise(71*x+7*n,y*11),.62,.44)
+ })
+ add('shetland','长毛束尖','长绒 仿毛皮 毛束',.64,'沿重力方向梳毛，束尖收细。',21,7,({rand,edge,b})=>(x,y)=>{
+  const i=round(x),v=mod(y+rand(i,0),1),u=c(x)-.19*v*sin(i*74+y)
+  return b(u,.45-.34*v)*edge(v,.08,.18)*(1-edge(v,.89,.22))
+ })
+ add('tweed','粗花呢彩结','呢料 粗纺 彩点',.34,'彩纱短节叠在混纺底上，结点稀疏。',18,22,({rand,b,wave})=>(x,y)=>{
+  const v=c(y+round(x)*.5)
+  return max(.31*wave(x*.5+y)*wave(y*1.4),rand(round(x),round(y+round(x)*.5))<.24?b(r(c(x),v+.46*c(x)),.274):0)
+ })
+ add('wisp','拉丝绒梢','刷毛 毛毯 毛羽',.36,'弯曲毛束保留长短变化，避免画死高光。',1,1,({noise,edge})=>(x,y)=>{
+  const u=x+.083*noise(4*x,5*y)
+  return edge(noise(87*u,y*4)+.17*noise(185*u,12*y),.593,.34)
+ })
+ add('tuft','簇绒割圈','地毯 地垫 割绒',.74,'束根排成行，顶部向外散开。',11,12,({b,rand,wave})=>(x,y)=>{
+  const u=c(x),v=c(y),d=r(u,v)
+  return b(d-.29,.2)*(.44+.56*wave(7*polar(u,v)+rand(round(x),round(y))+d))
+ })
+ add('pilling','起球绒粒','毛球 摩擦起球 滚毛',.58,'只在接触摩擦区叠加，保留大小不同的毛球。',14,14,({vor,b,noise})=>(x,y)=>{
+  const [d]=vor(x,y),w=noise(3*x,3*y)
+  return b(d,.06+.22*w)*(.67+.4*noise(7*x,7*y))
+ })
+
+ group='皮革压纹'
+ add('gator','鳄腹方鳞','鳄鱼皮 箱包 压花',.73,'腹鳞宽扁，鳞列在弯折区收窄。',5,8,({b,noise})=>(x,y)=>{
+  const v=y+.14*noise(x*2,y*3),u=x+.42*round(v)+.15*noise(x,y*4)
+  return b(box(c(u),c(v))**4,.049)*(.69+.33*noise(7*x,9*y))
+ })
+ add('python','蟒皮覆鳞','蛇纹 鳞片 蛇皮',.64,'鳞尖沿皮张纵向，鳞根相互遮叠。',11,10,({wave,edge})=>(x,y)=>{
+  const u=c(x+.5*round(y)),v=c(y)
+  return (1-edge(v+a(u)*1.49,.44,.18))*(.34+.66*wave(u))*(.83+.31*v)
+ })
+ add('quill','鸵鸟毛孔','毛根凸点 鸵鸟皮 皮包',.65,'保留毛根突起与偏心小孔。',8,8,({b,rand})=>(x,y)=>{
+  const i=round(x),j=round(y),u=c(x)+.28*(rand(i,j)-.5),v=c(y)+.27*(rand(i,j,4)-.5)
+  return b(r(u,v),.23)*(1-b(r(u-.043,v+.053),.077))
+ })
+ add('ray','珍珠鱼皮','魟鱼皮 珠粒皮 鲨革',.62,'中脊附近的珠粒较大，两侧收细。',18,18,({vor,b})=>(x,y)=>{
+  const [d,e]=vor(x*(1-.35*b(x,3)),y)
+  return b(d,.4)*(1-b(e,.07))
+ })
+ add('saffiano','十字压花革','交叉纹 包袋 压印',.37,'两组斜压线相交，交叉点轻微错开。',14,12,({thread,wave})=>(x,y)=>max(thread(x+y,.13),(.54+.31*wave(x))*thread(x-y,.16)))
+ add('epi','水波压纹革','波纹皮 箱包 压纹',.42,'长波水平连续，短压线在波谷断开。',6,21,({noise,thread,edge})=>(x,y)=>{
+  const v=y+.98*noise(x,y*.4)
+  return max(thread(v,.2),.61*thread(v*2,.23)*edge(noise(x*4,y),.52,.13))
+ })
+ add('nappa','细褶软羊皮','纳帕革 软革 皱褶',-.32,'仅保留浅细褶，减少大面积深沟。',9,14,({vor,b,noise})=>(x,y)=>{
+  const u=x+.37*noise(x*2,y*2),v=y+.2*sin(x*4)
+  return max(b(vor(u,v)[1],.088),.36*b(vor(2*u,3*v)[1],.095))
+ })
+ add('crease','折弯皮褶','鞋面 褶线 反复弯折',-.47,'褶弧横跨鞋面弯折区，两端淡出。',1,1,({b,thread,noise})=>(x,y)=>b(r(x,y*1.55),.35)*thread(15*(y+.67*x*x)+.69*noise(7*x,11*y),.11))
+ add('brogue','燕尾雕孔','布洛克 皮鞋 鞋面孔',-.85,'成对小孔夹在主孔之间，沿拼接走向铺排。',5,6,({fill})=>(x,y)=>max(fill(r(c(x),c(y)),.173),fill(r(c(x+.5),a(c(y))-.116),.079)))
+ add('tooling','花瓣压皮','皮雕 压花 皮具',-.69,'花瓣轮廓压入皮面，花心单独收口。',4,4,({b})=>(x,y)=>{
+  const u=c(x+.5*round(y)),v=c(y),d=r(u,v)
+  return max(b(d-.27-.119*cos(6*atan2(v,u)),.04),b(d-.085,.039))
+ })
+
+ group='绗缝软包'
+ add('chester','菱格拉扣','沙发 拉点 菱形软包',-.94,'扣点处褶线收拢，格心保持饱满。',3,3,({b,thread})=>(x,y)=>{
+  const u=c(x+y),v=c(x-y),d=r(u,v)
+  return max(b(d,.12),.65*b(min(a(u),a(v)),.054),b(d,.33)*thread(8*polar(u,v),.127))
+ })
+ add('puff','方格棉包','棉被 棉服 鼓包',1.07,'四周收紧，中间填充量最高。',4,5,({wave,F})=>(x,y)=>(wave(x)*wave(y))**(.32/(.5+.5*F)))
+ add('channel','羽绒分仓','羽绒服 横向绗线 充绒',.93,'分仓沿横向走线，两侧留浅皱。',1,6,({noise,wave,F})=>(x,y)=>{
+  const v=y+.15*noise(5*x,y),w=wave(v)
+  return w**(.54/(.5+.5*F))*(.92+.32*(1-w)*(noise(77*x,y*3)-.5))
+ })
+ add('hex-quilt','六角绗缝','蜂窝 内衬 绗线',-.65,'相邻六边共用一条缝线。',6,3.4641,({b})=>(x,y)=>{
+  const u=a(c(x)),v=a(c(y))
+  return b(min(max(u,.5*u+1.5*v),max(.5-u,1-.5*u-1.5*v))-.5,.043)
+ })
+ add('onion','葫芦绗线','军装 内胆 曲线绗缝',-.7,'连续弧线在细腰处接近。',6,3,({thread})=>(x,y)=>thread(x-.422*cos(tau*y)*sign(cos(PI*x)),.075))
+ add('shell','扇弧绗线','鱼鳞绗缝 羽绒被 贝壳',-.77,'半圆弧顶错开半个仓宽。',4,7,({b})=>(x,y)=>b(r(c(x+round(y)*.5),.55*(c(y)-.51))-.484,.047))
+ add('pinch','捏褶拉花','枕套 抽点 玫瑰褶',-.88,'褶线围绕拉点轻微旋拧。',4,4,({b,thread})=>(x,y)=>{
+  const u=c(x),v=c(y),d=r(u,v)
+  return max(b(d,.087),thread(7*polar(u,v)+1.67*d,.134)*b(d,.34))
+ })
+ add('log-quilt','回框拼布','拼布 回字形 木屋格',-.5,'方框按拼条宽度递进，缝角对齐。',3,3,({b,wave})=>(x,y)=>{
+  const u=c(x),v=c(y),q=box(u,v)
+  return b(min(a(q-.44),a(q-.26),a(q-.09)),.03)*(.68+.32*wave((u+v)*14))
+ })
+ add('wedding','连环绗圈','拼被 连环图案 双环',-.62,'弧段相交位置保持单层压线。',4,4,({b})=>(x,y)=>max(b(r(c(x),c(y))-.458,.038),b(r(c(x+.5),c(y+.5))-.458,.038)))
+ add('smock','抽褶蜂巢','童装 手工抽褶 胸褶',.97,'上下两行束点交替，褶量在中间释放。',9,5,({b,wave})=>(x,y)=>{
+  const s=round(x)&1?1:-1
+  return max(b(c(x)+s*.346*cos(PI*y),.18),.56*wave(x)*wave(y))
+ })
+
+ group='手缝与锁边';mode='沿边'
+ // The repeat length is measured along the stitch line. v is across the hem.
+ function seam(id,name,tags,rule,n,make){add(id,name,tags,.73,rule,n,8,make)}
+ seam('saddle','斜马鞍针','皮件 斜缝 双针','针孔顺斜线两端落针。',10,({b})=>(x,y)=>b(seg(c(x),y,-.36,-.14,.36,.14),.084))
+ seam('cross','十字缝','棒球 皮革 交叉针','两条线交叠处保留上下层次。',7,({b})=>(x,y)=>max(b(seg(c(x),y,-.38,-.42,.38,.42),.082),.76*b(seg(c(x),y,.38,-.42,-.38,.42),.082)))
+ seam('zig','曲折缝','锯齿线 弹力缝 之字针','两边针孔交替，拉伸方向沿线。',6,({b})=>(x,y)=>b(y-.38*tri(x),.132))
+ seam('blanket','毯边锁针','包边 毛毯 毯子针','横线贴边，针脚向布内延伸。',10,({b,fill})=>(x,y)=>max(b(y-.36,.064),b(c(x)-.13*y,.082)*fill(a(y),.38)))
+ seam('chain','链式绣线','锁链针 辫子绣 环针','针圈前端套住下一圈根部。',6,({b})=>(x,y)=>b(r(c(x)*.56,y)-.268,.078))
+ seam('feather','羽毛缝','枝叶绣 羽毛针 叶形','左右斜针交替汇入中线。',6,({b})=>(x,y)=>max(b(y,.06),b(seg(c(x+.25*sign(y)),a(y),-.31,.43,.31,0),.075)))
+ seam('flatlock','绷缝包线','运动服 四针 平锁','直线限制两侧，底线跨接。',8,({b})=>(x,y)=>max(b(a(y)-.46,.069),.73*b(y-.46*tri(x),.143),.49*b(c(x),.065)*b(y,.43)))
+ seam('fly','飞鸟针','缀花 飞针 Y形','叉针下方留一截固定线。',7,({b})=>(x,y)=>b(min(seg(a(c(x)),y,0,.1,.39,-.37),seg(c(x),y,0,.1,0,.4)),.079))
+ seam('knot','法式结粒','小结 粒绣 结粒针','结粒沿线分开，中心保留旋入点。',9,({b,thread})=>(x,y)=>{
+  const u=c(x),d=r(u,y)
+  return b(d,.29)*(.49+.55*thread(5*d+polar(u,y),.268))
+ })
+ seam('couch','盘金钉线','绳绣 钉线绣 盘绣','短线横压绳股，按弯曲处加密。',8,({b,fill,wave})=>(x,y)=>max(.73*b(y,.145)*(.7+.3*wave(x*4+y*3)),b(c(x),.094)*fill(a(y),.278)))
+
+
+ group='绳结与编带'
+ seam('hawser','三股捻绳','麻绳 缆绳 搓绳','沿绳轴排捻向，外轮廓随绳股起伏。',6,({b,wave,fill})=>(x,y)=>{
+  const t=x-.63*y
+  return fill(a(y),.53+.05*cos(tau*t))*(.43+.55*wave(t))*(.8+.2*wave(6*t+y))
+ })
+ seam('braid3','三股发辫','辫绳 发束 麻花辫','左右两股交替压过中间股。',4,({b})=>(x,y)=>{
+  let v=0
+  for(let i=0;i<3;i++){
+   const t=tau*(x+i/3),w=y-.41*sin(t)
+   v=max(v,b(w,.26)*(.73+.27*cos(t)))
+  }
+  return v
+ })
+ seam('square-knot','平结串','编绳 手环 平结','外环包住中心双股，连接处留缝。',5,({b})=>(x,y)=>max(b(r(c(x),a(y)*.62-.208)-.328,.092),.67*b(a(y)-.11,.073)))
+ seam('snake-knot','蛇结','挂绳 结绳 蛇腹','横向结头错位压住外圈。',7,({b})=>(x,y)=>max(b(r(c(x)*.74,a(y)-.24)-.29,.11),.65*b(c(x+y*.5),.23)*b(y,.42)))
+ seam('fishtail','鱼尾编','扁绳 鱼骨编 伞绳','绳股斜向中缝，左右错半股。',9,({b,fill,wave})=>(x,y)=>fill(a(y),.59)*(.18+.8*wave(x-a(y)*1.37+(y>0?.5:0)))*(.72+.28*b(a(y)-.34,.2)))
+ seam('cord-wrap','缠把绳','绑扎 缠绕 握把','缠线在两侧转向，末端单独处理。',13,({fill,wave})=>(x,y)=>fill(a(y),.51)*(.19+.79*wave(x+.48*y+.9*y*y))*(1-.83*y*y))
+ mode='面内'
+ add('cargo','货网绳结','渔网 网兜 菱形网',.9,'交点固定结头，孔区另接透明度。',5,5,({b,thread,wave})=>(x,y)=>{
+  const u=c(x+y),v=c(x-y)
+  return max(.66*thread(x+y,.077),.76*thread(x-y,.077),b(r(u,v),.215)*(.72+.28*wave(6*u)))
+ })
+ add('cane','八角藤编','椅面 藤席 藤网',.66,'成对经纬限制八角孔，斜藤跨过窄缝。',5,5,({b,thread})=>(x,y)=>max(.69*b(a(c(x))-.392,.057),.72*b(a(c(y))-.392,.057),thread(x+y-.5,.069),.91*thread(x-y-.5,.068)))
+ add('plait','竹篾席纹','篮编 草席 扁篾',.73,'扁条交替，保留篾片纵向细纤维。',8,8,({b,wave})=>(x,y)=>{
+  const u=(round(x)+round(y))&1?c(x):c(y)
+  return b(u**4,.034)*(.69+.23*wave(u*5))
+ })
+ add('macrame','菱形花结网','挂毯 编结 流苏网',.8,'以并股斜线围成大菱形，中心挂小结。',3,3,({b})=>(x,y)=>{
+  const u=c(x+y),v=c(x-y)
+  return max(b(a(u)-.061,.036),.78*b(a(v)-.061,.036),b(diam(u,v)-.694,.068))
+ })
+
+ group='蕾丝与饰边';mode='沿边'
+ seam('picot','齿圈花边','牙边 蕾丝 袖口','小圈根部与贴边带相接。',11,({b})=>(x,y)=>max(b(r(c(x),y-.1)-.318,.069),b(y+.19,.076)))
+ seam('fringe','穗束流苏','披肩 穗子 窗帘','束头靠近缝边，末端沿重力散开。',7,({b,fill,wave})=>(x,y)=>{
+  const u=c(x),v=(y+.75)*.62
+  return max(b(r(u,y+.52),.15),fill(a(u),.09+.32*max(0,v))*fill(a(v-.5),.49)*(.49+.49*wave(5*u/(.46+v*v))))
+ })
+ seam('pompom','绒球花边','小毛球 窗帘 滚边','短绳下接绒球，球底保留毛边。',7,({b,noise})=>(x,y)=>max(b(y+.47,.071),b(c(x),.054)*b(y+.24,.25),b(r(c(x),y-.15),.342)*(.56+.5*noise(11*x,12*y))))
+ seam('ruffle','荷叶边','裙边 褶边 波浪边','固定边收紧，外缘放宽并形成波浪。',6,({b,wave,edge})=>(x,y)=>{
+  const u=x+.14*sin(y*4)
+  return edge(y,-.53,.085)*(1-edge(y,.44+.22*cos(tau*u),.075))*(.25+.74*wave(u))
+ })
+ seam('pearls','串珠镶边','珠链 珍珠 珠饰','大小珠交替，珠间保留穿线。',5,({b})=>(x,y)=>max(b(r(c(x),y),.263),b(r(c(x+.5),y),.132),.29*b(y,.045)))
+ seam('greek','回纹织带','回字边 提花带 织唛','回折直角与边沿平行。',5,({b})=>(x,y)=>{
+  const u=c(x)
+  return b(min(seg(u,y,-.5,.47,.34,.47),seg(u,y,.34,.47,.34,-.44),seg(u,y,.34,-.44,-.29,-.44),seg(u,y,-.29,-.44,-.29,.17),seg(u,y,-.29,.17,.04,.17),seg(u,y,.04,.17,.04,-.13),seg(u,y,.5,.47,.5,-.44)),.065)
+ })
+ seam('lace','扇叶蕾丝','花边 蕾丝裙 披肩','花扇根部对齐布边，外弧配小孔。',4,({b,thread})=>(x,y)=>{
+  const u=c(x),v=(y+.51)*.55,d=r(u,v)
+  return max(b(y+.51,.066),v>0?max(b(d-.443,.039),thread(18*polar(u,v),.118)*b(d-.25,.19),b(d-.21,.044)):0)
+ })
+ seam('ricrac','波形花带','蛇形带 波浪饰带 曲边','弯道压低织条宽度的变化。',5,({b,wave})=>(x,y)=>b(y-.34*sin(tau*x),.218)*(.69+.31*wave(x*10+y*4)))
+ seam('bunting','三角牙边','旗边 牙子 锯齿边','三角尖朝向外缘，根部连成整条。',7,({edge,b})=>(x,y)=>edge(y,-.38,.08)*(1-edge(y,.56-1.9*a(c(x)),.065))*(.63+.35*b(y-.36+1.9*a(c(x)),.077)))
+ seam('leaf-border','藤叶绣边','花边 叶片 绣带','叶尖朝向走线前方，两侧交错。',5,({b,fill})=>(x,y)=>{
+  const u=c(x+(y>0?.25:0)),v=a(y)-.27
+  return max(b(y,.052),fill(r(u*1.1,v-u*.74),.29)*(1-.79*b(v-u*.74,.044)))
+ })
+
+ group='服装格纹';mode='面内'
+ function dye(id,name,tags,rule,n,m,make){add(id,name,tags,0,rule,n,m,make)}
+ dye('gingham','野餐方格','维希格 衬衫 桌布','经纬染色相交处加深。',6,6,({band})=>(x,y)=>.5*(band(x,.25)+band(y,.25)))
+ dye('tartan','苏格兰格','格裙 羊毛 格子呢','主格宽带与细格线分开调色。',3,3,({band,thread})=>(x,y)=>max(.41*(band(x,.19)+band(y,.19)),thread(x-.32,.035),thread(y+.32,.035),.6*thread(2*x,.033)))
+ dye('hound','犬牙格','千鸟格 大衣 经典格','锯齿端保持阶梯轮廓。',5,5,({frac,band})=>(x,y)=>{
+  const u=frac(x),v=frac(y)
+  return (u<.5)===(v<.5)?+(u<.5):band(x-y,.25)
+ })
+ dye('argyle','菱格袜纹','阿盖尔 针织背心 菱纹','实菱形上叠细斜线，交点落在菱心。',4,3,({edge,thread})=>(x,y)=>max(.69*(1-edge(diam(c(x),c(y)),.5,.039)),thread(x-y,.046),thread(x+y,.046)))
+ dye('glen','威尔士亲王格','格伦格 西服 小格','紧密小格与疏条组成宽窄分区。',2,2,({band})=>(x,y)=>{
+  const s=t=>a(c(t))<.25?band(12*t,.22):band(6*t,.15)
+  return .5*(s(x)+s(y))
+ })
+ dye('window','窗框格','窗格纹 正装 边框','疏格细线内留较大净面。',4,3,({thread})=>(x,y)=>max(thread(x,.046),thread(y,.039)))
+ dye('chalk','粉笔条','条纹西装 粉笔纹 西裤','线条轻微断续，沿裤管顺直。',9,1,({b,noise})=>(x,y)=>b(c(x)+.045*noise(x,y*43),.089)*(.32+.77*noise(x*4,y*67)))
+ dye('awning','遮阳篷条','帆布 宽窄条 海滩椅','宽色条一侧配两根窄线。',4,1,({band,thread})=>(x,y)=>max(.79*band(x,.171),thread(x-.264,.029),thread(x-.352,.029)))
+ dye('ikat','经向絣纹','伊卡特 扎经染 晕边','染纱错位沿经向拉出毛边。',4,4,({noise,edge})=>(x,y)=>{
+  const v=y+.36*noise(36*x,3*y)
+  return 1-edge(a(diam(c(x),c(v))-.37),.123,.049)
+ })
+ dye('space-dye','竹节段染','空间染 段染线 彩纱','色段错开，接头沿纬向过渡。',3,19,({rand,edge,b})=>(x,y)=>{
+  const j=round(y),u=x+rand(j,0)
+  return b(c(y),.389)*edge(c(u),rand(round(u),j)*.45-.26,.19)
+ })
+
+
+ group='印染花型'
+ dye('polka','错行波点','圆点 复古印花 连衣裙','相邻行错开半格，保持圆点比例。',7,7,({fill})=>(x,y)=>fill(r(c(x+round(y)*.5),c(y)),.237))
+ dye('sprig','枝芽碎花','碎花 裙料 枝叶','花枝左右交替，印在布料底纹上。',5,5,({b,fill})=>(x,y)=>{
+  const u=c(x+.5*round(y)),v=c(y)
+  return max(b(seg(u,v,-.15,.37,.06,-.16),.025),fill(r(u-.06,v+.18),.137+.045*cos(5*atan2(v+.18,u-.06))),b(r((u-.081)*.6,v-.12+u*.5),.092),b(r((u+.12)*.59,v-.065-u*.66),.076))
+ })
+ dye('leopard','豹斑印花','豹纹 兽纹 斑环','斑环留开口，内部保留少量染色。',7,8,({vor,noise,b,edge})=>(x,y)=>{
+  const [d,e]=vor(x+.21*noise(4*x,5*y),y+.18*noise(5*x,4*y))
+  return max(.22*b(d,.25),b(e-.13,.13)*edge(noise(x*4,y*5),.34,.34))
+ })
+ dye('zebra','斑马纹','黑白兽纹 条斑 野性','条纹随局部弧度转向并分叉。',1,1,({noise,edge})=>(x,y)=>edge(sin(56*x+9*noise(5*x,4*y)+4*sin(7*y+6*x))+.97*noise(11*x,5*y),.54,.31))
+ dye('shibori','扎染雪花','扎结染 印染 冰花','结扎中心放射，保留天然洇边。',3,3,({noise,b,wave})=>(x,y)=>{
+  const u=c(x),v=c(y),d=r(u,v)+.097*noise(11*x,11*y)
+  return max(b(d-.31,.067),b(d-.13,.061))*(.54+.46*wave(17*polar(u,v)+d))
+ })
+ dye('paisley','腰果花','佩斯利 水滴纹 方巾','弯尾顺着布面，内外两层保留间距。',4,4,({b})=>(x,y)=>{
+  const u=c(x),v=c(y),d=r(u+.095-1.17*v*v,v*.69)-.228-.259*v
+  return max(b(d,.032),b(d+.105,.029),b(r(u+.08,v-.16),.065))
+ })
+ dye('fans','青海波印花','水波纹 和服 扇纹','扇弧逐行交错，内圈依次缩小。',4,7,({b})=>(x,y)=>{
+  const u=c(x+.5*round(y)),v=c(y),d=r(u,.51*(v-.5))
+  return b(min(a(d-.13),a(d-.278),a(d-.426)),.028)
+ })
+ dye('star','四芒星散花','星光 夜空 闪星','大星错位，小点填充空隙。',5,5,({fill})=>(x,y)=>max(fill(sqrt(a(c(x)))+sqrt(a(c(y))),.585),fill(r(c(x+.5),c(y+.5)),.066)))
+ dye('hearts','桃心印花','爱心 童装 睡衣','心尖向下，凹口和两瓣保持分明。',5,5,({fill})=>(x,y)=>{
+  const u=a(c(x+.5*round(y))),v=c(y)
+  return max(fill(r(u-.113,v+.11),.19),fill(diam(u,v*1.02),.301))
+ })
+ dye('block','木版菱花','木刻 版印 印花布','轮廓保留手刻缺口，格心叠小花。',4,4,({b,noise,fill})=>(x,y)=>{
+  const u=a(c(x)),v=a(c(y))
+  return max(b(u+v-.434,.039),fill(r(u-.112,v-.112),.098),b(r(u,v),.058))*(.47+.63*noise(23*x,25*y))
+ })
+
+ group='刺绣与贴饰';mode='局部'
+ function badge(id,name,tags,rule,make,relief=.78){add(id,name,tags,relief,rule,1,1,make)}
+ badge('rosette','绣花章','胸花 花朵 刺绣','花瓣缎面针沿径向排开。',({b,wave,fill})=>(x,y)=>{
+  const d=r(x,y),p=polar(x,y)
+  return max(b(d,.072),fill(d,.263+.113*cos(7*p*tau))*(.4+.59*wave(67*p))*(1-fill(d,.093)))
+ })
+ badge('shield','盾形布章','臂章 盾牌 徽章','双道绣线勾边，中心可叠独立标记。',({b,wave})=>(x,y)=>{
+  const d=max(a(x)+2.5*max(0,y)**2,-y-.076*a(x),y-.092)
+  return max(b(d-.294,.026)*(.61+.39*wave(7*x+39*y)),b(d-.237,.012))
+ })
+ badge('sun','太阳放射绣','放射纹 射线 太阳花','长短针交错，中心一圈压边。',({b,thread,wave})=>(x,y)=>{
+  const p=polar(x,y),d=r(x,y)
+  return max(thread(28*p,.17)*b(d-.25,.066+.069*wave(14*p)),b(d-.113,.017))
+ })
+ badge('laurel','月桂叶环','枝叶 花环 叶冠','叶尖沿花环外展，顶部留口。',({b,edge})=>(x,y)=>{
+  const d=r(x,y),p=polar(a(x),y)+.25
+  return edge(p,.064,.032)*max(b(d-.296,.011),b(r((d-.296)*.49,c(p*23+.91*a(d-.296))*.21),.037))
+ })
+ badge('bow','蝴蝶结贴花','缎带 领花 饰结','结心遮住两翼根部，带尾分开。',({b,fill,wave})=>(x,y)=>{
+  const u=a(x)
+  return max(fill(r(x,y),.079),fill(r((u-.22)*.71,y-.04+.32*u),.073+.184*u)*b(u,.48)*(.66+.34*wave(y*17)),b(seg(u,y,.043,.057,.184,.336),.047))
+ })
+ badge('leaf','羽状叶绣','单叶 叶脉 平绣','叶脉两侧针向对称，边缘收尖。',({b,fill,wave})=>(x,y)=>{
+  const u=a(x+.14*y)
+  return max(b(seg(x+.14*y,y,0,-.35,0,.383),.011),fill(u+.44*a(y)+.65*y*y,.199)*(.44+.56*wave(31*(y+.74*u))))
+ })
+ badge('seal','圆形绣标','圆章 包边 校服','内圈虚线与外圈密锁边分开。',({b,band,wave})=>(x,y)=>{
+  const d=r(x,y),p=polar(x,y)
+  return max(b(d-.319,.029)*(.53+.47*wave(76*p)),b(d-.25,.011)*band(23*p,.32))
+ })
+ badge('star-patch','五角星贴布','星章 布贴 星形','缝线沿五个角转折，内芯留织纹。',({b,fill,wave})=>(x,y)=>{
+  const t=tau*(.1-a(c(5*(polar(x,y)+.25)))/5),d=r(x,y)*cos(t+PI*.2)
+  return max(b(d-.122,.013),fill(d,.111)*(.29+.22*wave(43*x)))
+ })
+ badge('knot-flower','四环盘扣花','盘花 如意结 绳扣','四个绳圈交叠，结心收紧。',({b})=>(x,y)=>max(b(r(a(x)-.17,y)-.147,.021),.73*b(r(x,a(y)-.17)-.147,.025),b(r(x,y),.054)))
+ badge('darn','织补针脚','补丁 织补 补洞','补线两端不齐，交叉线跨过破口。',({b,rand,edge})=>(x,y)=>{
+  const u=x*17,v=y*21
+  return max(b(c(u),.19)*edge(.29+.103*rand(round(u),3),a(y)+.37*a(x),.04)*edge(.25,a(x),.03),.68*b(c(v),.15)*edge(.27,a(y)+.45*a(x),.05))
+ })
+
+ group='服装结构'
+ badge('button','四孔衣扣','纽扣 衬衣扣 扣眼','靠近镜头时给扣缘补实际厚度。',({b,fill})=>(x,y)=>{
+  const d=r(x,y)
+  return max(b(d-.267,.038),.62*fill(d,.28)*(1-fill(r(a(x)-.071,a(y)-.071),.036)))
+ },1.1)
+ badge('eyelet','包线气眼','鸡眼 穿绳孔 金属环','外圈有缠线，孔心另开透明。',({b,wave})=>(x,y)=>{
+  const d=r(x,y)
+  return max(b(d-.195,.052)*(.59+.41*wave(48*polar(x,y))),b(d-.139,.013))
+ })
+ badge('buttonhole','圆头扣眼','锁眼 西装 凤眼','圆头朝向受力端，另一端打枣固定。',({b,wave})=>(x,y)=>max(b(r(x+.23,y)-.079,.022),b(seg(x,a(y),-.18,.039,.264,.039),.027)*(.61+.39*wave(39*x)),b(seg(x,y,.266,-.064,.266,.064),.025)))
+ badge('bar','加固套结','打枣 袋口 加固线','短密缝横压受力处，末端圆收。',({b,wave})=>(x,y)=>b(seg(x,y,-.256,0,.256,0),.083)*(.51+.48*wave(x*36+2*y)))
+ badge('pocket','尖底袋明线','衬衫 胸袋 贴袋','袋口双折线，袋底沿尖角走针。',({b,band})=>(x,y)=>{
+  const u=a(x),d=min(seg(u,y,.273,-.292,.273,.202),seg(u,y,.273,.202,0,.344),seg(u,y,0,-.208,.273,-.208))
+  return max(b(d,.009)*band((u+y)*28,.34),b(seg(u,y,0,-.284,.273,-.284),.016))
+ })
+ badge('corset','交叉穿带','鞋带 束腰 背带','穿孔沿两侧排列，鞋带交替压过。',({b,fill})=>(x,y)=>{
+  const v=y*6
+  return fill(a(y),.376)*max(b(r(a(x)-.226,c(v)*.165)-.043,.013),b(seg(x,c(v+.5)*.167,-.206,-.082,.206,.082),.019),.7*b(seg(x,c(v+.5)*.167,.206,-.082,-.206,.082),.019))
+ })
+ badge('patch-x','方框交叉固缝','背带 加固 框叉缝','叉线端点落在加固框的四个角。',({b,band})=>(x,y)=>max(b(box(x,y)-.289,.011)*band(28*(x+y),.361),b(seg(a(x),a(y),0,0,.289,.289),.01)*band(35*x,.34)))
+ mode='面内'
+ add('knife','顺向百褶','褶裙 刀褶 百褶裙',.91,'连续倒向同一边，下摆略放宽。',8,1,({frac,b})=>(x,y)=>{
+  const u=frac(x*exp(-.26*y))
+  return (.18+.77*u)*(.98-.79*b(u,.115))
+ })
+ add('boxpleat','工字褶','箱褶 制服 反褶',.93,'两条折边对称，褶底比面料窄。',4,1,({b,fill})=>(x,y)=>{
+  const u=a(c(x+.037*sin(4*y+x)))
+  return max(.66*fill(u,.317),b(u-.311,.048),.41*b(u-.499,.067))
+ })
+ add('gather','松紧带抽皱','腰头 皱褶 蓬裙',.87,'腰部褶间距密，离开固定线后逐渐舒展。',12,1,({noise,wave,b})=>(x,y)=>{
+  const u=x+.8*noise(x*.6,y*4)
+  return max(wave(u)*b(y,.293),b(a(y)-.069,.015))
+ })
+ return items
+}
+if(typeof module!=='undefined')module.exports=fiberCatalog
+
+
+
+;
+/* Industrial surface masks. Distances use 100 design units per nominal swatch.
+   Positive relief raises the marked area. White never implies illumination. */
+function mechCatalog(){
+ const {abs:A,min:lo,max:hi,round:I,floor:floor,sin,cos,sqrt,atan2,PI}=Math
+ const TAU=2*PI,rad=(x,y)=>sqrt(x*x+y*y),wrap=(x,p)=>x-p*I(x/p)
+ // Signed distance to a rounded rectangle and a flat-sided hexagon.
+ function box(x,y,w,h,r=0){
+   x=A(x)-w+r; y=A(y)-h+r
+   return lo(hi(x,y),0)+rad(hi(0,x),hi(0,y))-r
+ }
+ function hex(x,y){return hi(A(y),.8660254*A(x)+.5*A(y))}
+ function seg(x,y,a,b,c,d){
+   x-=a;y-=b;c-=a;d-=b
+   const t=lo(1,hi(0,(x*c+y*d)/(c*c+d*d)))
+   return rad(x-t*c,y-t*d)
+ }
+ const all='面内',spot='局部',rim='沿边',items=[]
+ let group
+ function add(id,name,mode,tags,relief,rule,recipe){
+   items.push({id:'mec-'+id,name,group,mode,tags:tags.split(' '),rule,relief,
+     fn(E){
+       const {F,D,cl,smooth}=E,scale=mode===all?D:1
+       const width=mode===all?1:D**.36
+       const aa=1/(1.12*F)
+       const S=(d,r=0)=>smooth(.5+(r*width-d)*aa)
+       const L=(d,r=1)=>S(A(d),r)
+       const B=(x,y,w,h,r)=>S(box(x,y,w,h,r))
+       const N=(n,min=2)=>hi(min,I(n*D))
+       const paint=recipe({...E,S,L,B,N,width})
+       return (x,y)=>cl(paint(x*(100*scale),y*(100*scale)))
+     }
+   })
+ }
+ group='铣削刀路'
+ add('face-mill','平行面铣弧',all,'面铣刀 进给 铝板',-.34,'弧心沿刀具进给方向平移，弱化接刀处',({line,noise})=>(x,y)=>{
+   const v=wrap(y,25),t=x-sqrt(256-v*v)
+   return (.34+.66*line(t/3.5,.19))*(.67+.33*noise(t*.2,y*.1))*(1-.6*A(v)/12.5)
+ })
+ add('pocket','型腔等距刀路',all,'数控 铣槽 内角',-.48,'拐角留出刀具半径，避开侧壁',({L,S})=>(x,y)=>{
+   const d=box(wrap(x,50),wrap(y,50),21,18,8)
+   return hi(L(d,1.45),S(d,-2)*L(wrap(d+1,4.3),.73))
+ })
+ add('ball-end','球刀残留脊',all,'球头铣刀 曲面加工 波峰',.38,'沿走刀方向排布细脊，按步距调密度',({smooth,F})=>(x,y)=>{
+   const v=wrap(y,6),u=wrap(x+I(y/6)*1.6,4)
+   return smooth((v*v+.72*u*u)/10.5/F**.45)
+ })
+ add('slot-feed','往复槽铣纹',all,'往返铣削 进刀 退刀',-.45,'让相邻刀带的进给方向相反',({B,L})=>(x,y)=>{
+   let v=wrap(y,10),u=wrap((I(y/10)&1?-x:x)+I(y/10)*5,25)
+   return B(u,v,11.5,4,4)*hi(.25,.95*L(wrap(u+.142*v*v,4.2),.8),L(A(v)-3.4,.53))
+ })
+ add('boring','螺旋镗纹',spot,'镗孔 螺旋进给 端面',-.32,'对准圆孔轴心，控制螺距以保留中孔',({S,line,N})=>{
+   const n=N(8)
+   return (x,y)=>{const r=rad(x,y)
+     return S(r-46)*S(8-r)*hi(.96*line(r*n/38-atan2(y,x)/TAU,.18),.7*line((r-8)/38,.035))}
+ })
+ add('saw-band','带锯断面纹',all,'锯切 锯齿 断料',-.43,'顺锯带行程拉长细纹，缩小表面起伏',({noise,line})=>(x,y)=>{
+   const t=y+.7*sin(.12*x)+.85*noise(.05*x,.45*y)
+   return hi(line(t/6+.14*noise(.05*x,3*y),.135),.56*line((t-.5)/2.35,.21))*(.45+.55*noise(.08*x,.42*y))
+ })
+ group='研磨与压纹'
+ add('perlage','鱼鳞圆磨纹',all,'机芯 珍珠纹 圆刷',.22,'按圆刷直径叠压，保持同排覆盖顺序',({wave,S})=>(x,y)=>{
+   let j=floor(y/12.5+.5),v=y-j*12.5,u=wrap(x-j*10,20),r=rad(u,v)
+   if(rad(10-A(u),v-12.5)<11.5)r=rad(10-A(u),v-12.5)
+   return S(r-11.5)*(.17+.83*wave(r/3))
+ })
+ add('hone','珩磨交叉纹',all,'汽缸 缸套 油膜',-.26,'随缸孔展开排布，两道磨痕保留断续',({noise,line})=>(x,y)=>{
+   const t=y+.17*sin(.27*x)
+   return hi(line((t-.37*x)/4,.135)*(.15+.85*noise(.07*x,t-.37*x)),line((t+.37*x)/5,.148)*(.18+.82*noise(t+.37*x,.07*x)))
+ })
+ add('scrape','铲刮月牙斑',all,'刮研 导轨 蓄油',-.47,'在导轨接触面错列浅凹，保持平顶连片',({S,rand})=>(x,y)=>{
+   let i=I(x/12.5),j=I(y/10),u=wrap(x,12.5),v=wrap(y,10)+(.5-rand(i,j))*1.6+(i&1?.38:-.38)*u
+   return S(rad(u,v+4)-6.8)*S(6.2-rad(u,v+6.7))*S(A(u)-5.6)*(.57+.43*rand(i,j,41))
+ })
+ add('guilloche','机刻玑镂花',spot,'波玑纹 表盘 交叠花线',-.29,'围绕表盘轴心定相，保留中心标识区',({N,L,S})=>{
+   const n=N(8,3)
+   return (x,y)=>{const r=rad(x,y),a=n*atan2(y,x)
+     return hi(L(r-46,1.1),L(r-10,.94),L(A(r-28)-15*A(sin(a)),1.08),.68*L(A(r-28)-9*A(cos(a)),.86))*S(r-48)}
+ })
+ add('flute','放射拉槽',spot,'太阳纹 刻槽 旋钮',-.5,'按轴心放射，槽口由内向外渐宽',({line,N,S,L})=>{
+   const n=N(24,3)
+   return (x,y)=>{const r=rad(x,y)
+     return hi(S(11-r)*S(r-45)*line(n*atan2(y,x)/TAU,.21),L(r-8,1.3))}
+ })
+ add('waffle','方锥冲压纹',all,'压花 金字塔 机壳',.86,'保持方锥四面斜率一致，限制顶面亮斑',({S,smooth,F})=>(x,y)=>{
+   const d=hi(A(wrap(x,12.5)),A(wrap(y,12.5)))
+   return S(d-5.8)*smooth((6-d)/(4.4*F**.35))
+ })
+ group='握持滚花'
+ add('splines','平顶直齿滚花',all,'直纹 键齿 把手',.77,'沿握柄轴线校准沟槽，留平齿顶',({S,L})=>(x,y)=>{
+   const d=A(wrap(x,6.25))
+   return hi(S(d-1.4),.49*S(d-2.22),.26*L(d-2.5,.34))
+ })
+ add('rope-knurl','绳边斜齿',rim,'斜滚花 旋盖 边圈',.81,'围绕盖缘排齿，上下各留一道止口',({D,L,S})=>(x,y)=>{
+   const v=A(y)
+   return hi(L(v-12,1.45),S(v-9)*L(wrap(x*D+.48*y,7),1.64))
+ })
+ add('pyramid-cut','截顶菱齿',all,'网纹滚花 菱面 防滑柄',.81,'限制滚花顶宽，避免深谷连成黑块',({smooth,F})=>(x,y)=>{
+   const d=hi(A(wrap(x+y*.64,10)),A(wrap(x-y*.64,10)))
+   return smooth((4.54-d)/(2.2*F**.4))
+ })
+ add('barley','麦粒握纹',all,'菱形压纹 麦穗 手柄',.68,'麦粒轴向跟随握持区，错开相邻排',({S})=>(x,y)=>{
+   const u=wrap(x,10),v=wrap(y+I(x/10)*6.25,12.5)
+   return S(rad(1.49*u,v)-5)*(.28+.72*(1-A(u)*.29))
+ })
+ add('grip-notch','指槽断齿',all,'错齿 护套 抓握',.77,'横向止滑齿错位排列，给指槽留空隙',({B})=>(x,y)=>{
+   let u=wrap(x,25),v=wrap(y+I(x/25)*5,10)
+   return hi(B(u,v,8,2.65,1.9),.6*B(12.5-A(u),v,1.67,3.9,1.4))
+ })
+ add('thumb-pad','拇指弧槽',spot,'拇指托 按钮 压槽',-.69,'弧槽限在接触垫内，不跨出按键边界',({S,L,N})=>{
+   const n=N(7)
+   return (x,y)=>hi(L(box(x,y,40,34,20),1.4),S(box(x,y,33,27,15))*L(wrap(y-.011*x*x,54/n),1.55))
+ })
+ group='防滑花板'
+ // Change the long axis on adjacent tiles without changing plate spacing.
+ function plate(p,stamp){return (x,y)=>{
+   const a=wrap(x,p),b=wrap(y,p)
+   return (I(x/p)+I(y/p))&1?stamp(b,a):stamp(a,b)
+ }}
+ add('rice-plate','柳叶单筋板',all,'花纹钢板 单条筋 船舶',.96,'顺板材压延方向排叶，保留筋尖渐收',({S})=>(x,y)=>{
+   const j=I(y/10),u=wrap(x-12.5*j,25),v=wrap(y,10)
+   return S(A(v)+u*u*.026-3.05)
+ })
+ add('twin-plate','双筋交替板',all,'铝板 双条筋 脚踏',.92,'双筋成对压制，邻组方向交替',({B})=>plate(100/6,(u,v)=>B(u,A(v)-2.53,6.95,1.45,1.35)))
+ add('five-plate','五条筋花板',all,'五筋铝板 楼梯 踏步',.89,'整组按板宽排布，外侧短筋留边',({B})=>plate(25,(u,v)=>B(u,wrap(v,4.7),10.9-.30*A(v),1.22,1.1)))
+ add('lozenge','菱框凸点板',all,'凸菱 花钢板 防滑台',1,'保持菱框相连，实心凸点置于框心',({L,S})=>(x,y)=>{
+   const u=A(wrap(x,25)),v=A(wrap(y,20))
+   return hi(L(.8*u+v-10,1.28),.82*S(rad(lo(u,12.5-u),lo(v,10-v))-2.47))
+ })
+ add('button-plate','圆台防滑板',all,'凸台 压模 地板',.89,'凸台边缘做圆角过渡，注意相邻间距',({L,S})=>(x,y)=>{
+   let r=rad(wrap(x+6.25*I(y/12.5),12.5),wrap(y,12.5))
+   return hi(S(r-3.25),.49*L(r-4.45,.69))
+ })
+ add('grater','翻边齿孔板',all,'冲齿 钢踏步 排水',1.1,'齿峰朝外，通孔另用透明或实体处理',({S,L})=>(x,y)=>{
+   const u=wrap(x,20),v=wrap(y,20),r=rad(u,v)
+   return hi(S(r-6.4-1.58*cos(8*atan2(v,u)))*S(3.7-r),.57*L(rad(10-A(u),10-A(v))-2.38,.72))
+ })
+ group='橡胶胎纹'
+ add('tractor','拖拉机人字胎',all,'农机 越野 牵引',1.3,'对齐轮胎中心线，核对胎肩排泥方向',({S,L})=>(x,y)=>{
+   const u=wrap(x,50),v=wrap(y-.63*A(u)+(u>0?3:-3),20)
+   return S(A(u)-23)*S(1.2-A(u))*L(v,3.8+.056*A(u))
+ })
+ add('road-tire','公路胎排水纹',all,'汽车 纵沟 细割纹',-.93,'纵沟沿滚动方向，肩部横槽通向外侧',({L,S})=>(x,y)=>{
+   const u=A(wrap(x,50)),v=wrap(y-.52*u,12.5)
+   return hi(L(u-7,1.74),L(u-16,1.28),S(6-u)*L(v,1.44),.56*S(11-u)*L(A(v)-3.4,.61))
+ })
+ add('mud-block','越野块状胎',all,'胎块 泥地 厚胶',1.23,'在胎块之间留出泥槽，减少细纹深度',({B})=>(x,y)=>{
+   const i=I(x/20),u=wrap(x,20),v=wrap(y+i*10,20)
+   return B(u,v+(i&1?-.28:.28)*u,8.1,6.6,2.43)*(1-.7*B(A(u)-7,v,3,1.52,.4))
+ })
+ add('sipes','雪地折线割纹',all,'冬季胎 刀槽 排雪',-.8,'浅折线分布在胎块内，主排雪沟保持更深',({L,S})=>(x,y)=>{
+   const u=wrap(x,25),v=wrap(y+I(x/25)*12.5,25)
+   return hi(S(10.8-A(u)),S(10.98-A(v)),.63*L(wrap(v-.69*(A(wrap(u,8))-2),5),.82))
+ })
+ add('boot-lug','鞋底多向齿',all,'登山靴 鞋底胶 十字块',1.07,'按受力区域裁切，前掌与后跟单独定向',({B,S})=>(x,y)=>{
+   const u=A(wrap(x,20)),v=A(wrap(y,20))
+   return hi(B(lo(u,v),hi(u,v),3,8,1.4),S(A(10-u)+A(10-v)-4.8))
+ })
+ add('drain-mat','疏水胶垫',all,'排水垫 橡胶圈 孔垫',.94,'环肋间的连筋压低，保留圆心排水孔',({L})=>(x,y)=>{
+   let u=wrap(x,20),v=wrap(y,20)
+   return hi(L(rad(u,v)-6.35,1.99),.62*L(lo(A(u),A(v)),1.46)*(hi(A(u),A(v))>6?1:0))
+ })
+
+ group='冲孔筛板'
+ function tile(p,q,stamp,shift=0){return (x,y)=>stamp(wrap(x+I(y/q)*shift,p),wrap(y,q),I(y/q))}
+ add('oblong','错排腰形孔',all,'冲孔 长圆孔 筛板',-1,'顺物料流向布长孔，核对端头半径',({B})=>tile(100/3,12.5,(u,v)=>B(u,v,13.6,3.64,3.58),50/3))
+ add('square-die','圆角方筛孔',all,'滤网 冲模 方孔',-1,'按筛孔宽度定桥宽，角部留冲模圆角',({B})=>tile(10,10,(u,v)=>B(u,v,3.53,3.53,1)))
+ add('hex-punch','蜂窝冲孔',all,'冲网 六方孔 蜂巢',-1,'按对边距离匹配孔距，避免细桥断裂',({S})=>tile(100/7,12.5,(u,v)=>S(hex(v,u)-5.35),50/7))
+ add('keyhole','葫芦挂孔',all,'钥匙孔 背挂板 挂钩',-1,'大孔朝向装入端，窄颈按固定方向校准',({S,B})=>tile(20,25,(u,v)=>hi(S(rad(u,v-3.9)-5.4),B(u,v+2,2.57,7.5,2.4))))
+ add('tri-punch','对顶三角孔',all,'三角穿孔 音箱 冲压',-1,'三角尖端避开板边，保留连续横梁',({S})=>tile(10,100/6,(u,v,j)=>{v*=j&1?1:-1;return S(hi(.866*A(u)-.42*v-2.67,v-3.6,A(u)-4.24))}))
+ add('satellite','梅花复合孔',all,'大小孔 透声板 音响',-.93,'将小孔排在主孔之间，保持孔桥连贯',({S})=>tile(20,20,(u,v)=>hi(S(rad(u,v)-5.52),S(rad(A(u)-7,A(v)-7)-1.94),S(rad(10-A(u),v)-1.9))))
+ group='通风格栅'
+ add('louvre','百叶折片',all,'风口 百叶窗 冲压舌',.97,'叶片朝排风侧渐高，侧边保留支撑',({B})=>tile(50,10,(u,v)=>B(u,v,21,3.7,2)*(.56+.115*v)))
+ add('fish-gill','鳃式散热口',spot,'进气孔 弧叶 机盖',-.9,'各排开口逐渐收窄，弧口沿气流排列',({L,S,N})=>{const p=72/N(6);return (x,y)=>S(A(y)-36)*S(A(x)-32+.29*y)*L(wrap(y+.006*x*x,p),3-.04*A(x))})
+ add('fan-guard','同心风扇护网',spot,'风机 圆栅 风罩',.97,'在轮毂外布同心钢丝，校正四条支撑',({S,L,N})=>{let p=34/N(5);return (x,y)=>{let r=rad(x,y);return S(r-46)*hi(S(r-12),L(wrap(r-11,p),1.27),L(A(x)-A(y),2))}})
+ add('vane','旋流风道',spot,'叶轮 径向风口 旋片',-.96,'以轮毂为中心排弯叶，按旋向镜像',({S,L,N})=>{let n=N(11);return (x,y)=>{let r=rad(x,y);return hi(L(r-8,1.6),S(r-44)*S(13-r)*L(14*wrap(n*(atan2(y,x)+.023*r)/TAU,1),3.55))}})
+ add('fin','散热片断桥',all,'冷排 翅片 散热器',1.12,'翅片顺风道，分段接缝交替错开',({B,L})=>tile(100/12,25,(u,v)=>hi(B(u,v,1.9,9.8,.85),.63*L(A(v)-11.47,.92)),50/12))
+ add('speaker','圆形音孔阵',spot,'扬声器 面罩 听筒',-.88,'孔心收在圆边之内，缩小边缘孔径',({S,L,N})=>{let p=84/N(11);return (x,y)=>{let u=wrap(x,p),v=wrap(y,p),r=rad(x-u,y-v);return hi(L(rad(x,y)-46,1),S(rad(u,v),3.3-.042*r)*S(r-42))}})
+ group='金属网片'
+ add('expand','拉伸钢板网',all,'菱形网 扩张网 拉网',.96,'网孔长轴跟随拉伸工序，节点保留重叠',({L,B})=>tile(25,12.5,(u,v)=>hi(.77*L(.63*hi(0,A(u)-2)+A(v)-6.25,1.18),B(u,6.25-A(v),2,1.4,.7))))
+ add('wire','编织丝网',all,'钢丝网 编织 过滤',.78,'经纬交替压叠，不把交点画成焊疤',({L})=>(x,y)=>{let u=wrap(x,10),v=wrap(y,10);if((I(x/10)+I(y/10))&1){let t=u;u=v;v=t}return hi(L(u,1.42),.73*L(v,1.42)*(1-L(u,2.7)))})
+ add('weld-mesh','焊点钢筋网',all,'点焊 钢筋栅 围栏',1,'杆件相交处单独保留焊核圆斑',({L,S})=>tile(20,20,(u,v)=>hi(.52*L(u,1.52),.64*L(v,1.5),S(rad(u,v)-3.24))))
+ add('crimp','轧花波纹网',all,'轧波 金属筛 粗丝',.94,'交点处波峰相扣，波距服从杆间距',({L})=>(x,y)=>hi(L(wrap(x-2*sin(.314159*y),12.5),1.56),.78*L(wrap(y+2*sin(.251327*x),10),1.39)))
+ add('chain-link','勾花围网',all,'铁丝网 勾丝 护栏',.88,'菱格交点保留绞丝弯钩，注意挂网方向',({L})=>tile(20,25,(u,v)=>hi(L(u-(10-.8*A(v)),1.18),.72*L(u+(10-.8*A(v)),1.18)*(.4+.6*L(A(u)-5,3.6)))))
+ add('bar-grate','承重扁钢栅',all,'格栅板 地沟盖 横杆',1.17,'主肋沿承重跨度排布，横撑低于主肋',({L})=>tile(10,25,(u,v)=>hi(L(u,1.62),.5*L(v,1.36),.72*L(A(u)-3,.51))))
+ group='钣金面板'
+ add('chamfer','切角舱盖',spot,'机甲 检修盖 斜角',-.79,'四角倒切，固定孔留在板框内侧',({S,L})=>(x,y)=>{x=A(x);y=A(y);return hi(L(hi(x-46,y-37,(x+y-71)*.707),1.27),S(rad(x-34,y-26),2.63),.5*L(box(x,y,28,20,4),.92))})
+ add('access','内嵌拉手盖',spot,'拉环 凹把手 检修门',-.89,'把手靠开合边，给手指留出凹位',({L,B})=>(x,y)=>hi(L(box(x,y,42,40,7),1.26),B(x,y-17,25,11,5)*(1-.88*B(x,y-12,21,3,2)),.66*B(A(x)-24,y+36,9,2,1)))
+ add('cross-rib','十字斜撑压筋',spot,'油桶 冲压 加强筋',1,'四条筋终止于圆角框，中心留平区',({L,B,S})=>(x,y)=>hi(L(box(x,y,43,43,7),2),B(x,y,37,37,7)*S(7-rad(x,y))*L(A(x)-A(y),3.5)))
+ add('corrugate','梯形压型板',all,'彩钢板 瓦楞 波峰板',1.06,'排水坡向顺长肋，低谷加浅加强筋',({S,L})=>tile(25,25,(u,v)=>hi(S((A(u)-5)*.24),.28*L(A(u)-10,.92))))
+ add('panel-grid','拼接壁板',all,'舱壁 分缝 检修板',-.77,'各板接缝对齐，短槽只放在转角',({L,B,S})=>tile(50,50,(u,v,j)=>hi(L(box(u,v,23,23,2),.97),L(v+6,1.06),B(u+12,v-16,6,1.36,.6),S(rad(A(u)-17,v+14)-1.6)),25))
+ add('capsule-hatch','椭圆检修口',spot,'法兰盖 舱口 圆头门',-.82,'两端半圆连续，螺栓沿密封边排列',({S,L})=>(x,y)=>hi(L(box(x,y,45,31,30),1.47),.66*L(box(x,y,32,18,18),1.24),S(rad(A(x)-15,A(y)-24),2.75),S(rad(A(x)-38,y),2.75)))
+ group='装配接缝'
+ add('rivet','双排错铆',rim,'铆钉 机翼 蒙皮',.76,'沿搭接边错开钉距，避免铆钉越界',({D,S})=>(x,y)=>{let r=rad(wrap(x*D+(y<0?8:0),16),A(y)-6);return hi(S(r,2.25),.48*S(r,3.63))})
+ add('piano','长排铰链',rim,'合页 钢琴铰链 转轴',1.17,'铰筒对齐转轴，分清两侧叶片',({D,B,S,L})=>(x,y)=>{let u=x*D,v=wrap(u,12);return hi(B(v,y,5.55,5,1),.5*B(v,y-(I(u/12)&1?7:-7),5.12,6,1),L(rad(wrap(u,24),A(y)-17)-2,.91))})
+ add('fold','咬合折边',rim,'板缝 翻边 锁边',.85,'沿薄板边界延展，压合处降低厚度',({L,S,D})=>(x,y)=>hi(.31*L(y+2,4),L(y-4,1.65),.73*L(y+8,1.7)*S(A(wrap(x*D,24))-7)))
+ add('dovetail','燕尾拼缝',rim,'榫槽 锁扣 阶梯缝',-.77,'燕尾榫宽端指向被连接件',({D,L})=>(x,y)=>{let u=A(wrap(x*D,25));return hi(L(hi(A(y)-7,A(u-6.25-.28*y)),1.2),L(y-7,1.18)*L(u,8.2),L(y+7,1.18)*L(12.5-u,8.2))})
+ add('staple','骑缝搭扣',rim,'卡扣 钢夹 固定片',.88,'跨缝压住两块面板，保留夹片空心区',({D,B,S})=>(x,y)=>{let u=wrap(x*D,20);return hi(B(u,y,5,12,2)*(1-B(u,y,2.25,6,1)),.7*S(rad(u,A(y)-9),2.1))})
+ add('gasket','密封压条',rim,'橡胶条 密封圈 胶边',.78,'沿门框布置并保证压条连续',({D,L})=>(x,y)=>hi(L(y,3.76),.67*L(A(y)-7.5,1.62),.55*L(rad(wrap(x*D,25),y)-4.9,.94)))
+
+ group='焊接与铆接'
+ add('spot-weld','电阻点焊',rim,'焊核 压痕 点焊枪',-.56,'焊点沿搭接区压入，边缘不过度锐化',({D,L,S})=>(x,y)=>{let r=rad(wrap(x*D,20),y);return hi(.72*S(r,4.4),L(r-6.22,.84))})
+ add('stitch-weld','断续角焊',rim,'间断焊 小焊段 角缝',.82,'保留焊段间距，收弧处略微变浅',({D,B,line})=>(x,y)=>{let u=wrap(x*D,32);return B(u,y,11,4.7,4)*(.45+.55*line((u+.13*y*y)/4,.27))})
+ add('weave-weld','摆动焊道',rim,'之字焊 焊波 堆焊',.91,'横摆轨迹围绕接缝，防止焊趾过宽',({D,L})=>(x,y)=>hi(.27*L(y,7.3),L(y-7*sin(.42*x*D),2.21)))
+ add('plug-weld','塞焊填孔',rim,'圆焊缝 塞孔焊 焊疤',.66,'孔内留填充波纹，焊趾止于外缘',({D,S,line})=>(x,y)=>{let u=wrap(x*D,25),r=rad(u,y);return S(r,9)*(.39+.61*line(r/3.5-atan2(y,u)/TAU,.24))})
+ add('blind-rivet','抽芯铆钉',spot,'拉铆钉 钉帽 断芯',.88,'让断芯孔对准铆帽中心，控制翻边高度',({L,S})=>(x,y)=>{let r=rad(x,y);return hi(.63*L(r-38,2),S(r-32)*S(9-r),.44*S(r,5))})
+ add('braze','钎焊漫边',rim,'锡焊 焊锡 焊脚',.67,'焊料贴合接触线，沿边缘形成不规则弯月面',({D,noise,S,L})=>(x,y)=>{let t=A(y+2)-2-11*noise(x*D*.1,y*.08);return hi(.68*L(y+5,1.12),S(t)*(.35+.65*S(t*.29+1)))})
+ group='紧固件槽口'
+ function cap(slot){return e=>{const cut=slot(e);return (x,y)=>hi(.72*e.L(rad(x,y)-39,1.77),cut(x,y))}}
+ add('cross-drive','十字沉头槽',spot,'螺丝 十字批头 沉孔',-.94,'槽臂止于沉头内，交点保留锥形扩口',cap(({B,S})=>(x,y)=>hi(B(lo(A(x),A(y)),hi(A(x),A(y)),5,25,1.3),S(A(x)+A(y),13))))
+ add('six-lobe','内梅花防拆槽',spot,'星形螺丝 六瓣 防盗',-1,'中心防拆柱不随凹槽下陷',cap(({S})=>(x,y)=>{let r=rad(x,y);return S(r-21-4.4*cos(6*atan2(y,x)))*S(5.4-r)}))
+ add('allen','内六角深孔',spot,'六方套筒 圆柱头 螺栓',-1,'六方面与螺帽同心，外圈保留倒角',cap(({S,L})=>(x,y)=>hi(S(hex(x,y),18),.42*L(hex(x,y)-22,1.42),L(rad(x,y)-34,.85))))
+ add('wing','三翼槽',spot,'三叉 防拆螺丝 机壳',-.95,'三条槽臂偏置，注意装配面旋向',cap(({S,B})=>(x,y)=>hi(S(rad(x,y),8),B(x-12,y+4,14,4,1),B(.866*y-.5*x-12,4-.866*x-.5*y,14,4,1),B(-.866*y-.5*x-12,4+.866*x-.5*y,14,4,1))))
+ add('spanner','双孔端面槽',spot,'蛇眼 防盗螺钉 双针',-.91,'双孔等距分布在轴心两侧',cap(({S,L})=>(x,y)=>hi(S(rad(A(x)-18,y),6.85),.43*L(rad(x,y)-28,1.2))))
+ add('square-drive','方孔塞头',spot,'方榫 油塞 堵头',-.88,'方孔居中，六角外轮廓沿轴端对齐',({B,L})=>(x,y)=>hi(B(x,y,14,14,2),L(hex(x,y)-36,2),.55*L(hex(x,y)-31,1.16)))
+ group='轴端零件'
+ function polar(n,shape){return (x,y)=>{const r=rad(x,y),a=wrap(atan2(y,x),TAU/n);return shape(r*cos(a),r*sin(a),r,x,y)}}
+ add('flange','等距法兰孔',spot,'管接盘 螺栓孔 法兰',-1,'孔心置于同一节圆，避开内外密封圈',({L,S,N})=>polar(N(8,3),(u,v,r)=>hi(S(rad(u-34,v),4.45),L(r-45,1.42),L(r-23,1.27),S(r-16))))
+ add('gear','开键槽齿轮',spot,'齿圈 键槽 传动',1.21,'校正齿数与轴径，轮廓近景用实体齿',({B,S,N})=>polar(N(16,4),(u,v,r,x,y)=>hi(S(r-37),B(u-39,v,6,5-.21*(u-39),1.25))*S(13-r)*(1-B(x,y+15,4,5,1))))
+ add('lock-washer','内齿止动垫圈',spot,'防松 垫片 内爪',.91,'内爪朝轴心，外圈保持平整',({S,B,N})=>polar(N(12,3),(u,v,r)=>hi(S(r-43)*S(32-r),B(u-27,v,7,4.5,1))))
+ add('circlip','外卡簧',spot,'挡圈 轴卡 弹性垫片',.89,'开口朝可拆装方向，保留钳孔间隙',({L,S})=>(x,y)=>{x=A(x);let d=rad(x-13,y+31);return hi(L(rad(x,y)-36,5)*S(lo(-y,7-x)),S(d,9))*S(4-d)})
+ add('bearing','滚珠轴承端面',spot,'钢珠 滚道 轴承',1,'钢珠中心位于两道滚道之间',({S,L,N})=>polar(N(10,3),(u,v,r)=>hi(.76*L(r-42,4),.76*L(r-14,4),S(rad(u-28,v),7.36))))
+ add('castle','开槽六角螺母',spot,'锁紧螺母 城堡螺帽 销槽',1,'销槽指向轴心，六角平面对准扳手位',({S,L})=>(x,y)=>{let r=rad(x,y);return S(hex(x,y)-37)*S(16-r)*(1-.85*S(27-r)*L(lo(A(x),A(.5*A(x)-.866*A(y))),3.65))})
+ group='管线与卡箍'
+ add('hose','波纹护管',rim,'软管 波纹套 线缆',1,'波纹横跨管径，管壁沿边缘圆滑收束',({D,S,wave})=>(x,y)=>S(A(y)-10-2*wave(x*D/7))*(.29+.71*wave(x*D/7)))
+ add('clamp','抱箍锁紧片',rim,'卡箍 水管 固定夹',.94,'喉箍垂直管线，压低箍带交接处',({D,B,L})=>(x,y)=>{let u=wrap(x*D,50);return hi(.53*L(y,8.5),B(u,y,5,14,1),.76*B(u,y+14,9,3,1))})
+ add('cable','排线束带',rim,'排线 扎带 扎线',.78,'平行导线沿轴铺开，绑带压住整束',({D,B,L,S})=>(x,y)=>hi(.68*L(wrap(y,5),1.72)*S(A(y)-12),B(wrap(x*D,38),y,2.1,14,1)))
+ add('threads','外螺纹接头',rim,'螺距 管接头 丝扣',.93,'螺纹留退刀槽，避免延伸至扳手位',({D,L,S,B})=>(x,y)=>hi(.44*L(y,9),S(A(x)-27)*S(A(y)-11)*L(wrap(x*D-.19*y,6),1.52),B(A(x)-33,y,4,14,1)))
+ add('elbow','直角弯管',spot,'管线 弯头 连接管',.92,'弯管内外弧同心，端头套环贴合直管',({L,B})=>(x,y)=>hi(.74*L(rad(hi(0,x+20),hi(0,20-y))-31,8),B(x+34,y+11,4,12,1),B(x-11,y-34,12,4,1)))
+ add('tee','三通管件',spot,'管道 分流 三通',1,'分支与主管连通，端口套环等宽',({B})=>(x,y)=>hi(.69*B(x,y+12,46,8,1),.69*B(x,y-13,8,25,1),B(A(x)-31,y+12,4,12,1),B(x,y-32,12,4,1)))
+ group='电路连接'
+ add('trace','转折走线',all,'印制板 铜线 电路板',.38,'斜接铜线平行转角，保留线间距',({L})=>(x,y)=>L(wrap(y+lo(9,hi(-9,25-A(wrap(x,100)))),8),1.28))
+ add('via','过孔焊盘',all,'通孔 铜环 电路板',.49,'铜环环绕通孔，走线在孔心前结束',({L,S})=>tile(25,20,(u,v)=>hi(L(rad(u,v)-4.48,1.8),S(u+4)*L(v,1.5)),12.5))
+ add('contacts','金手指触片',rim,'插槽 触点 镀金',.37,'沿插入方向留圆角导入端',({B,D})=>(x,y)=>{let u=x*D;return B(wrap(u,8),y,2.72,13+(I(u/8)&1?2:-2),1.8)})
+ add('chip','方形芯片引脚',spot,'集成电路 芯片 封装',.76,'引脚分列四边，圆点标明首脚位置',({S,B,N})=>{const p=48/N(8);return (x,y)=>{let u=lo(A(x),A(y)),v=hi(A(x),A(y));return hi(.54*B(x,y,29,29,2)*S(3.4-rad(x+21,y+21)),S(u-24)*B(wrap(u+p/2,p),v-36,1.62,7,1))}})
+ add('coil','方形平面线圈',spot,'电感 蚀刻 线圈',.53,'线圈保持连续，内外端点留焊盘',({L,N,S})=>{let n=N(5);return (x,y)=>{let r=hi(A(x),A(y)),t=atan2(y,x)/TAU;return hi(S(6-r)*S(r-41)*L(7*wrap(r*n/34-t,1),1.58),S(rad(x-7,y),3.6),S(rad(x-41,y),3.6))}})
+ add('socket','双排针座',rim,'插针 排母 接插件',.65,'针脚对齐插座，孔距与外框同步',({D,B})=>(x,y)=>{let u=wrap(x*D,13),v=A(y)-6.5;return B(u,v,6.1,6.1,1.4)*(1-B(u,v,2.96,2.96,.75))})
+
+ group='量具刻度'
+ add('ruler','分度直尺',rim,'毫米尺 刻线 标尺',-.4,'以长刻线为起点匹配物体尺寸',({D,L,B})=>(x,y)=>{let u=x*D,j=I(u/5),h=j%10===0?12:j%5===0?9:5;return hi(L(y-11,1),B(wrap(u,5),11-y-h,.87,h))})
+ add('dial','仪表扇形刻度',spot,'指针表 速度计 分度',0,'扇形缺口朝下，轴心对应指针',({N,L,S})=>{let n=N(8)*5;return (x,y)=>{let a=atan2(x,-y)*n/4.8,r=rad(x,y);return S(A(a)-n/2-.36)*hi(L(r-44,1),S(r-41)*S((I(a)%5?35:28)-r)*L(6*wrap(a,1),.98))}})
+ add('encoder','码盘开窗',spot,'编码器 光栅 码盘',-1,'扇形窗口使用整数分区，内圈保留索引',({N,S,L,B})=>{let n=N(30);return (x,y)=>hi(L(rad(x,y)-35,9)*L(8*wrap(atan2(y,x)*n/TAU,1),1.95),B(x,y-18,3,5),S(rad(x,y),8))})
+ add('target','同心对位靶',spot,'对心 校准 靶标',0,'交点与安装中心重合，外圈分段留白',({L,S})=>(x,y)=>{let r=rad(x,y);return hi(L(r-22,1.65),L(r-37,1.28),S(r,5),L(lo(A(x),A(y)),1.2)*S(r-47))})
+ add('level','液位分段窗',spot,'仪器 油量 液位计',0,'刻度沿观察窗排布，确认上下方向',({L,B,N})=>{let p=72/N(9);return (x,y)=>hi(L(box(x,y,14,45,10),1.84),B(x,y-14,7,24,6),B(x-25,wrap(y,p),6,1.39)*B(x-25,y,9,37))})
+ add('meter','阶梯电平条',spot,'音量 信号 仪器',0,'列高沿读数增大，栏间保持等距',({B,N})=>{let p=84/N(8);return (x,y)=>{let u=wrap(x+p/2,p),h=20+.36*(x-u);return B(x,y,42,42)*B(u,y-36+h,p*.34,h,.82)}})
+ // Each polyline is measured in the same coordinates as the analytic masks.
+ function draw(id,name,tags,rule,paths,detail,weight=2.8){
+   add(id,name,spot,tags,0,rule,e=>{
+     const fill=detail&&detail(e)
+     return (x,y)=>{
+       let d=200
+       for(let j=0;j<paths.length;j++){
+         const a=paths[j]
+         for(let i=2;i<a.length;i+=2)d=lo(d,seg(x,y,a[i-2],a[i-1],a[i],a[i+1]))
+       }
+       return hi(e.S(d,weight),fill?fill(x,y):0)
+     }
+   })
+ }
+ group='导向符号'
+ draw('forward','直行箭头','通行 地面 导向','箭头指向通行方向',[[0,38,0,-36],[-25,-10,0,-36,25,-10]],null,6)
+ draw('turn-arrow','折向箭头','转弯 流向 右转','折点对齐实际转向位置',[[-24,38,-24,-13,34,-13],[13,-34,34,-13,13,8]],null,5)
+ draw('split','分流箭头','分叉 分向 指路','两侧箭头对应实际分支',[[0,39,0,5,-32,-27],[-32,-7,-32,-27,-12,-27],[0,5,32,-27],[12,-27,32,-27,32,-7]],null,4)
+ draw('return','回转箭头','返程 掉头 回路','回转口保持开敞',[[-24,35,-24,-13,-14,-27,14,-27,24,-13,24,30],[10,14,24,30,38,14]],null,4.6)
+ draw('expand-arrows','双向伸缩','距离 伸展 宽度','双箭头沿可移动轴线放置',[[-41,0,41,0],[-24,-17,-41,0,-24,17],[24,-17,41,0,24,17]],null,4.5)
+ draw('spin','旋转方向','旋拧 旋向 回转','确认观察面后再定旋向',[[14,-27,36,-7,40,-32]],({L,S})=>(x,y)=>L(rad(x,y)-34,3)*S(lo(x,y+8)))
+ group='警示边带'
+ add('chevron','连续导向尖纹',rim,'物流 传送带 箭纹',0,'尖端按输送方向布置',({D,L})=>(x,y)=>L(wrap(x*D+.72*A(y),17),4)*L(y,14))
+ add('check','方格终点带',rim,'棋盘赛道 方格旗 终点',0,'方格按赛道宽度等比分配',({D,B})=>(x,y)=>B(wrap(x*D+5*I(y/5),10),y,2.5,12.5))
+ add('dash','双线虚实带',rim,'停车线 车道 虚线',0,'实线侧与虚线侧需按场景定向',({D,B,L})=>(x,y)=>hi(L(y+5,2.5),B(wrap(x*D,25),y-5,7,2.5)))
+ add('saw','三角警戒齿',rim,'锯齿 边界 尖角',0,'三角尖端统一指向边界一侧',({D,S,L})=>(x,y)=>hi(S(A(wrap(x*D,20))*2-y-10)*S(y-10),L(y-15,1.4)))
+ add('reflector','反光块边带',rim,'车身 反光条 断块',0,'反光色块独立调节粗糙度',({D,B,L})=>(x,y)=>hi(B(wrap(x*D,30),y,11,5,1.3),L(A(y)-9,1)))
+ add('warning','三角警叹号',spot,'警示 感叹号 注意',0,'置于平整可读区域，避免遮挡',({L,S,B})=>(x,y)=>hi(L(hi(.866*A(x)-.5*y-21,y-33),3),B(x,y-1,3.3,13,3),S(rad(x,y-22),4)))
+ group='控制面板'
+ draw('power','电源开关','开机 启动 按钮', '圆弧上方开口与竖线居中',[[0,-39,0,1]],({L,S})=>(x,y)=>L(rad(x,y-2)-32,4)*S(lo(13-A(x),y)),4)
+ draw('earth','接地标识','地线 接线 端子','对齐端子，保留横线长短层级',[[0,-36,0,5],[-34,5,34,5],[-23,17,23,17],[-11,29,11,29]],null,3.6)
+ draw('plus-minus','正负极','电池 极性 电极','按接线位置调整正负顺序',[[-41,0,-9,0],[-25,-16,-25,16],[10,0,40,0]],null,3.7)
+ draw('flash','闪电折标','电气 电压 电力','保留闪电尖角和周围留白',[[15,-40,-24,7,2,7,-14,41,25,-7,-2,-7,15,-40]])
+ draw('pause-play','播放暂停','媒体 按键 播放器','播放三角朝右，暂停双线平行',[[-37,-25,-37,25,0,0,-37,-25],[17,-25,17,25],[34,-25,34,25]],null,4)
+ draw('eject','弹出按键','退盘 弹出 控制键','保持三角底边与下横线平行',[[-34,12,0,-27,34,12,-34,12],[-34,28,34,28]],null,4)
+ group='包装定位'
+ draw('up','向上搬运标','包装箱 朝上 运输','成对箭头朝向包装顶部',[[-35,32,35,32],[-18,20,-18,-32],[-30,-18,-18,-32,-6,-18],[18,20,18,-32],[6,-18,18,-32,30,-18]])
+ draw('glass','易碎杯标','玻璃杯 易碎品 包装','杯脚朝下，杯身内保留折痕',[[-24,-34,24,-34,21,-3,10,8,-10,8,-21,-3,-24,-34],[0,8,0,34],[-16,34,16,34],[5,-33,-5,-21,4,-18,-3,-7]])
+ draw('umbrella','防潮伞标','怕雨 货箱 雨伞','伞面上方留雨滴间距',[[-37,1,-30,-13,-14,-22,0,-24,14,-22,30,-13,37,1,-37,1],[0,1,0,30,-8,36,-16,30],[-28,-38,-32,-30],[2,-41,-2,-33],[32,-38,28,-30]])
+ draw('crop','裁切角标','对位 印刷 裁切线','直角内侧对齐裁切边界',[],({B})=>(x,y)=>hi(B(A(x)-33,A(y)-26,11,1.85),B(A(y)-33,A(x)-26,11,1.85)))
+ add('register','四色套准位',spot,'套色 印刷 对位圆',0,'每个色版分别检查象限与轮廓重合',({L,S})=>(x,y)=>hi(L(rad(x,y)-35,2),S(rad(x,y)-29)*S(-x*y)))
+ add('barcode','包装条纹码',spot,'条码 标签 物流',0,'仅作非扫描示意，真实编码需单独生成',({N,B,rand})=>{let p=86/N(36);return (x,y)=>{let j=I(x/p);return B(x,y,43,28)*B(wrap(x,p),y,p*(.13+.34*rand(j,11)),A(j)%7?21:27)}})
+ return items
+}
+if(typeof module!=='undefined')module.exports=mechCatalog
+
+
+
+;
+/* Natural surface masks. All coordinates are in texture space. */
+'use strict'
+function natureCatalog(){
+ const items=[]
+ const {abs:a,floor,round,min,max,sqrt,sin,cos,atan2,PI}=Math,T=2*PI
+ const sq=x=>x*x,h=(x,y)=>sqrt(x*x+y*y),d=x=>x-round(x)
+ const w=x=>.5+.5*cos(T*x),b=(x,r)=>Math.exp(-sq(x/r)),l=(x,r)=>b(d(x),r)
+ const c=x=>min(1,max(0,x)),e=(x,r)=>{let t=c(.5+x/r);return t*t*(3-2*t)}
+ const stagger=(x,y)=>d(x+.5*round(y))
+ // Fold rays into a single sector. u points outwards and v measures distance across it.
+ function sector(x,y,count){
+  const t=T/count*d(atan2(y,x)*count/T),r=h(x,y)
+  return [r*cos(t),r*sin(t)]
+ }
+ // A pair of offset, jittered rows of ellipses with variable aspect and width.
+ function seed(x,y,R){
+  let i=round(x+.5*round(y)),j=round(y)
+  return [stagger(x,y)+.24*(R(i,j,21)-.5),d(y)+.22*(R(i,j,22)-.5),R(i,j,23)]
+ }
+ let group
+ function add(id,name,tags,relief,rule,paint,mode='面内'){
+  const family=group
+  items.push({id:'nat-'+id,name,tags:tags.split(' '),group:family,mode,rule,relief,fn(E){
+   const {noise:n,vor:v,rand:R,cl,D,F}=E
+   const ox=R(5,17,301)*43,oy=R(-7,1,302)*67
+   const f=mode==='面内'?D:sqrt(D),contrast=Math.pow(F,-.32)
+   // z and p are signed warp fields at two octaves. Keep each stamp near its anchor.
+   return (X,Y)=>{
+    const u=X*f,t=Y*f,z=n(4*u+ox,4*t+oy,13)-.5,p=n(23*u+ox,23*t+oy,17)-.5
+    const val=paint(u+.006*z,t+.004*p,z,p,n,v,R)
+    return cl(.5+(cl(val)-.5)*contrast)
+   }
+  }})
+ }
+ const local='局部',along='沿边'
+ group='木材切面'
+ add('cathedral','山形木纹','弦切 木板 山纹',.26,'拱尖顺着木板长边排布。',(x,y,z,p,n)=>{
+  let t=(y+2.8*x*x+.07*z+.012*p)*8
+  return .72*l(t,.14)+.38*n(x*37,t*3)
+ })
+ add('knot','节疤绕纹','木结 枝节 松木',-.36,'将纹理中心落在枝条穿出处。',(x,y,z,p)=>{
+  let r=h(1.6*x,y+.04*z),u=x*(1-.87*b(r,.27))
+  return max(.9*b(r,.096),l(17*(r+.01*p),.17)*b(r,.25),l(16*u+z,.13)*e(r-.16,.12))
+ },local)
+ add('birdseye','鸟眼枫斑','鸟眼枫 木瘤 芽痕',.18,'分散小眼，避开规则板缝。',(x,y,z,p,n,v)=>{
+  let r=v(x*6+z*.3,y*7)[0]
+  return max(b(r,.115),.8*b(r-.25,.055),.52*l(19*x+.53*b(r,.35)+z,.18))
+ })
+ add('oak-ray','橡木银纹','髓射线 径切 白橡',0,'亮片横穿纵向导管，保留木底。',(x,y,z,p,n)=>e(n(6*x,(y+.28*x+.04*z)*47)+p*.24-.66,.17)*(.88+.22*p)+.19*n(54*x,4*y))
+ add('ribbon','交错带纹','沙比利 桃花心 交错纹',0,'深浅交替带跟随木材纵轴。',(x,y,z,p,n)=>{
+  let t=x*6+.4*z
+  return .68*e(cos(T*t),.7)+.32*n(48*x+2*y*sin(T*t),y*3)
+ })
+ add('fiddle','琴背波纹','虎纹枫 卷曲木 吉他',.16,'让横波穿过连续的细纵丝。',(x,y,z,p,n)=>{
+  let t=12*y+.48*sin(5*x)+z
+  return .68*w(t)+.34*n(x*52+sin(t*T),4*y)
+ })
+ add('medulla','木芯放射线','原木 横断面 木髓',-.28,'以髓心为极点，控制裂线数量。',(x,y,z,p,n)=>{
+  let r=h(x,y),t=atan2(y,x)/T
+  return max(l(t*37+.1*p,.085)*e(n(cos(t*T)*21,sin(t*T)*21)+r-.53,.29),.41*l(13*r+z,.12),b(r,.053))
+ },local)
+ add('ring-pore','环孔材导管','榆木 橡木 早材',-.56,'粗孔沿早材带密集分布。',(x,y,z,p,n,v)=>{
+  let t=7*(y+.1*z+.21*x*x)
+  return max(l(t,.25)*e(.29-v(x*27,t*5)[0],.14),.47*l(t-.27,.072))
+ })
+ add('burl','树瘤旋涡','瘿木 根雕 旋花',.12,'保留不规则旋涡的尺度变化。',(x,y,z,p,n,v)=>{
+  let [r,k]=v(x*3.8+z*1.4,y*2.6+p*.23)
+  return .72*w(3.6*r+2*z+.24*p)+.29*b(k,.13)
+ })
+ add('spalt','腐朽界线','菌纹 腐木 黑线木',0,'黑色菌界只染色，保留底层纤维。',(x,y,z,p,n)=>{
+  let t=n(4*x+2*z,3*y+z)+.14*p+.05*(n(76*x,21*y)-.5)
+  return b(t-.52,.052)+.35*e(t-.52,.14)
+ })
+
+ group='树皮与茎秆'
+ add('pine-bark','松皮纵裂','树干 纵沟 老树皮',-.88,'主裂顺干生长，横裂较浅。',(x,y,z,p,n,v)=>{
+  let u=x+.085*z+.018*p
+  return max(b(v(11*u,3*y)[1],.145),.46*e(n(u*40,6*y)-.57,.3))
+ })
+ add('birch','桦皮横斑','白桦 皮孔 树皮',-.27,'横斑沿树围展开，疏密分区。',(x,y,z,p,n,R,r)=>{
+  let j=round(29*y),u=x*3+r(2,j)
+  return e(.19*r(round(u),j)+.04-a(d(u)),.06)*b(d(y*29)+z*.22,.1+.19*r(5,j))+.15*n(x*5,y*21)
+ })
+ add('plane','悬铃木剥斑','法桐 脱皮 树干',-.28,'将脱落斑与新生表皮分层。',(x,y,z,p,n)=>{
+  let s=n(6*x+1.4*z,6*y+p*.57)+.23*p
+  return .28*e(s-.28,.06)+.39*e(s-.51,.05)+.33*e(s-.73,.05)
+ })
+ add('cork','软木颗粒','栓皮 软木塞 木屑',.41,'颗粒间夹暗隙，压制面减弱起伏。',(x,y,z,p,n,v)=>{
+  let [r,k]=v(x*17+z*.6,y*21)
+  return e(k-.073,.11)*(.16+.83*n(x*13+r,y*11)+.25*p)
+ })
+ add('palm','棕榈叶基','椰树 鳞状树干 棕树',.93,'叶基尖端顺着脱落方向排列。',(x,y,z,p,n)=>{
+  let u=5*x+z*.22,t=8*y+.72*a(d(u))+.21*p
+  return e(.36-a(d(t)),.12)*(.98-.97*a(d(u))-.33*d(t))+.12*n(47*x,12*y)
+ })
+ add('bamboo','竹节环脊','竹竿 节间 竹丝',.74,'对齐真实竹节，节点两边保留纵丝。',(x,y,z,p,n)=>{
+  let t=y+.034*z+.05*x*x
+  return max(b(t+.027,.018),.72*b(t-.022,.011),.44*n(x*43+z,3*y)*e(a(t)-.047,.03))
+ },along)
+ add('areole','仙人掌刺座','肉质茎 棱脊 仙人球',.72,'刺座沿肋峰分布，长刺另做几何。',(x,y,z,p)=>{
+  let u=5*x+.16*z,t=8*y+round(u)*.46,r=h(d(u),d(t)*.66)
+  return max(.45*w(u),b(r,.13),.82*b(r-.17,.046))
+ })
+ add('reed','芦苇鞘痕','茎节 草秆 禾草',-.32,'斜向叶鞘在茎节附近收拢。',(x,y,z,p,n)=>{
+  let u=d(4*x+.13*z),t=y*3+u*1.8+.85*u*u
+  return max(l(t,.067),.7*b(a(u)-.49,.03),.39*n(62*x,2*y)*w(t))
+ })
+ add('root','气根分叉','树根 攀援 藤根',.96,'根系由上向下分叉，主根略粗。',(x,y,z,p)=>{
+  let u=x+.063*z+.008*p,s=.018+.022*max(0,.32-y)
+  return max(b(u,s),b(u-.62*(y+.3),s*.56)*e(y+.3,.05),b(u+.48*(y+.18),s*.6)*e(y+.18,.06),b(u-.17*(y-.02),s*.57)*e(y-.02,.05))
+ },local)
+ add('resin','树脂挂滴','琥珀 松脂 树液',.91,'沿重力方向拉长，滴端保留鼓包。',(x,y,z,p,n,v,R)=>{
+  let u=5*x,j=round(u),t=y-.63*(R(6,j)-.5),r=d(u)+.23*z
+  return max(b(h(r,3*t),.29),b(r,.09+.1*R(3,j))*e(-t,.03)*e(t+.36,.19))
+ },local)
+
+ group='岩层与石材'
+ add('strata','砂岩层理','砂岩 沉积岩 岩壁',.41,'层带跟随沉积面起伏。',(x,y,z,p,n)=>{
+  let t=y+.045*z+.013*p
+  return .62*n(1.4*x,t*37)+.49*l(t*8,.12)
+ })
+ add('fold','片麻岩褶皱','变质岩 褶曲 石带',.3,'压褶处保留细密暗带。',(x,y,z,p,n)=>w(y*6+1.55*sin(7*x+z*2+y*4)+.29*p)*(.86+.32*z))
+ add('slate','板岩劈理','页岩 薄片 岩板',-.68,'片缝顺着石板的剥离方向。',(x,y,z,p,n,v)=>{
+  let t=y+.21*x+.04*z
+  return max(b(v(3*x,t*15)[1],.094),e(n(7*x,36*t)-.61,.12)*.55)
+ })
+ add('travertine','洞石带孔','石灰华 石灰岩 孔洞',-.94,'凹孔在沉积带内成簇。',(x,y,z,p,n,v)=>e(.32-v(18*x,26*y+z)[0]+.2*p,.14)*e(n(3*x,8*y)+.4*z-.38,.28)+.22*n(x,28*y))
+ add('granite','花岗岩晶斑','长石 黑云母 麻石',.21,'颗粒多级混合，磨面压低起伏。',(x,y,z,p,n,v)=>{
+  let s=n(29*x,32*y)+.46*p
+  return .45*e(s-.38,.07)+.55*e(s-.71,.12)+.23*b(v(13*x,14*y)[0],.28)
+ })
+ add('breccia','角砾胶结','碎石 角砾岩 岩屑',.43,'棱角碎块之间露出胶结物。',(x,y,z,p,n,v)=>{
+  let [r,g]=v(6*x+p*.19,6*y+z*.19)
+  return e(g-.15,.07)*(.83+.39*z-.25*r)+.32*b(g,.036)
+ })
+ add('vesicle','火山气孔','浮石 熔岩 多孔玄武岩',-1.13,'大孔之间穿插细小气泡。',(x,y,z,p,n,v)=>max(e(.23+z*.22-v(8*x,8*y)[0],.09),.81*b(v(27*x,28*y)[0],.2)))
+ add('karst','溶蚀沟槽','喀斯特 石灰岩 水蚀',-.9,'顺坡延伸，深沟两侧留缓肩。',(x,y,z,p,n)=>b(n(x*13+2*z+.48*p,y*3)-.5,.13)*(.8+.45*z))
+ add('marble','大理石乱脉','云石 石纹 矿脉',0,'主脉周围带出断续细纹。',(x,y,z,p,n)=>{
+  let t=n(3*x+z+p*.29,3*y+2*z)+.14*p
+  return max(b(t-.52,.052),.53*b(t-.68,.037),.44*b(t-.52,.21))
+ })
+ add('basalt','玄武岩柱端','柱状节理 六角石 岩柱',-.92,'依柱端大小调整缝宽。',(x,y,z,p,n,v,R)=>{
+  let u=x*6+.17*z,t=y*6+.17*p
+  let f=(x,y)=>max(a(d(x)),.5*a(d(x))+.866*1.732*a(d(y/1.732)))
+  return e(min(f(u,t),f(u+.5,t+.866))-.441,.08)+.19*z
+ })
+
+ group='矿物与宝石'
+ add('agate','玛瑙同心带','玉髓 缠丝 宝石',0,'沿晶洞外缘逐层包裹。',(x,y,z,p,n)=>{
+  let t=h(x+.11*z,y*1.28+.02*p)*11
+  return .41*w(t)+.38*n(t*2,1)+.38*l(t-.27,.064)
+ },local)
+ add('malachite','孔雀石眼','铜矿 眼状矿纹 绿矿',0,'多个斑眼彼此挤压。',(x,y,z,p,n,v)=>{
+  let r=v(3*x+.24*z,3*y+.12*p)[0]
+  return .58*w(r*5)+.42*w(r*2.4)
+ })
+ add('quartz','水晶棱柱','石英 晶簇 晶面',.82,'晶面保持平整，尖端方向错开。',(x,y,z,p,n,v,R)=>{
+  let u=6*x,i=round(u),t=d(y*2+R(i,4)),s=d(u),j=t+.38-.45*a(s)
+  return e(j,.03)*e(.42-a(s),.04)*(.45+.31*(s>0)+.22*(j<.13))
+ })
+ add('pyrite','黄铁矿方晶','立方晶 黄铁矿 矿石',.91,'方晶面保留交替条纹。',(x,y,z,p,n,v,R)=>{
+  let [u,t,r]=seed(x*7,y*7,R),k=max(a(u),a(t))
+  return e(.23+.16*r-k,.042)*(.42+.32*(a(u)>a(t))+.28*w(5*(r>.5?u:t)))
+ })
+ add('mica','云母闪片','片晶 花岗石 亮片',.29,'利用片状分布控制光泽。',(x,y,z,p,n,v,R)=>{
+  let [u,t,r]=seed(x*12,y*16,R)
+  return e(.13+.21*r-a(t+(.7-r)*u)-.33*a(u),.06)*(.52+.48*r)
+ })
+ add('rutile','发晶针束','金红石 针晶 水晶',0,'针束包裹在晶体内部。',(x,y,z,p,n)=>max(l((x+.38*y)*11,.053)*e(n(x*17,2*y)-.35,.21),l((x-.69*y)*8,.043)*e(n(x*15,y*6)-.47,.2)))
+ add('geode','晶洞内壁','紫晶洞 空腔 晶簇',.88,'碎晶只沿空腔内壁聚集。',(x,y,z,p,n,v)=>{
+  let r=h(x,y*1.15)+.13*z+.028*p
+  return max(b(r-.41,.022),b(r-.314,.089)*e(v(24*x,24*y)[1]-.065,.1))
+ },local)
+ add('jade','玉石飘花','翡翠 玉髓 色根',0,'色根随云絮聚散，压低表面起伏。',(x,y,z,p,n)=>e(n(6*x+3*z,3*y+z)+.34*z+.24*p-.59,.24)*(.92+.3*p))
+ add('opal','蛋白石碎彩','欧泊 火彩 宝石',0,'碎彩作为分区遮罩，另设角度响应。',(x,y,z,p,n,v)=>{
+  let [r,g]=v(x*11+z,y*15+p*.28)
+  return e(n(x*5,y*4)+.1*p-.42,.22)*e(g-.04,.08)*(.56+.46*w(r*.67))
+ })
+ add('stalactite','钟乳石流帘','钙华 石幔 洞穴',.84,'层叠垂幔朝重力方向展开。',(x,y,z,p,n)=>{
+  let u=x*9+z,t=y*4-.68*w(u)-z
+  return .51*w(u)+.52*l(t,.18)
+ })
+
+ group='沙土与地貌'
+ add('dune','沙丘脊线','沙漠 风成 沙脊',.82,'统一背风陡坡的朝向。',(x,y,z,p)=>{let t=d(5*y+1.4*z+.07*p);return t<.28?(t+.5)/.78:(.5-t)/.22})
+ add('ripple','潮滩沙波','滩涂 沙纹 浅滩',.54,'分叉波纹沿潮流转折。',(x,y,z,p,n)=>.76*w(y*16+1.4*n(3*x,6*y)+.21*p)+.25*n(x*55,y*57))
+ add('clay','干泥翘边','泥裂 干涸 黏土',.73,'突出泥片卷边，裂隙处留暗。',(x,y,z,p,n,v)=>{
+  let g=v(5*x+.37*z,5*y+.22*p)[1]
+  return e(g-.055,.06)*(.25+.78*b(g-.111,.11)+.32*p)
+ })
+ add('loam','团粒壤土','田土 土块 耕地',.93,'土团中夹杂疏松细粒。',(x,y,z,p,n,v)=>max(b(v(14*x+z,14*y)[0],.33)*e(z+.21,.26),.66*n(x*45,y*48)*e(p+.13,.22)))
+ add('gravel','河床卵石','砾石 鹅卵石 河滩',1.06,'卵石之间留砂砾缝。',(x,y,z,p,n,v,R)=>{
+  let [u,t,r]=seed(7*x+z*.18,9*y,R)
+  return sqrt(c(1-sq(h(u,t+.44*u*(r-.5))/(.25+.21*r))))
+ })
+ add('saltpan','盐滩棱边','盐碱地 盐壳 盐湖',.64,'交汇处堆积更厚的结晶。',(x,y,z,p,n,v)=>{
+  let [r,g]=v(x*4+p*.1,y*4+z*.23)
+  return b(g,.093+.1*r)*(.73+.55*p)+.24*e(n(x*64,y*59)-.65,.09)
+ })
+ add('terrace','梯田等高线','山坡 等高 地形',.69,'田埂围绕坡面高程展开。',(x,y,z,p,n)=>{
+  let t=(y+.72*z+.065*p)*7
+  return .74*l(t,.11)+.29*(d(t)+.5)
+ })
+ add('furrow','翻耕垄沟','农田 犁沟 土垄',1.13,'顺耕作方向铺开，打散土块边界。',(x,y,z,p,n)=>e(w(8*x+.34*z+.17*p)-.49,.31)*(.75+.42*p)+.2*n(x*36,y*29))
+ add('rill','雨蚀冲沟','冲刷 坡面 水道',-.98,'支沟沿坡面汇入主沟。',(x,y,z,p,n)=>{
+  let u=x+.16*z+.032*p
+  return max(b(u,.033),b(d(6*(y-a(u)*1.4+z*.16)),.075)*b(u,.31))
+ },local)
+ add('crater','撞击环坑','陨石坑 月表 火山口',.88,'外圈堆积喷出物，坑底留空。',(x,y,z,p,n)=>{
+  let r=h(x,y)+.054*z+.018*p,t=atan2(y,x)
+  return max(b(r-.236,.038),b(r-.26,.129)*e(n(27*cos(t),27*sin(t))-.53,.3)*e(r-.23,.04))
+ },local)
+
+ group='水面与水迹'
+ add('caustic','水底焦散','泳池 折射 水光',0,'用于照明遮罩，保持底面法线。',(x,y,z,p,n,v)=>{
+  let [r,g]=v(x*6+.52*sin(12*y)+z*.7,y*6+.38*sin(15*x)+z*.53)
+  return b(g,.107)*(.74+.49*r)+.38*b(g,.32)
+ })
+ add('drop','落水涟漪','雨滴 同心波 水环',.43,'从落点向外逐渐衰减。',(x,y,z,p)=>{
+  let r=h(x,y)+.005*z
+  return w(r*12-2*r*r)*b(r-.148,.29)
+ },local)
+ add('crosswave','交叠波场','干涉 水面 双波源',.34,'两处波源处于同一水面。',(x,y,z)=>sq(.5*cos(61*h(x-.23,y))+.5*cos(61*h(x+.23,y)+z)))
+ add('foam','浪花泡沫','海浪 白沫 泡膜',.46,'泡膜聚在浪尖，保留大小气孔。',(x,y,z,p,n,v)=>{
+  let g=v(x*12+z,14*y)[1]
+  return e(z+.34*p+.08,.22)*max(b(g,.14),.66*b(v(x*38,y*36)[1],.087))
+ })
+ add('meniscus','贴壁弯月面','水边 液面 液膜',.53,'对准容器内壁接触线。',(x,y,z,p)=>{let t=y+.04*z+.009*p;return max(b(t,.024),e(t,.017)*.64*b(t,.138))},along)
+ add('surf','浪花前缘','沙滩 海岸 潮沫',.37,'泡沫在水线内侧断续展开。',(x,y,z,p,n,v)=>{
+  let t=y+.32*z+.067*p+.071*sin(13*x)
+  return max(b(t,.023),e(t,.04)*b(t,.22)*e(.18-v(x*22,24*y)[1]+p*.34,.16))
+ },along)
+ add('droplet','凝露水珠','冷凝 露水 水滴',1.05,'水珠中间鼓起，向边缘收紧。',(x,y,z,p,n,v,R)=>{
+  let [u,t,r]=seed(10*x,10*y,R)
+  return c(1-sq(h(u,t)/(.075+.27*r*r)))**.31
+ })
+ add('waterfall','瀑布流丝','瀑布 水帘 急流',.45,'细丝在下落方向分束。',(x,y,z,p,n)=>e(n(27*x+z*.8,3*y)+.31*z-.48,.16)*(.54+.55*n(71*x+y,6*y)))
+ add('whirlpool','水面旋流','涡流 漩涡 河面',.4,'旋臂围绕中心收拢。',(x,y,z,p)=>{
+  let r=h(x,y)
+  return l(r*8+atan2(y,x)*5/T+.29*z,.19)*b(r-.234,.24)
+ },local)
+ add('wake','船尾波','船迹 尾流 航道',.52,'尖端朝船头，波列向后展开。',(x,y,z,p,n)=>{
+  let u=y+.39,t=a(x)-.48*u+.018*z
+  return e(u,.06)*b(t,.088)*(.36+.64*w(16*(u+.85*t)+.28*p))
+ },local)
+
+ group='冰霜与积雪'
+ add('snowflake','六枝雪晶','雪花 冰晶 霜花',.64,'单枚晶体可用于近景特写。',(x,y)=>{
+  let [u,t]=sector(x,y,6),v=a(t)
+  return max(b(v,.012)*e(.421-u,.026),b(d((u-1.21*v)*9),.094)*e(.405-u-v*.47,.02)*e(.129-v,.033))
+ },local)
+ add('frost','窗霜羽枝','玻璃 冰花 树挂',.56,'羽枝从低温边缘向内生长。',(x,y,z,p,n)=>{
+  let u=d(4*x+1.2*y+.34*z),v=y+.3*z
+  return max(b(u,.06),l(19*v-2.85*a(u)+p*.29,.14)*e(.38-a(u)+p*.23,.12))
+ })
+ add('icicle','冰挂尖锥','冰柱 屋檐 冰凌',1.2,'尖锥向下，外轮廓另配几何。',(x,y,z,p,n,v,R)=>{
+  let u=x*8,t=(y+.32)/(.26+.54*R(round(u),2))
+  return e(t,.05)*c((1-t)*1.5-3.4*a(d(u)+.083*z))**.43
+ },along)
+ add('glacier','冰川裂隙','冰隙 冰原 冰河',-1.1,'裂隙在受拉带成排展开。',(x,y,z,p,n)=>{
+  let t=y*8+z+.31*p+1.36*x*x
+  return b(d(t),.071+.12*n(x*7,round(t)))*e(n(x*4,round(t))-.29,.16)
+ })
+ add('pack','浮冰断片','冰排 海冰 冰块',.72,'浮冰块之间保留开阔水道。',(x,y,z,p,n,v)=>{
+  let [r,g]=v(x*4+z*.24,y*5+p*.1)
+  return e(g-.15-z*.23,.05)*e(z+.29,.16)*(.86+.19*p)
+ })
+ add('ice-air','封冻气泡','湖冰 气柱 冰泡',0,'气泡在透明冰层内部叠放。',(x,y,z,p,n,v,R)=>{
+  let [u,t,r]=seed(4*x,11*y,R),s=h(u,t*.86)
+  return max(.53*b(s,.23),b(s-.19-r*.14,.046))*e(n(6*x,3*y)-.34,.21)
+ })
+ add('snowbank','檐边积雪','积雪 雪檐 覆雪',1.21,'积雪在朝上的边缘连成厚带。',(x,y,z,p,n)=>e(.11+.19*z+.098*p-a(y+.057*z),.08)*(.92+.25*p),along)
+ add('sastrugi','风蚀雪脊','风吹雪 雪垄 风积',.83,'梭形脊线顺强风延伸。',(x,y,z,p,n,v,R)=>{
+  let [u,t,r]=seed(x*2.3,y*11+z*.74,R)
+  return b(t-u*u*.91,.08+.25*(u+.5))*e(.43-a(u),.19)
+ })
+ add('hoar','针状白霜','白霜 霜针 冻雾',.61,'针晶成簇，底层保留空隙。',(x,y,z,p,n,v,R)=>{
+  let [u,t,r]=seed(8*x,8*y,R),[s,q]=sector(u,t,7)
+  return b(q,.048)*e(.23+.19*r-s,.09)
+ })
+ add('blackice','冰面放射裂','冰湖 冰裂 破冰',-.57,'裂线从承压中心向外延伸。',(x,y,z,p,n)=>{
+  let r=h(x,y),s=atan2(y,x)/T
+  return max(l(s*11+z*.97+p*.19,.058),l(r*6+z*.31,.049)*e(n(8*x,7*y)-.4,.2))*b(r,.47)
+ },local)
+
+ group='叶片与植被'
+ add('pinnate','羽状叶脉','叶筋 树叶 侧脉',.41,'主脉顺叶柄，次脉逐渐收细。',(x,y,z,p)=>{
+  let u=a(x+.03*z)
+  return max(b(u,.014),l((y+.64*u+.68*u*u+.011*p)*9,.087)*b(u,.32))
+ },local)
+ add('lotus','荷叶辐脉','莲叶 叶脉 荷塘',.42,'以叶柄着生点为放射中心。',(x,y,z,p,n,v)=>{
+  let s=atan2(y,x)/T,r=h(x,y)
+  return max(l(s*19+.37*z,.1),.45*b(v(20*x,20*y)[1],.11))*e(.47-r,.04)
+ },local)
+ add('grass','草叶平行脉','禾本科 细脉 草茎',.32,'由叶基到叶尖平行延伸。',(x,y,z,p,n)=>{
+  let u=x*7+z*.35
+  return max(l(u,.11),.62*l(u*4,.17),.29*n(x*72,y*4))
+ })
+ add('fern','蕨叶羽片','蕨类 羽叶 林下',.49,'沿中轴交替排布小叶片。',(x,y,z,p)=>{
+  let u=a(x),t=y+.42*u+u*u*.26
+  return max(b(x,.014),b(d(10*t+.36*(x>0)),.31)*e(.34+.46*y-.6*y*y+.028*z-u,.09))
+ },local)
+ add('monstera','龟背竹裂孔','天南星科 叶孔 热带',-.5,'裂孔顺叶脉排列，镂空另接透明度。',(x,y,z,p)=>{
+  let u=a(x+.023*z),t=d(6*(y+.51*u)+.42*(x<0))
+  return max(e(.16-h(u-.139,t*.47)*2,.04),e(u-.23,.05)*b(t,.124))
+ },local)
+ add('ginkgo','银杏扇脉','扇叶 叉状 叶脉',.38,'叶脉从叶柄分叉至扇缘。',(x,y,z,p)=>{
+  let r=h(x,y-.32),t=atan2(x,.32-y)
+  return e(.73-r,.04)*e(1.19-a(t),.02)*max(l(6*t+.24*z,.1),l(12*t+.48*z,.14)*e(r-.34,.04))
+ },local)
+ add('reticle','网状细脉','叶肉 叶脉 细胞',.34,'主网内部再铺细小支脉。',(x,y,z,p,n,v)=>max(b(v(8*x+z,9*y)[1],.098),.57*b(v(28*x+p,31*y)[1],.12)))
+ add('lichen','地衣轮斑','岩生地衣 树衣 斑块',.46,'边缘浅裂，中心保留裸露区。',(x,y,z,p,n,v)=>{
+  let r=v(3*x+z*.5+p*.32,3*y+z*.24)[0]
+  return max(b(r-.32,.072),.48*e(.31-r,.06))*(.88+.37*p)
+ })
+ add('moss','绒苔团簇','苔藓 青苔 潮湿',.87,'短绒团在潮湿区聚集。',(x,y,z,p,n,v)=>e(z+.47*p+.04,.28)*(.28+.81*b(v(31*x,33*y)[0],.46)))
+ add('ivy','藤蔓对叶','常春藤 蔓生 叶片',.54,'让茎蔓顺攀爬路线起伏。',(x,y,z,p)=>{
+  let u=x-.14*sin(y*8),v=d(5*y+1.23*a(u)+.5*(u>0))
+  return max(b(u,.012),e(.31-a(v)-sq((a(u)-.136)*4),.075))
+ },local)
+
+ group='花果与种子'
+ add('citrus','柑橘油胞','橙皮 柚皮 油腺',-.46,'小油胞夹在起伏果皮间。',(x,y,z,p,n,v)=>{
+  let r=v(21*x,21*y)[0]
+  return b(r,.19)+.46*b(r-.29,.079)+.16*z
+ })
+ add('melon','哈密瓜网纹','甜瓜 瓜皮 果皮',.63,'网纹隆起，交界处略增厚。',(x,y,z,p,n,v)=>b(v(x*10+z+.55*p,y*7+p*.56)[1],.125)*(.96+.38*p))
+ add('strawberry','草莓籽窝','瘦果 草莓 果粒',-.62,'籽窝围住凸起的小籽。',(x,y,z,p,n,v,R)=>{
+  let [u,t]=seed(9*x,7*y,R)
+  return b(h(u*1.36,t)-.22,.092)
+ })
+ add('pineapple','菠萝果眼','凤梨 果眼 鳞状',.83,'斜向相连的果眼中留出芽点。',(x,y,z,p)=>{
+  let u=d(4*x+6*y),t=d(4*x-6*y)
+  return max(e(.44-max(a(u),a(t)),.1)*(.82+.38*(u-t))*e(h(u,t)-.19,.08),b(h(u,t),.09))
+ })
+ add('slice','柑橘瓣膜','橙子 横切面 果肉',.37,'瓣膜延伸到外皮内侧。',(x,y,z,p,n,v)=>{
+  let [u,t]=sector(x,y,10),r=h(x,y)
+  return max(b(r-.417,.026),e(.411-r,.02)*max(b(t+.009*z,.01),b(r,.065),.37*b(v(34*u,63*t)[1],.13)))
+ },local)
+ add('sunflower','葵花籽盘','葵花 向日葵 螺旋',.72,'籽粒按两组螺旋交织。',(x,y,z,p)=>{
+  let s=atan2(y,x)/T,r=h(x,y)
+  return e(.463-r,.025)*b(h(d(13*s+8*r),d(21*s-12*r)),.358)
+ },local)
+ add('kiwi','猕猴桃籽环','奇异果 果心 种子',.23,'深色种子围绕浅色髓心。',(x,y,z,p,n,v,R)=>{
+  let t=atan2(y,x)*27/T,r=h(x,y)
+  return max(b(h(d(t),10*(r-.21-.09*R(round(t),6))),.256),.41*l(t,.13)*b(r-.28,.11))
+ },local)
+ add('pomegranate','石榴籽粒','浆果 果粒 果肉',.88,'籽粒挤压处保留薄膜。',(x,y,z,p,n,v)=>{
+  let [r,g]=v(x*9+z*.28,y*7+.32*z)
+  return c(g*6)**.62*(1-.61*r*r)
+ })
+ add('daisy','雏菊舌瓣','菊花 花瓣 花盘',.63,'花瓣从花盘边缘向外舒展。',(x,y,z,p,n,v)=>{
+  let [u,t]=sector(x,y,17),r=h(x,y)
+  return max(e(.123-r,.019)*b(v(x*38,y*38)[0],.36),e(1-h((u-.275)/.184,t/.052),.17)*(.65+.33*b(t,.014)))
+ },local)
+ add('pollen','花粉刺粒','花药 花粉 刺球',.51,'近景保留颗粒边缘短刺。',(x,y,z,p,n,v,R)=>{
+  let [u,t,r]=seed(5*x+.31*z,6*y+.5*z,R)
+  return e(.267+.094*w(atan2(t,u)*10/T)+.052*r-h(u,t),.061)*(.75+.58*p)
+ })
+
+ group='兽皮与毛发'
+ add('zebra','斑马条带','斑马 兽皮 条纹',0,'条带随躯干弧度偏转。',(x,y,z,p,n)=>e(sin(48*x+7*z+5*y*y+.23*p),.48))
+ add('tiger','虎皮尖纹','老虎 虎斑 条纹',0,'斑纹从背脊向体侧收尖。',(x,y,z,p,n,v,R)=>{
+  let u=x*6+1.9*y*y+.83*z
+  return e(.155-.53*y+.34*(R(round(u),2)-.5)-a(d(u)+p*.12),.069)
+ })
+ add('leopard','豹纹玫瑰斑','花豹 豹斑 兽纹',0,'环斑保留不闭合缺口。',(x,y,z,p,n,v)=>{
+  let r=v(6*x+z*.48,6*y+p*.19)[0]
+  return b(r-.29-p*.1,.105)*e(n(18*x,16*y)-.27,.19)
+ })
+ add('giraffe','长颈鹿斑块','长颈鹿 兽斑 网纹',0,'斑块之间留浅色网带。',(x,y,z,p,n,v)=>e(v(5*x+.39*z,4*y+.23*p)[1]-.145,.084))
+ add('cow','奶牛云斑','牛皮 荷斯坦 奶牛',0,'大块斑纹边缘留少量碎斑。',(x,y,z,p,n)=>e(n(4*x+z*.68,4*y+p*.19,41)+.36*z+.12*p-.49,.056))
+ add('fawn','幼鹿背斑','梅花鹿 白斑 鹿皮',0,'白点沿背脊两侧成行。',(x,y,z,p,n,v,R)=>{
+  let [u,t,r]=seed(7*(a(x)+y*y*.22-.16),10*y,R)
+  return b(h(u,t),.12+.19*r)*e(a(x)-.092,.04)
+ })
+ add('fur','针毛分束','狼毛 皮草 毛流',.54,'粗针毛随下层绒毛分束。',(x,y,z,p,n)=>{
+  let u=x+.11*z+.23*y*y
+  return max(.55*n(22*u,5*y),e(n(u*69,11*y)-.61,.24))
+ })
+ add('whorl','毛流旋心','发旋 毛发 头皮',.48,'发束绕旋心改变方向。',(x,y,z,p,n)=>{
+  let t=atan2(y,x)+h(x,y)*5+.23*z
+  return n(26*cos(t),26*sin(t))*e(h(x,y)-.024,.042)
+ },local)
+ add('fleece','羊毛卷束','羊羔毛 绒卷 卷毛',.73,'卷束间留暗缝，避免整面发亮。',(x,y,z,p,n,v,R)=>{
+  let [u,t]=seed(8*x,8*y,R)
+  return l(h(u,t)*3.4+atan2(t,u)/T+.14*p,.22)*e(.48-h(u,t),.14)
+ })
+ add('hide','象皮褶沟','象皮 厚皮 皱褶',-.81,'主皱褶围绕关节弯折。',(x,y,z,p,n,v)=>{
+  let u=y+.48*x*x+.092*z+.026*p
+  return max(l(8*u,.097),.51*b(v(17*x,21*u)[1],.11))
+ })
+
+ group='鳞片与甲羽'
+ add('carp','鲤鱼圆鳞','鱼鳞 圆鳞 鲤鱼',.54,'鳞片下弧沿鱼身叠压。',(x,y,z,p)=>{
+  let u=x*6,t=y*7,k=round(t)
+  let gap=1
+  for(let i=k-1;i<=k;i++)gap=min(gap,a(t-i-.47*sqrt(c(1-sq(2*d(u+i*.5))))))
+  return b(gap,.064)
+ })
+ add('snake','蛇腹横鳞','爬虫 腹板 蛇皮',.69,'腹板横贯腹面，中间略宽。',(x,y,z,p)=>{
+  let t=12*(y+.29*x*x+.013*z)
+  return e(.42-a(d(t)),.09)*(.73+.46*d(t))*e(.42-a(x),.12)
+ })
+ add('viper','蝮蛇菱鳞','蛇皮 背鳞 蛇纹',.66,'每片菱鳞中央带纵脊。',(x,y)=>{
+  let u=d(6*x+4*y),t=d(6*x-4*y)
+  return e(.45-max(a(u),a(t)),.089)*(.36+.62*b(u+t,.21))
+ })
+ add('croc','鳄鱼背甲','鳄鱼皮 骨板 甲片',.98,'方形甲板中部保留硬脊。',(x,y,z,p,n,v,R)=>{
+  let u=d(5*x+.19*z),t=d(7*y+.21*z)
+  return e(.43-max(a(u),a(t))+.054*p,.083)*(.49+.54*b(u,.12)*b(t,.31))
+ })
+ add('turtle','龟甲生长纹','龟壳 盾片 甲壳',.69,'生长纹贴合盾片轮廓。',(x,y,z,p,n,v)=>{
+  let g=v(3*x,3*y)[1]
+  return e(g-.051,.05)*(.47+.53*l(g*6,.18))
+ })
+ add('feather','羽轴斜枝','羽毛 鸟羽 羽枝',.52,'羽枝沿中央羽轴向两侧斜伸。',(x,y,z,p,n)=>{
+  let u=a(x+.024*z)
+  return max(b(u,.015),l((y+.91*u+.024*z)*23,.23)*e(.31-.86*y*y-u,.04))
+ },local)
+ add('peacock','孔雀眼羽','尾羽 翠羽 眼斑',0,'内斑略向羽根偏移。',(x,y,z,p)=>{
+  let r=h(1.36*x,y+.05)+.017*p
+  return max(b(r-.355,.035),b(r-.235,.062),e(.16-h(1.3*x,y-.047+.06*cos(x*20)),.024))
+ },local)
+ add('quill','羽端横斑','横斑 羽尖 飞羽',0,'深浅横斑沿羽轴两侧错开。',(x,y,z,p)=>e(w(6*(y+.56*a(x)+.014*p)+.31*(x>0))-.46,.12)*e(.37-a(x)-.52*y*y,.06),local)
+ add('wing','蝶翼鳞粉','蝴蝶 粉鳞 翅膀',.4,'翅鳞末端保留齿状轮廓。',(x,y,z,p)=>{
+  let u=11*x,t=8*y,s=stagger(u,t)
+  return e(.39-a(s),.066)*e(.34+.096*cos(25*s)-a(d(t)),.067)*(.69+.31*w(4*s))
+ })
+ add('carapace','甲虫鞘翅','甲壳虫 虫翅 鞘翅',-.63,'点刻纵列对称分布在翅缝两侧。',(x,y,z,p)=>{
+  let u=a(x)
+  return max(b(u,.014),b(h(d((u+.23*y*y)*12),d(y*18)),.218),.45*l(u*12+2.76*y*y,.09))
+ },local)
+
+ group='贝壳与海生物'
+ add('scallop','扇贝放射肋','扇贝 贝壳 海贝',.94,'放射肋从铰合端展开。',(x,y,z,p)=>{
+  let r=h(x,y-.36),t=atan2(x,.36-y)
+  return e(.763-r,.036)*e(.91-a(t),.04)*(.74*w(t*9)+.32*l(r*17,.136))
+ },local)
+ add('oyster','牡蛎层唇','生蚝 牡蛎 贝壳',.8,'壳层不均匀叠生。',(x,y,z,p)=>{
+  let r=h(1.5*x,y)+.16*z+.04*p
+  return e(.451-r,.052)*(.72*l(r*15,.151)+.51*(d(r*15)+.5))
+ },local)
+ add('nautilus','鹦鹉螺隔室','螺旋 贝壳 螺室',.61,'隔室宽度随螺旋向外增大。',(x,y,z,p)=>{
+  let r=h(x,y),t=atan2(y,x)/T,s=Math.log(r+.001)*1.51-t
+  return max(l(s,.061),.72*l(t*22+.68*sq(d(s)),.092))*e(.456-r,.062)
+ },local)
+ add('cowrie','宝螺齿沟','宝螺 齿纹 海贝',-.64,'齿沟在壳口两侧相对排列。',(x,y,z,p)=>{
+  let u=a(x+.11*y*y)
+  return max(b(u,.026),l(15*y+u*1.76,.151)*b(u,.157))*e(.42-a(y),.05)
+ },local)
+ add('urchin','海胆疣粒','海胆 棘座 海生物',.84,'疣粒沿步带呈放射状排列。',(x,y,z,p)=>{
+  let [u,t]=sector(x,y,10),r=h(t,d(7*u)/7)
+  return max(b(r,.029),.69*b(r-.045,.009))*e(.47-u,.027)
+ },local)
+ add('starfish','海星棘沟','海星 五腕 管足',.64,'步带沟从中心延伸到五腕。',(x,y)=>{
+  let [u,t]=sector(x,y,5)
+  return e(.131-u*.25-a(t),.024)*e(.459-u,.026)*max(.44,b(a(t)-.032,.019)*w(18*u))
+ },local)
+ add('brain','脑珊瑚回沟','珊瑚 石珊瑚 脑纹',.86,'连续回沟之间留出圆钝脊。',(x,y,z,p,n,v)=>{
+  let [r,g]=v(6*x+z*.83,6*y+z*.78)
+  return b(g-.216,.127)*(.85+.24*w(r*11))
+ })
+ add('polyp','珊瑚虫杯','花珊瑚 珊瑚 礁石',.92,'杯口隔片围绕中央凹心。',(x,y,z,p,n,v,R)=>{
+  let [u,t]=seed(5*x,5*y,R),r=h(u,t)
+  return max(b(r-.355,.048),b(r-.242,.152)*w(atan2(t,u)*14/T))
+ })
+ add('barnacle','藤壶锥口','海蛎 附着物 礁石',1.18,'锥口中空，基部相互挤压。',(x,y,z,p,n,v,R)=>{
+  let [u,t,r]=seed(6*x,7*y,R),k=h(u,t)/(.53+.47*r)
+  return e(k-.146,.069)*e(.447-k,.34)*(.83+.19*w(atan2(t,u)*7/T))
+ })
+ add('kelp','海带波褶','海草 海藻 裙带菜',.53,'带状褶边顺水流方向弯曲。',(x,y,z,p)=>{
+  let u=d(3*x+.43*sin(y*8)+.55*z)
+  return e(.29+.105*w(y*13+u)-a(u),.068)*(.52+.42*b(u,.043)+.28*w(y*12+u*2))
+ })
+ return items
+}
+if(typeof module!=='undefined')module.exports=natureCatalog
+
+;
+/* Offline procedural mask engine. Surface-local coordinates, no baked lighting. */
+'use strict'
+function studioStore(){
+ if(!studioStore.data){
+  const browser=typeof module==='undefined'
+  const fns=browser?[eventCatalog,fiberCatalog,mechCatalog,natureCatalog]:['events','fiber','mech','nature'].map(n=>require('./studio-'+n+'.js'))
+  studioStore.data=new Map(fns.flatMap(f=>f()).map(a=>[a.id,a]))
+ }
+ return studioStore.data
+}
+function maskFor(id,params={}){
+ const p={seed:41,scale:1,angle:0,density:1,gain:1,stretch:1,softness:1,offsetX:0,offsetY:0,...params}
+ for(const [key,[lo,hi]] of Object.entries({seed:[0,2147483647],scale:[.08,48],angle:[-360,360],density:[.05,5],gain:[0,2],stretch:[.05,20],softness:[.1,4],offsetX:[-20,20],offsetY:[-20,20]}))
+  if(!Number.isFinite(p[key])||p[key]<lo||p[key]>hi)throw Error('Parameter outside limits '+key)
+ if(Object.keys(p).length!==9)throw Error('Unrecognized mask parameter')
+ const {sin,cos,exp,pow,abs,floor,min,max,sqrt,round,atan2,PI}=Math,tau=2*PI,frac=x=>x-floor(x),cl=x=>min(1,max(0,x)),sq=x=>x*x,bell=x=>exp(-x*x)
+ const k=p.seed|0,S=p.scale,theta=p.angle*PI/180,A=cos(theta),B=sin(theta),D=p.density,F=p.softness
+ function rand(x,y,s=0){let z=Math.imul(x,16384173)^Math.imul(y,362437337)^Math.imul(k+s,19349663);z=Math.imul(z^(z>>>16),0x7feb352d);z=Math.imul(z^(z>>>15),0x846ca68b);return ((z^(z>>>16))>>>0)/4294967296}
+ function noise(x,y,s=0){let i=floor(x),j=floor(y),a=x-i,b=y-j;a=a*a*(3-2*a);b=b*b*(3-2*b)
+ return (1-b)*((1-a)*rand(i,j,s)+a*rand(i+1,j,s))+b*((1-a)*rand(i,j+1,s)+a*rand(i+1,j+1,s))}
+ const smooth=t=>{t=cl(t);return t*t*(3-2*t)},edge=(x,cut,width)=>smooth(.5+(x-cut)/(width*F)),line=(t,w)=>bell((t-round(t))/(w*F)),wave=t=>.5+.5*cos(t*tau)
+ function vor(x,y){
+  let u=floor(x),v=floor(y),a=5,b=5
+  for(let i=u-1;i<=u+1;i++)for(let j=v-1;j<=v+1;j++){
+   const d=sq(x-i-.09-.82*rand(i,j))+sq(y-j-.09-.82*rand(i,j,1))
+   if(d<a){b=a;a=d}else if(d<b)b=d
+  }
+  return [sqrt(a),sqrt(b)-sqrt(a)]
+ }
+ if(id.includes('-')&&studioStore().has(id)){
+   const fn=studioStore().get(id).fn({rand,noise,vor,cl,smooth,edge,line,bell,wave,frac,D,F,k})
+   return (u,v)=>{const dx=u-.5-p.offsetX,dy=v-.5-p.offsetY
+    return cl(fn((dx*A+dy*B)*S/p.stretch,(-dx*B+dy*A)*S)*p.gain)}
+ }
+ const ox=rand(1,1)*89,oy=rand(7,5)*47
+ return function(u,v){
+ const dx=u-.5-p.offsetX,dy=v-.5-p.offsetY
+ let x=(dx*A+dy*B)*S/p.stretch,y=(-dx*B+dy*A)*S
+ const X=x+ox,Y=y+oy,L=noise(X*4,Y*4),M=noise(X*18,Y*18,7),G=noise(X*88,Y*88,9),P=noise(X*281,Y*281,32)
+ const h=.48*L+.29*M+.16*G+.07*P,q=(L-.5)*.028+(M-.5)*.009,g=D*22,U=X*g+.27*M,V=Y*g+.3*G
+ const r=sqrt(x*x+y*y),t=atan2(y,x),l=abs(y+q),f=.32+.48*G+.20*P
+ let a=0
+ switch(id){
+ case 'warp':a=.16+.74*(sin(PI*U)*sin(PI*V)>0?wave(U):wave(V))*(.65+.48*G);break
+ case 'twill':a=(.15+.48*wave((U+V)/2)+.35*wave(1.5*V))*(.71+.38*M);break
+ case 'braid':a=(.13+.66*wave(U+1.05*abs(frac(V/3)-.5)*3)+.2*wave(V*2))*(.7+.3*G);break
+ case 'slub':a=edge(noise(X*9,Y*133*D)+.21*G,.82,.23)*f;break
+ case 'nap':a=edge(noise((X+q)*25,(Y+q)*110*D)+.22*M,.67,.3)*(.31+.69*L);break
+ case 'leather':{let [c,d]=vor((X+q)*19*D,(Y+q)*24*D);a=(1-bell(d/.095))*f*(1-.4*c);break}
+ case 'wood':a=.63*noise(X*3,(y+1.7*q+sin(x*7)*.018+oy)*78*D)+.31*noise(2*X,163*Y*D)+.06*P;break
+ case 'endgrain':a=(.5+.46*sin((r+q+.02*sin(t*4))*210*D+ox))*(.38+.64*M);break
+ case 'vein':a=line((Y+q*8)*4*D+1.2*L,.038)*(.4+.6*G);break
+ case 'pore':a=edge(noise(84*D*X,84*D*Y)+.15*P,.935,.17)*(.54+.46*M);break
+ case 'brush':a=.46*noise(3*X,230*Y*D)+.33*noise(12*X,79*Y*D)+.21*noise(2*X,Y*33*D);break
+ case 'turn':a=.49*wave((r+.0008*M)*85*D+ox)+.32*noise(r*225*D,oy)+.19*M;break
+ case 'peen':{let [c,d]=vor(X*12*D,Y*12*D);a=(.24+.58*bell(c/.38)+.17*bell(d/.08))*(.72+.33*M);break}
+ case 'knurl':a=pow((wave((X+Y)*g)*wave((X-Y)*g)),.32)*(.79+.21*P);break
+ case 'mesh':a=1-edge(Math.hypot(frac(U+.5*(floor(V)%2)-.27*M)-.5,frac(V-.3*G)-.5),.31,.055);break
+ case 'seam':case 'pairseam':{let b=id==='seam'?y:abs(y)-.083;let z=frac(U*.6)-.5;a=.76*bell((b+.004*(M-.5))/(.009*F))*edge(.38,abs(z),.08)+.56*bell(b/.018)*bell((abs(z)-.405)/.08);break}
+ case 'zip':{let b=abs(y),z=abs(frac(x*15*D+.5*(y>0)+ox)-.5);a=(1-edge(z,.21+.155*bell((b-.026)/.016),.06))*(1-edge(b,.076,.009))*f+.33*bell((b-.091)/.008);break}
+ case 'weld':a=(.32+.57*line((x-4*y*y+q*.12)*14*D,.21)+.19*M)*(1-edge(l,.095,.052));break
+ case 'bolt':a=.79*line(r*.999+.665,.009)+.45*bell((r-.297)/.008)+.85*(1-edge(l,.027,.012))*(1-edge(abs(x),.216,.011))+.19*M*(1-edge(r,.31,.03));break
+ case 'scratch':{let j=floor(Y*D*15),b=frac(Y*D*15)-.52+(rand(2,j)-.5)*x*.82; a=bell((b+.025*(G-.5))/(.024+.026*F))*edge(noise(X*4,j),.43,.26)*f;break}
+ case 'arc':a=line((r+.0012*G)*29*D+ox,.048)*edge(noise(r*50,3*t),.41,.24)*bell((r-.32)/.17)*f;break
+ case 'rub':a=bell((y+q+.026*sin(x*12))/.084)*bell(x/.29)*(.17+.87*noise(X*6,Y*117*D));break
+ case 'fray':a=edge(l,.01,.02)*(1-edge(l,.018+.112*noise(X*124*D,Y*7),.01))*f;break
+ case 'chip':a=edge(h+.095*noise(X*52,Y*47),.685-.067*(D-1),.059);break
+ case 'pit':a=edge(.5*G+.34*P+.16*L,.798-.061*(D-1),.077);break
+ case 'crackle':a=bell(vor((X+q)*7*D,(Y+q)*7*D)[1]/(.032*F))*edge(L+.5*M,.38,.4);break
+ case 'print':a=edge(.33*M+.37*G+.22*P+.08*L,.355+.071*(D-1),.151)*(.69+.31*M);break
+ case 'polish':a=bell((y+.035*sin(x*6+oy)+q)/(.146*F))*(.53+.46*noise(X*8,Y*41*D))*bell(x/.44);break
+ case 'powder':a=edge(.21*L+.22*M+.36*noise(11*X,8*Y,42)+.21*P,.508-.084*(D-1),.245)*(.41+.59*P);break
+ case 'shelf':a=bell((y+.8*q)/(.037+.135*M))*f*edge(h,.337-.11*(D-1),.44);break
+ case 'streak':a=edge(noise(60*D*(X+.27*q),Y*2)+.31*M,.9,.15)*(.26+.64*L)*edge(y+L,.36,.31);break
+ case 'tide':a=bell((r-.323-q*2.1)/(.013*F))*(.32+.68*G)+.16*(1-edge(r-q,.33,.05))*h;break
+ case 'wick':a=(1-edge(r-.076*noise(8*X,Y*165*D)-q*3,.231,.11))*(.42+.58*f);break
+ case 'splash':a=Math.max((1-edge(r-q*3,.15,.03))*f,edge(G+.18*M,.911-.051*(D-1),.074)*bell(r/.37),edge(M,.864,.07)*bell(r/.245));break
+ case 'oxide':a=edge(h,.52-.09*(D-1),.18)*(.39+.37*G+.24*P)+edge(G+.36*L,1.22,.092)*.47;break
+ case 'smear':a=bell(x/.45)*edge(noise(X*3,(Y+q+sq(x)*.15)*38*D)+.32*L,.53,.47)*bell(y/.17);break
+ case 'finger':{let d=Math.hypot(x*1.32+.17*y,y+.21*x*x);a=line((d+.0012*M+.006*sin(3*t))*31*D+ox,.215)*bell(d/.32)*f;break}
+ case 'ink':a=bell(y/.128)*(1-edge(abs(x),.25+.21*noise(9*X,Y*110),.07))*edge(noise(4*X,Y*87*D)+.48*L,.45,.27)*f;break
+ case 'stripe':a=edge(cos(tau*5*D*(x+y)+ox),0,.14);break
+ default:throw Error('Unknown asset '+id)
+ }
+ return cl(a*p.gain)
+ }
+}
+if(typeof module!=='undefined')module.exports=maskFor
+
+;
+/* The actual layer compiler and the offline viewer share this renderer.
+   RGB buffers. +Y tangent normals, top-left image origin. State packs opacity / target R / film. */
+'use strict'
+function surfaceMaps(asset,job,w,h,pattern){
+ const input=job.finish||{},p={age:.72,wet:.13,wick:.52,relief:asset.relief??.5,...input}
+ if(Object.keys(p).length!==4||![p.age,p.wet,p.wick].every(x=>Number.isFinite(x)&&x>=0&&x<=1)||!Number.isFinite(p.relief)||Math.abs(p.relief)>4)throw Error('Invalid surface response')
+ const {min,max,abs,round,sqrt}=Math,cl=x=>min(1,max(0,x)),byte=x=>round(cl(x)*255)
+ const n=w*h,field=new Float32Array(n),high=new Float32Array(n)
+ const [mask,normal,pigment,state]=Array.from({length:4},()=>new Uint8Array(n*3))
+ let lo=255,hi=0,total=0
+ for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i++){
+  const a=pattern((x+.5)/w,(y+.5)/h),b=byte(a)
+  if(!Number.isFinite(b))throw Error('Non-finite mask '+asset.id)
+  mask.fill(b,3*i,3*i+3);field[i]=a
+  lo=min(lo,b);hi=max(hi,b);total+=b
+ }
+ const sample=(src,x,y)=>src[min(h-1,max(0,y))*w+min(w-1,max(0,x))]
+ const mix=(a,b,t)=>a+(b-a)*t
+ const age=p.age,wick=p.wick,wet=p.wet
+ const lift=Math.max(1,round(Math.min(w,h)*(.001+wick*.007)))
+ for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i++){
+  const a=field[i],q=i*3
+  high[i]=a
+  if(asset.blood){
+   const nx=lift*2,halo=.25*(sample(field,x+nx,y)+sample(field,x-nx,y)+sample(field,x,y-lift)+sample(field,x,y+lift))
+   const broad=.25*(sample(field,x+lift,y+lift)+sample(field,x-lift,y-lift)+sample(field,x-lift,y+lift)+sample(field,x+lift,y-lift))
+   const edge=cl(1.8*(a-broad*.58-halo*.42)),bleed=cl((.45*halo+.55*broad-a)*2.1)
+   const core=cl(.77*a+.23*broad),dark=cl(core*.9+edge*.5*age)
+   const hue=cl(.51+age*.31-bleed*.4)
+   pigment[q]=round(mix(174-48*age,94-44*age,dark))
+   pigment[q+1]=round(mix(56+9*age,9+11*age,dark))
+   pigment[q+2]=round(mix(50-10*age,18-6*age,dark))
+   const film=cl((core-.14)*1.45)*(1-.63*wick)
+   state[q]=byte(cl(1-Math.pow(1-cl(a*1.13),1.39)+wick*bleed*.41)*(1-.045*wick))
+   state[q+1]=byte(.47+.23*age+.085*edge+.08*bleed-wet*(.25+.22*core)+.052*(hue-.65))
+   state[q+2]=byte(film)
+   high[i]=(a*(1-.68*wick)+.43*edge*age)*(1+.29*wet)
+  }else{
+   pigment[q]=round(176-93*a);pigment[q+1]=round(151-91*a);pigment[q+2]=round(124-81*a)
+   state[q]=byte(a);state[q+1]=byte(.43+.29*a)
+  }
+ }
+ for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i++){
+  const dx=(sample(high,x-1,y)-sample(high,x+1,y))*p.relief*w/460
+  const dy=(sample(high,x,y+1)-sample(high,x,y-1))*p.relief*h/460
+  const inv=1/sqrt(1+dx*dx+dy*dy)
+  normal[3*i]=round(128+127*dx*inv);normal[3*i+1]=round(128+127*dy*inv);normal[3*i+2]=round(128+127*inv)
+ }
+ return {mask,normal,pigment,state,lo,hi,mean:total/(255*n)}
+}
+if(typeof module!=='undefined')module.exports=surfaceMaps
+
+;
+/* Orthographic sphere renderer. Each pixel intersects the actual unit sphere.
+   The object rotates under a fixed studio light. No network or GPU required. */
+function surfaceOrbit($){
+ const canvas=$('orbit'),ctx=canvas.getContext('2d')
+ const {sin,cos,PI,atan2,asin,sqrt,min,max,floor,exp,hypot}=Math
+ let yaw=0,pitch=0,zoom=1,running=false,frame=0,previous=0,texture
+ const pointers=new Map()
+ const clamp=(v,a,b)=>min(b,max(a,v))
+ const pixels=ctx.createImageData(canvas.width,canvas.width)
+
+ // Precompute preview albedo (approximately linear), tangent vectors and roughness.
+ // Keep these buffers independent of the raw channels used by the PNG exporter.
+ function update(size,color,normal,roughness,local,blood){
+  const texels=new Float32Array(size*size*7)
+  for(let i=0,p=0;i<size*size;i++,p+=7){
+   for(let k=0;k<3;k++){
+    texels[p+k]=color[4*i+k]**2
+    texels[p+3+k]=(normal[3*i+k]-128)/127
+   }
+   texels[p+6]=roughness[i]/255
+  }
+  texture={size,texels,local,blood}
+  paint()
+ }
+ function shade(img){
+  const {size,texels,local,blood}=texture,n=img.width,out=img.data
+  const radius=n*.436*zoom,c=cos(pitch),s=sin(pitch)
+  // Rear hemisphere is deliberately bare for local decals. For full-surface
+  // samples mirror the U coordinate AND its tangent to avoid an edge mismatch.
+  const angle=yaw/PI,sample=new Float32Array(7)
+  const bare=blood?[141**2,119**2,100**2,0,0,1,.79]:[176**2,151**2,124**2,0,0,1,.43]
+  out.fill(0)
+  for(let j=0;j<n;j++){
+   const y=(n*.5-j-.5)/radius,r2=1-y*y
+   if(r2<=0)continue
+   const span=sqrt(r2)*radius
+   for(let i=max(0,Math.ceil(n*.5-.5-span));i<min(n,n*.5-.5+span);i++){
+    const x=(i+.5-n*.5)/radius,z=sqrt(max(0,r2-x*x)),idx=(j*n+i)*4
+    // Undo the X rotation, then subtract yaw in longitude space.
+    const h=y*c+z*s,f=z*c-y*s,inv=1/sqrt(max(1e-12,x*x+f*f))
+    let u=.5+atan2(x,f)/PI-angle
+    u-=2*floor((u+.5)*.5)
+    const back=u<0||u>1
+    let m=bare
+    if(!back||!local){
+     m=sample
+     if(back)u=u<0?-u:2-u
+     const a=clamp(u*size-.5,0,size-1),b=clamp((.5-asin(clamp(h,-1,1))/PI)*size-.5,0,size-1)
+     const ix=floor(a),iy=floor(b),dx=a-ix,dy=b-iy
+     const tl=(iy*size+ix)*7,tr=tl+(ix<size-1?7:0)
+     const bl=tl+(iy<size-1?size*7:0),br=bl+tr-tl
+     const w0=(1-dx)*(1-dy),w1=dx*(1-dy),w2=(1-dx)*dy,w3=dx*dy
+     for(let k=0;k<7;k++)m[k]=texels[tl+k]*w0+texels[tr+k]*w1+texels[bl+k]*w2+texels[br+k]*w3
+    }
+    // Tangent = normalized cross(rotated north, geometric normal).
+    // Bitangent = cross(N,T), pointing up for OpenGL +Y normal maps.
+    const tx=f*inv,ty=s*x*inv,tz=-c*x*inv
+    const du=back?-m[3]:m[3],dv=m[4],dn=m[5]
+    let nx=du*tx+dv*(y*tz-z*ty)+dn*x
+    let ny=du*ty+dv*(z*tx-x*tz)+dn*y
+    let nz=du*tz+dv*(x*ty-y*tx)+dn*z
+    const len=1/sqrt(max(1e-8,nx*nx+ny*ny+nz*nz))
+    nx*=len;ny*=len;nz*=len
+    // Broad key, cooler rim and a roughness-dependent softbox highlight.
+    const key=max(0,-.51*nx+.68*ny+.5268*nz)
+    const rim=max(0,.82*nx+.36*ny-.445*nz)
+    const diffuse=.31+.13*ny+.92*key
+    const nh=max(0,-.292*nx+.389*ny+.8736*nz)
+    const spread=.009+.32*m[6]**4
+    const lobe=spread/(spread+max(0,1-nh*nh))
+    const spec=65535*(.017*lobe*lobe*key/spread+.115*rim**4+.072*(1-clamp(nz,0,1))**4)
+    out[idx]=sqrt(m[0]*(diffuse+.45*rim)+spec)
+    out[idx+1]=sqrt(m[1]*(diffuse+.57*rim)+spec)
+    out[idx+2]=sqrt(m[2]*(diffuse+.77*rim)+1.04*spec)
+    out[idx+3]=255*min(1,z*z*radius*.5)
+   }
+  }
+ }
+ function paint(){
+  if(!texture||canvas.hidden)return
+  shade(pixels);ctx.putImageData(pixels,0,0)
+ }
+ function request(){if(!frame)frame=requestAnimationFrame(animate)}
+ function animate(now){
+  frame=0
+  if(running){
+   if(previous)yaw=(yaw+min(now-previous,100)*.00042)%(2*PI)
+   previous=now
+   request()
+  }
+  paint()
+ }
+ function spin(on){
+  running=on;previous=0
+  $('spin').textContent=on?'暂停旋转':'自动旋转'
+  $('spin').setAttribute('aria-pressed',String(on))
+  $('spin').classList.toggle('on',on)
+  if(on)request()
+ }
+ function stop(){spin(false)}
+ function move(dx,dy,factor=1){
+  stop()
+  yaw=(yaw+dx)%(2*PI);pitch=clamp(pitch+dy,-PI/2,PI/2)
+  zoom=clamp(zoom*factor,.65,4)
+  $('zoomRead').textContent=Math.round(100*zoom)+'%'
+  request()
+ }
+ function reset(){yaw=pitch=0;zoom=1;move(0,0)}
+ function snapshot(target,n){
+  target.width=target.height=n
+  const dst=target.getContext('2d'),img=dst.createImageData(n,n)
+  shade(img);dst.putImageData(img,0,0)
+ }
+ $('home').onclick=canvas.ondblclick=reset
+ $('spin').onclick=()=>spin(!running)
+ $('smaller').onclick=()=>move(0,0,1/1.16)
+ $('larger').onclick=()=>move(0,0,1.16)
+ canvas.onpointerdown=e=>{
+  if(e.button!==0||pointers.size>=2)return
+  stop();canvas.setPointerCapture(e.pointerId)
+  pointers.set(e.pointerId,e)
+ }
+ const distance=(a,b)=>hypot(a.clientX-b.clientX,a.clientY-b.clientY)
+ canvas.onpointermove=e=>{
+  const last=pointers.get(e.pointerId)
+  if(!last)return
+  pointers.set(e.pointerId,e)
+  if(pointers.size===2){
+   const other=Array.from(pointers.values()).find(p=>p!==e)
+   move(0,0,max(1,distance(e,other))/max(1,distance(last,other)))
+  }else{
+   const gain=2.7/(canvas.clientWidth*zoom)
+   move((e.clientX-last.clientX)*gain,(e.clientY-last.clientY)*gain)
+  }
+ }
+ canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=e=>pointers.delete(e.pointerId)
+ canvas.addEventListener('wheel',e=>{
+  e.preventDefault()
+  move(0,0,exp(-clamp(e.deltaY*(e.deltaMode?16:1),-200,200)*.0015))
+ },{passive:false})
+ canvas.onkeydown=e=>{
+  const keys={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,-.15],ArrowDown:[0,.15],'+':[0,0,1.16],'=':[0,0,1.16],'-':[0,0,1/1.16]}
+  if(e.key==='Home')reset()
+  else if(e.key===' ')spin(!running)
+  else if(Object.hasOwn(keys,e.key))move(...keys[e.key])
+  else return
+  e.preventDefault()
+ }
+ return {update,reset,stop,snapshot}
+}
+
+</script><script>
+function proceduralGallery(engine,generate,paint){
+ const cache=new Map(),active=new Map(),pending=new Map()
+ let worker,busy=false
+ function start(){
+  const next=pending.entries().next().value
+  if(!next||busy)return
+  const [element,item]=next
+  pending.delete(element)
+  if(!element.isConnected){start();return}
+  if(cache.has(item.id)){element.src=cache.get(item.id);observer.unobserve(element);start();return}
+  busy=true
+  if(worker)worker.postMessage(item)
+  else requestAnimationFrame(()=>finish(item,generate(item)))
+ }
+ function finish(item,data){
+  const src=paint(item,data)
+  cache.set(item.id,src)
+  for(const [el,it] of active)if(it.id===item.id){
+    if(el.isConnected)el.src=src
+    observer.unobserve(el);active.delete(el);pending.delete(el)
+  }
+  busy=false
+  start()
+ }
+ try{
+  const workerCode=engine+'\n;self.onmessage=e=>self.postMessage([e.data,('+generate.toString()+')(e.data)])'
+  const url=URL.createObjectURL(new Blob([workerCode],{type:'text/javascript'}))
+  try{worker=new Worker(url)}finally{URL.revokeObjectURL(url)}
+  worker.onmessage=e=>finish(...e.data)
+  worker.onerror=()=>{worker.terminate();worker=null;busy=false;for(const [el,item] of active)pending.set(el,item);start()}
+ }catch{worker=null}
+ const observer=new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries){
+   if(!active.has(target))continue
+   if(isIntersecting)pending.set(target,active.get(target))
+   else pending.delete(target)
+  }
+  start()
+ },{rootMargin:'140px'})
+ function reset(){
+  observer.disconnect();active.clear();pending.clear()
+ }
+ function watch(el,item){
+  if(cache.has(item.id))el.src=cache.get(item.id)
+  else {active.set(el,item);observer.observe(el)}
+ }
+ return {reset,watch}
+}
+const list=[{"id":"warp","name":"平纹经纬","group":"纤维与基材","tags":["帆布","棉布","衬里"],"rule":"经纬轴对齐裁片，避免撞上已有织纹","mode":"面内","relief":0.78,"section":"经典"},{"id":"twill","name":"斜纹交织","group":"纤维与基材","tags":["斜纹布","牛仔","工装"],"rule":"顺布料实际斜纹方向","mode":"面内","relief":0.6,"section":"经典"},{"id":"braid","name":"人字编带","group":"纤维与基材","tags":["织带","绑带","尼龙","编织"],"rule":"沿织带长度布置，转弯随路径","mode":"面内","relief":0.5,"section":"经典"},{"id":"slub","name":"纱结与抽丝","group":"纤维与基材","tags":["粗麻","帆布","纤维","磨毛"],"rule":"低占比浅色纱线与长短不一的结","mode":"面内","relief":0.5,"section":"经典"},{"id":"nap","name":"短绒倒伏","group":"纤维与基材","tags":["绒布","毛毡","麂皮"],"rule":"局部梳理方向和光泽独立","mode":"面内","relief":0.26,"section":"经典"},{"id":"leather","name":"皮革粒面","group":"纤维与基材","tags":["皮面","压纹","皮革"],"rule":"凹沟处保留染色，避免过厚","mode":"面内","relief":0.5,"section":"经典"},{"id":"wood","name":"长向木纤维","group":"纤维与基材","tags":["木柄","木材","木纹","木板"],"rule":"长轴随构件，端面另作","mode":"面内","relief":0.5,"section":"经典"},{"id":"endgrain","name":"木材端纹","group":"纤维与基材","tags":["端面","年轮","木材"],"rule":"对齐端纹中心","mode":"局部","relief":0.5,"section":"经典"},{"id":"vein","name":"石材细脉","group":"纤维与基材","tags":["石材","陶瓷","矿石","玉石"],"rule":"按纹脉稀疏度控制大小","mode":"面内","relief":0.5,"section":"经典"},{"id":"pore","name":"细孔和气泡","group":"纤维与基材","tags":["混凝土","石材","泡棉","塑料"],"rule":"小孔改变微法线，底色克制","mode":"面内","relief":-0.63,"section":"经典"},{"id":"brush","name":"金属拉丝","group":"加工与结构","tags":["钢材","铝合金","拉丝","金属"],"rule":"成束加工纹沿切削轴","mode":"面内","relief":0.34,"section":"经典"},{"id":"turn","name":"同心车纹","group":"加工与结构","tags":["黄铜","车削","旋钮","端面"],"rule":"圆心与零件轴对齐","mode":"局部","relief":0.5,"section":"经典"},{"id":"peen","name":"锤纹起伏","group":"加工与结构","tags":["锻造","钢材","锤纹"],"rule":"低频压坑叠加小面积擦亮","mode":"面内","relief":0.5,"section":"经典"},{"id":"knurl","name":"菱形滚花","group":"加工与结构","tags":["握持","滚花","金属"],"rule":"圆柱展开后按周长配齿","mode":"面内","relief":1.1,"section":"经典"},{"id":"mesh","name":"冲孔网眼","group":"加工与结构","tags":["格栅","孔板","网布"],"rule":"透孔轮廓明显时改用网格","mode":"面内","relief":0.5,"section":"经典"},{"id":"seam","name":"压线与针孔","group":"加工与结构","tags":["缝线","布料","皮革","包边"],"rule":"线迹长度匹配实物，已有几何时只补针孔","mode":"沿边","relief":0.5,"section":"经典"},{"id":"pairseam","name":"双道明线","group":"加工与结构","tags":["双排缝线","织带","帆布"],"rule":"两道平行落针沿边缝合","mode":"沿边","relief":0.5,"section":"经典"},{"id":"zip","name":"两列交错齿","group":"加工与结构","tags":["拉链","门襟","五金"],"rule":"沿闭合路径布置，近景采用几何","mode":"沿边","relief":1.3,"section":"经典"},{"id":"weld","name":"焊缝鱼鳞","group":"加工与结构","tags":["焊接","金属","管线"],"rule":"沿焊道重复，控制热变色宽度","mode":"沿边","relief":0.5,"section":"经典"},{"id":"bolt","name":"开槽紧固件","group":"加工与结构","tags":["螺钉","紧固件","螺栓"],"rule":"远景压印用，近景以几何为主","mode":"局部","relief":0.5,"section":"经典"},{"id":"scratch","name":"断续划痕","group":"痕迹与磨损","tags":["浅划","划伤","金属","塑料"],"rule":"少数主划与断续浅线","mode":"面内","relief":-0.63,"section":"经典"},{"id":"arc","name":"旋转擦痕","group":"痕迹与磨损","tags":["旋转","旋钮","锁扣"],"rule":"围绕真实轴心，限定转角","mode":"局部","relief":0.5,"section":"经典"},{"id":"rub","name":"成束擦亮","group":"痕迹与磨损","tags":["手握","摩擦","抛光","磨亮"],"rule":"摩擦轨迹内压低粗糙度","mode":"局部","relief":0.5,"section":"经典"},{"id":"fray","name":"断边起毛","group":"痕迹与磨损","tags":["帆布","织带","绒毛","磨毛"],"rule":"在真实缝边或暴露边界打断纤维","mode":"沿边","relief":0.5,"section":"经典"},{"id":"chip","name":"掉漆破口","group":"痕迹与磨损","tags":["掉漆","剥落","涂层"],"rule":"确认基材后再改变金属度","mode":"面内","relief":-0.78,"section":"经典"},{"id":"pit","name":"微点蚀","group":"痕迹与磨损","tags":["点蚀","金属","氧化"],"rule":"凹坑成簇，保留完整金属区","mode":"面内","relief":-0.94,"section":"经典"},{"id":"crackle","name":"不规则龟裂","group":"痕迹与磨损","tags":["裂纹","釉面","皮革"],"rule":"裂缝深度与材料厚度匹配","mode":"面内","relief":0.5,"section":"经典"},{"id":"print","name":"褪色印刷","group":"痕迹与磨损","tags":["印刷","油漆","图案"],"rule":"用实际图案作裁切，禁止自行添加标识","mode":"面内","relief":0,"section":"经典"},{"id":"polish","name":"局部磨浅","group":"痕迹与磨损","tags":["褪色","磨浅","边缘"],"rule":"软过渡留出主要磨浅区域","mode":"局部","relief":0,"section":"经典"},{"id":"powder","name":"干尘团簇","group":"沉积与附着","tags":["粉尘","积灰","台阶","沉积"],"rule":"受落向与可达性限制","mode":"面内","relief":0.5,"section":"经典"},{"id":"shelf","name":"槽沿积灰","group":"沉积与附着","tags":["台阶","缝边","肩部","沟槽"],"rule":"由朝向和遮挡决定位置","mode":"沿边","relief":0.1,"section":"经典"},{"id":"streak","name":"流痕水线","group":"沉积与附着","tags":["水痕","雨水","锈水"],"rule":"按重力方向和遮挡路径排布","mode":"面内","relief":0.5,"section":"经典"},{"id":"tide","name":"干涸边缘","group":"沉积与附着","tags":["水迹","晕圈","干涸"],"rule":"淡核心与局部浓集的边缘","mode":"局部","relief":0.5,"section":"经典"},{"id":"wick","name":"毛细浸润","group":"沉积与附着","tags":["纤维","渗色","吸色","污渍"],"rule":"沿纤维不均匀扩散，保持透底","mode":"局部","relief":0.5,"section":"经典"},{"id":"splash","name":"飞溅斑点","group":"沉积与附着","tags":["飞溅","斑点","附着物"],"rule":"需原画或用户支持，次斑随主斑衰减","mode":"局部","relief":0.5,"section":"经典"},{"id":"oxide","name":"氧化斑群","group":"沉积与附着","tags":["锈蚀","氧化","铜锈","钢锈"],"rule":"覆盖层与裸金属分开","mode":"面内","relief":0.5,"section":"经典"},{"id":"smear","name":"擦拭残留","group":"沉积与附着","tags":["擦拭","油污","手印"],"rule":"有方向的断续擦拭，留干净路径","mode":"面内","relief":0.12,"section":"经典"},{"id":"finger","name":"局部指纹","group":"沉积与附着","tags":["手指","印痕","玻璃"],"rule":"只在有接触依据且可分辨处","mode":"局部","relief":0.08,"section":"经典"},{"id":"ink","name":"颜料笔触","group":"沉积与附着","tags":["彩绘","手绘","颜料","刷痕"],"rule":"主笔迹与部分透底","mode":"局部","relief":0.08,"section":"经典"},{"id":"stripe","name":"斜向警示带","group":"沉积与附着","tags":["警示条","条纹","贴花"],"rule":"先确认方向数量，裁切到真实图形","mode":"面内","relief":0.5,"section":"经典"},{"id":"fx-drops-1","name":"单滴毛边","group":"血渍 · 落滴","tags":["滴落","血滴","血渍","血迹","blood"],"mode":"局部","relief":0.44,"rule":"主滴颜色最浓，边缘与卫星点保留材质透色","blood":true,"section":"痕迹"},{"id":"fx-drops-2","name":"多滴相接","group":"血渍 · 落滴","tags":["滴落","血滴","血渍","血迹","blood"],"mode":"局部","relief":0.44,"rule":"主滴颜色最浓，边缘与卫星点保留材质透色","blood":true,"section":"痕迹"},{"id":"fx-drops-3","name":"斜落拖尾","group":"血渍 · 落滴","tags":["滴落","血滴","血渍","血迹","blood"],"mode":"局部","relief":0.44,"rule":"主滴颜色最浓，边缘与卫星点保留材质透色","blood":true,"section":"痕迹"},{"id":"fx-drops-4","name":"干滴深环","group":"血渍 · 落滴","tags":["滴落","血滴","血渍","血迹","blood"],"mode":"局部","relief":0.44,"rule":"主滴颜色最浓，边缘与卫星点保留材质透色","blood":true,"section":"痕迹"},{"id":"fx-flow-1","name":"单线凝滴","group":"血渍 · 流挂","tags":["流挂","重力","血渍","血迹","blood"],"mode":"局部","relief":0.49,"rule":"按重力和毛细通道确定流向，末端局部堆积","blood":true,"section":"痕迹"},{"id":"fx-flow-2","name":"分汊流痕","group":"血渍 · 流挂","tags":["流挂","重力","血渍","血迹","blood"],"mode":"局部","relief":0.49,"rule":"按重力和毛细通道确定流向，末端局部堆积","blood":true,"section":"痕迹"},{"id":"fx-flow-3","name":"多股不等长流挂","group":"血渍 · 流挂","tags":["流挂","重力","血渍","血迹","blood"],"mode":"局部","relief":0.49,"rule":"按重力和毛细通道确定流向，末端局部堆积","blood":true,"section":"痕迹"},{"id":"fx-flow-4","name":"包边下渗","group":"血渍 · 流挂","tags":["流挂","重力","血渍","血迹","blood"],"mode":"局部","relief":0.49,"rule":"按重力和毛细通道确定流向，末端局部堆积","blood":true,"section":"痕迹"},{"id":"fx-wipe-1","name":"横向擦开","group":"血渍 · 擦印","tags":["擦拭","迁色","血渍","血迹","blood"],"mode":"局部","relief":0.21,"rule":"浓的一端与擦净路径分离，沿受力方向断续","blood":true,"section":"痕迹"},{"id":"fx-wipe-2","name":"弧形抹痕","group":"血渍 · 擦印","tags":["擦拭","迁色","血渍","血迹","blood"],"mode":"局部","relief":0.21,"rule":"浓的一端与擦净路径分离，沿受力方向断续","blood":true,"section":"痕迹"},{"id":"fx-wipe-3","name":"指腹拖擦","group":"血渍 · 擦印","tags":["擦拭","迁色","血渍","血迹","blood"],"mode":"局部","relief":0.21,"rule":"浓的一端与擦净路径分离，沿受力方向断续","blood":true,"section":"痕迹"},{"id":"fx-wipe-4","name":"折返擦拭","group":"血渍 · 擦印","tags":["擦拭","迁色","血渍","血迹","blood"],"mode":"局部","relief":0.21,"rule":"浓的一端与擦净路径分离，沿受力方向断续","blood":true,"section":"痕迹"},{"id":"fx-soak-1","name":"织物浸润","group":"血渍 · 吸附","tags":["吸附","渗色","布面","血渍","血迹","blood"],"mode":"局部","relief":0.14,"rule":"让底纹穿过渗入区，微法线只留给表面残留","blood":true,"section":"痕迹"},{"id":"fx-soak-2","name":"线迹洇色","group":"血渍 · 吸附","tags":["吸附","渗色","布面","血渍","血迹","blood"],"mode":"局部","relief":0.14,"rule":"让底纹穿过渗入区，微法线只留给表面残留","blood":true,"section":"痕迹"},{"id":"fx-soak-3","name":"交织渗染","group":"血渍 · 吸附","tags":["吸附","渗色","布面","血渍","血迹","blood"],"mode":"局部","relief":0.14,"rule":"让底纹穿过渗入区，微法线只留给表面残留","blood":true,"section":"痕迹"},{"id":"fx-soak-4","name":"折角吸色","group":"血渍 · 吸附","tags":["吸附","渗色","布面","血渍","血迹","blood"],"mode":"局部","relief":0.14,"rule":"让底纹穿过渗入区，微法线只留给表面残留","blood":true,"section":"痕迹"},{"id":"fx-mist-1","name":"扇面细溅","group":"血渍 · 飞溅","tags":["飞溅","斑点","血渍","血迹","blood"],"mode":"局部","relief":0.34,"rule":"区分落点大小和密度，主次有别","blood":true,"section":"痕迹"},{"id":"fx-mist-2","name":"甩落点链","group":"血渍 · 飞溅","tags":["飞溅","斑点","血渍","血迹","blood"],"mode":"局部","relief":0.34,"rule":"区分落点大小和密度，主次有别","blood":true,"section":"痕迹"},{"id":"fx-mist-3","name":"局部雾点","group":"血渍 · 飞溅","tags":["飞溅","斑点","血渍","血迹","blood"],"mode":"局部","relief":0.34,"rule":"区分落点大小和密度，主次有别","blood":true,"section":"痕迹"},{"id":"fx-mist-4","name":"侧向飞点","group":"血渍 · 飞溅","tags":["飞溅","斑点","血渍","血迹","blood"],"mode":"局部","relief":0.34,"rule":"区分落点大小和密度，主次有别","blood":true,"section":"痕迹"},{"id":"fx-clot-1","name":"龟裂结痂","group":"血渍 · 干结","tags":["干涸","结痂","血渍","血迹","blood"],"mode":"局部","relief":0.82,"rule":"干斑分深芯、浅渗、收缩边和零散残屑","blood":true,"section":"痕迹"},{"id":"fx-clot-2","name":"剥落残斑","group":"血渍 · 干结","tags":["干涸","结痂","血渍","血迹","blood"],"mode":"局部","relief":0.82,"rule":"干斑分深芯、浅渗、收缩边和零散残屑","blood":true,"section":"痕迹"},{"id":"fx-clot-3","name":"多层干斑","group":"血渍 · 干结","tags":["干涸","结痂","血渍","血迹","blood"],"mode":"局部","relief":0.82,"rule":"干斑分深芯、浅渗、收缩边和零散残屑","blood":true,"section":"痕迹"},{"id":"fx-clot-4","name":"磨去中心","group":"血渍 · 干结","tags":["干涸","结痂","血渍","血迹","blood"],"mode":"局部","relief":0.82,"rule":"干斑分深芯、浅渗、收缩边和零散残屑","blood":true,"section":"痕迹"},{"id":"fx-oil-1","name":"油污擦痕","group":"油脂与水迹","tags":["油迹","机油"],"mode":"局部","relief":0.09,"rule":"薄膜以粗糙度为主，顺接触位置控制","blood":false,"section":"痕迹"},{"id":"fx-oil-2","name":"指尖油膜","group":"油脂与水迹","tags":["油迹","机油"],"mode":"局部","relief":0.09,"rule":"薄膜以粗糙度为主，顺接触位置控制","blood":false,"section":"痕迹"},{"id":"fx-oil-3","name":"润滑环","group":"油脂与水迹","tags":["油迹","机油"],"mode":"局部","relief":0.09,"rule":"薄膜以粗糙度为主，顺接触位置控制","blood":false,"section":"痕迹"},{"id":"fx-oil-4","name":"油污甩线","group":"油脂与水迹","tags":["油迹","机油"],"mode":"局部","relief":0.09,"rule":"薄膜以粗糙度为主，顺接触位置控制","blood":false,"section":"痕迹"},{"id":"fx-water-1","name":"杯底水圈","group":"油脂与水迹","tags":["水渍","潮湿","水垢"],"mode":"局部","relief":0.28,"rule":"水垢与水膜应有不同的光泽","blood":false,"section":"痕迹"},{"id":"fx-water-2","name":"错位双圈","group":"油脂与水迹","tags":["水渍","潮湿","水垢"],"mode":"局部","relief":0.28,"rule":"水垢与水膜应有不同的光泽","blood":false,"section":"痕迹"},{"id":"fx-water-3","name":"水垢边界","group":"油脂与水迹","tags":["水渍","潮湿","水垢"],"mode":"局部","relief":0.28,"rule":"水垢与水膜应有不同的光泽","blood":false,"section":"痕迹"},{"id":"fx-water-4","name":"连珠水滴","group":"油脂与水迹","tags":["水渍","潮湿","水垢"],"mode":"局部","relief":0.28,"rule":"水垢与水膜应有不同的光泽","blood":false,"section":"痕迹"},{"id":"fx-run-1","name":"雨淋竖痕","group":"油脂与水迹","tags":["雨水","水道","冲刷"],"mode":"沿边","relief":0.23,"rule":"对齐重力方向，源头落在真正的开口","blood":false,"section":"痕迹"},{"id":"fx-run-2","name":"缝口滴漏","group":"油脂与水迹","tags":["雨水","水道","冲刷"],"mode":"沿边","relief":0.23,"rule":"对齐重力方向，源头落在真正的开口","blood":false,"section":"痕迹"},{"id":"fx-run-3","name":"玻璃流道","group":"油脂与水迹","tags":["雨水","水道","冲刷"],"mode":"沿边","relief":0.23,"rule":"对齐重力方向，源头落在真正的开口","blood":false,"section":"痕迹"},{"id":"fx-run-4","name":"扇形冲刷","group":"油脂与水迹","tags":["雨水","水道","冲刷"],"mode":"沿边","relief":0.23,"rule":"对齐重力方向，源头落在真正的开口","blood":false,"section":"痕迹"},{"id":"fx-mud-1","name":"下沿泥斑","group":"沉积与侵蚀","tags":["泥浆","泥块"],"mode":"局部","relief":1,"rule":"厚处需调整介质，边缘保留破碎感","blood":false,"section":"痕迹"},{"id":"fx-mud-2","name":"溅泥团块","group":"沉积与侵蚀","tags":["泥浆","泥块"],"mode":"局部","relief":1,"rule":"厚处需调整介质，边缘保留破碎感","blood":false,"section":"痕迹"},{"id":"fx-mud-3","name":"嵌泥裂缝","group":"沉积与侵蚀","tags":["泥浆","泥块"],"mode":"局部","relief":1,"rule":"厚处需调整介质，边缘保留破碎感","blood":false,"section":"痕迹"},{"id":"fx-mud-4","name":"泥浆龟裂","group":"沉积与侵蚀","tags":["泥浆","泥块"],"mode":"局部","relief":1,"rule":"厚处需调整介质，边缘保留破碎感","blood":false,"section":"痕迹"},{"id":"fx-rust-1","name":"锈蚀簇","group":"沉积与侵蚀","tags":["锈蚀","氧化"],"mode":"局部","relief":0.82,"rule":"从涂层破口和积水起始，保留完好的底层","blood":false,"section":"痕迹"},{"id":"fx-rust-2","name":"钉头锈晕","group":"沉积与侵蚀","tags":["锈蚀","氧化"],"mode":"局部","relief":0.82,"rule":"从涂层破口和积水起始，保留完好的底层","blood":false,"section":"痕迹"},{"id":"fx-rust-3","name":"锈水拖线","group":"沉积与侵蚀","tags":["锈蚀","氧化"],"mode":"局部","relief":0.82,"rule":"从涂层破口和积水起始，保留完好的底层","blood":false,"section":"痕迹"},{"id":"fx-rust-4","name":"边缘锈皮","group":"沉积与侵蚀","tags":["锈蚀","氧化"],"mode":"局部","relief":0.82,"rule":"从涂层破口和积水起始，保留完好的底层","blood":false,"section":"痕迹"},{"id":"fx-salt-1","name":"盐析晶点","group":"沉积与侵蚀","tags":["泛白","盐析","风化"],"mode":"局部","relief":0.63,"rule":"成因决定沉积边界，检查颗粒尺寸","blood":false,"section":"痕迹"},{"id":"fx-salt-2","name":"多重潮线","group":"沉积与侵蚀","tags":["泛白","盐析","风化"],"mode":"局部","relief":0.63,"rule":"成因决定沉积边界，检查颗粒尺寸","blood":false,"section":"痕迹"},{"id":"fx-salt-3","name":"粉化浮边","group":"沉积与侵蚀","tags":["泛白","盐析","风化"],"mode":"局部","relief":0.63,"rule":"成因决定沉积边界，检查颗粒尺寸","blood":false,"section":"痕迹"},{"id":"fx-salt-4","name":"斑驳结霜","group":"沉积与侵蚀","tags":["泛白","盐析","风化"],"mode":"局部","relief":0.63,"rule":"成因决定沉积边界，检查颗粒尺寸","blood":false,"section":"痕迹"},{"id":"fx-dust-1","name":"斜向风积","group":"沉积与侵蚀","tags":["积灰","落尘"],"mode":"沿边","relief":0.13,"rule":"与可达性和擦扫遮罩相交，密闭区不自动积尘","blood":false,"section":"痕迹"},{"id":"fx-dust-2","name":"角落压尘","group":"沉积与侵蚀","tags":["积灰","落尘"],"mode":"沿边","relief":0.13,"rule":"与可达性和擦扫遮罩相交，密闭区不自动积尘","blood":false,"section":"痕迹"},{"id":"fx-dust-3","name":"掸扫残留","group":"沉积与侵蚀","tags":["积灰","落尘"],"mode":"沿边","relief":0.13,"rule":"与可达性和擦扫遮罩相交，密闭区不自动积尘","blood":false,"section":"痕迹"},{"id":"fx-dust-4","name":"凹槽粉尘","group":"沉积与侵蚀","tags":["积灰","落尘"],"mode":"沿边","relief":0.13,"rule":"与可达性和擦扫遮罩相交，密闭区不自动积尘","blood":false,"section":"痕迹"},{"id":"fx-burn-1","name":"烟熏羽流","group":"沉积与侵蚀","tags":["烧灼","烟熏"],"mode":"局部","relief":0.35,"rule":"仅按原画热损伤范围加色，焦痕不能作阴影","blood":false,"section":"痕迹"},{"id":"fx-burn-2","name":"炭化裂边","group":"沉积与侵蚀","tags":["烧灼","烟熏"],"mode":"局部","relief":0.35,"rule":"仅按原画热损伤范围加色，焦痕不能作阴影","blood":false,"section":"痕迹"},{"id":"fx-burn-3","name":"火星散点","group":"沉积与侵蚀","tags":["烧灼","烟熏"],"mode":"局部","relief":0.35,"rule":"仅按原画热损伤范围加色，焦痕不能作阴影","blood":false,"section":"痕迹"},{"id":"fx-burn-4","name":"灼环","group":"沉积与侵蚀","tags":["烧灼","烟熏"],"mode":"局部","relief":0.35,"rule":"仅按原画热损伤范围加色，焦痕不能作阴影","blood":false,"section":"痕迹"},{"id":"fx-scuff-1","name":"鞋跟弧擦","group":"使用痕迹","tags":["擦伤","摩擦"],"mode":"局部","relief":-0.45,"rule":"方向跟随运动轨迹，局部压亮或磨粗","blood":false,"section":"痕迹"},{"id":"fx-scuff-2","name":"交叉擦花","group":"使用痕迹","tags":["擦伤","摩擦"],"mode":"局部","relief":-0.45,"rule":"方向跟随运动轨迹，局部压亮或磨粗","blood":false,"section":"痕迹"},{"id":"fx-scuff-3","name":"宽窄擦带","group":"使用痕迹","tags":["擦伤","摩擦"],"mode":"局部","relief":-0.45,"rule":"方向跟随运动轨迹，局部压亮或磨粗","blood":false,"section":"痕迹"},{"id":"fx-scuff-4","name":"折线擦痕","group":"使用痕迹","tags":["擦伤","摩擦"],"mode":"局部","relief":-0.45,"rule":"方向跟随运动轨迹，局部压亮或磨粗","blood":false,"section":"痕迹"},{"id":"fx-score-1","name":"扇状刀痕","group":"使用痕迹","tags":["深划","刮痕","刻痕"],"mode":"局部","relief":-0.84,"rule":"沟芯与翻起边缘分开，控制最大深度","blood":false,"section":"痕迹"},{"id":"fx-score-2","name":"并列细划","group":"使用痕迹","tags":["深划","刮痕","刻痕"],"mode":"局部","relief":-0.84,"rule":"沟芯与翻起边缘分开，控制最大深度","blood":false,"section":"痕迹"},{"id":"fx-score-3","name":"碎裂划线","group":"使用痕迹","tags":["深划","刮痕","刻痕"],"mode":"局部","relief":-0.84,"rule":"沟芯与翻起边缘分开，控制最大深度","blood":false,"section":"痕迹"},{"id":"fx-score-4","name":"单道深槽","group":"使用痕迹","tags":["深划","刮痕","刻痕"],"mode":"局部","relief":-0.84,"rule":"沟芯与翻起边缘分开，控制最大深度","blood":false,"section":"痕迹"},{"id":"fx-wear-1","name":"包角掉色","group":"使用痕迹","tags":["磨边","掉漆"],"mode":"沿边","relief":-0.38,"rule":"对齐真实凸缘，再判断是否磨穿","blood":false,"section":"痕迹"},{"id":"fx-wear-2","name":"斑点磕边","group":"使用痕迹","tags":["磨边","掉漆"],"mode":"沿边","relief":-0.38,"rule":"对齐真实凸缘，再判断是否磨穿","blood":false,"section":"痕迹"},{"id":"fx-wear-3","name":"断续磨边","group":"使用痕迹","tags":["磨边","掉漆"],"mode":"沿边","relief":-0.38,"rule":"对齐真实凸缘，再判断是否磨穿","blood":false,"section":"痕迹"},{"id":"fx-wear-4","name":"双唇擦亮","group":"使用痕迹","tags":["磨边","掉漆"],"mode":"沿边","relief":-0.38,"rule":"对齐真实凸缘，再判断是否磨穿","blood":false,"section":"痕迹"},{"id":"fx-chip-1","name":"层片剥漆","group":"使用痕迹","tags":["剥落","漆膜","起泡"],"mode":"局部","relief":-0.76,"rule":"确认涂层和基底的材质后调整金属度","blood":false,"section":"痕迹"},{"id":"fx-chip-2","name":"鳞状破损","group":"使用痕迹","tags":["剥落","漆膜","起泡"],"mode":"局部","relief":-0.76,"rule":"确认涂层和基底的材质后调整金属度","blood":false,"section":"痕迹"},{"id":"fx-chip-3","name":"崩口碎块","group":"使用痕迹","tags":["剥落","漆膜","起泡"],"mode":"局部","relief":-0.76,"rule":"确认涂层和基底的材质后调整金属度","blood":false,"section":"痕迹"},{"id":"fx-chip-4","name":"外圈起泡","group":"使用痕迹","tags":["剥落","漆膜","起泡"],"mode":"局部","relief":-0.76,"rule":"确认涂层和基底的材质后调整金属度","blood":false,"section":"痕迹"},{"id":"fx-impact-1","name":"放射裂纹","group":"使用痕迹","tags":["磕碰","凹坑"],"mode":"局部","relief":-1,"rule":"中心压痕与向外衰减的碎裂分开表现","blood":false,"section":"痕迹"},{"id":"fx-impact-2","name":"网裂中心","group":"使用痕迹","tags":["磕碰","凹坑"],"mode":"局部","relief":-1,"rule":"中心压痕与向外衰减的碎裂分开表现","blood":false,"section":"痕迹"},{"id":"fx-impact-3","name":"星状磕痕","group":"使用痕迹","tags":["磕碰","凹坑"],"mode":"局部","relief":-1,"rule":"中心压痕与向外衰减的碎裂分开表现","blood":false,"section":"痕迹"},{"id":"fx-impact-4","name":"凹坑碎屑","group":"使用痕迹","tags":["磕碰","凹坑"],"mode":"局部","relief":-1,"rule":"中心压痕与向外衰减的碎裂分开表现","blood":false,"section":"痕迹"},{"id":"fx-fold-1","name":"牵拉扇褶","group":"软体压痕","tags":["褶皱","牵拉"],"mode":"局部","relief":0.83,"rule":"沿受力布置次级压褶，轮廓由几何表达","blood":false,"section":"痕迹"},{"id":"fx-fold-2","name":"束口褶线","group":"软体压痕","tags":["褶皱","牵拉"],"mode":"局部","relief":0.83,"rule":"沿受力布置次级压褶，轮廓由几何表达","blood":false,"section":"痕迹"},{"id":"fx-fold-3","name":"交叉压褶","group":"软体压痕","tags":["褶皱","牵拉"],"mode":"局部","relief":0.83,"rule":"沿受力布置次级压褶，轮廓由几何表达","blood":false,"section":"痕迹"},{"id":"fx-fold-4","name":"叠压波折","group":"软体压痕","tags":["褶皱","牵拉"],"mode":"局部","relief":0.83,"rule":"沿受力布置次级压褶，轮廓由几何表达","blood":false,"section":"痕迹"},{"id":"fx-ink-1","name":"缺墨滚涂","group":"涂绘与印记","tags":["笔触","油墨"],"mode":"局部","relief":0.17,"rule":"按笔势显示底材，避开受保护标识","blood":false,"section":"痕迹"},{"id":"fx-ink-2","name":"干刷飞白","group":"涂绘与印记","tags":["笔触","油墨"],"mode":"局部","relief":0.17,"rule":"按笔势显示底材，避开受保护标识","blood":false,"section":"痕迹"},{"id":"fx-ink-3","name":"尖锋收笔","group":"涂绘与印记","tags":["笔触","油墨"],"mode":"局部","relief":0.17,"rule":"按笔势显示底材，避开受保护标识","blood":false,"section":"痕迹"},{"id":"fx-ink-4","name":"交叉笔触","group":"涂绘与印记","tags":["笔触","油墨"],"mode":"局部","relief":0.17,"rule":"按笔势显示底材，避开受保护标识","blood":false,"section":"痕迹"},{"id":"fx-paint-1","name":"厚涂堆脊","group":"涂绘与印记","tags":["涂装","喷涂"],"mode":"沿边","relief":0.56,"rule":"按遮蔽边界与涂层厚度处理","blood":false,"section":"痕迹"},{"id":"fx-paint-2","name":"喷涂溢边","group":"涂绘与印记","tags":["涂装","喷涂"],"mode":"沿边","relief":0.56,"rule":"按遮蔽边界与涂层厚度处理","blood":false,"section":"痕迹"},{"id":"fx-paint-3","name":"漆层流坠","group":"涂绘与印记","tags":["涂装","喷涂"],"mode":"沿边","relief":0.56,"rule":"按遮蔽边界与涂层厚度处理","blood":false,"section":"痕迹"},{"id":"fx-paint-4","name":"遮蔽撕边","group":"涂绘与印记","tags":["涂装","喷涂"],"mode":"沿边","relief":0.56,"rule":"按遮蔽边界与涂层厚度处理","blood":false,"section":"痕迹"},{"id":"fx-print-1","name":"双色网点","group":"涂绘与印记","tags":["网点","褪色"],"mode":"面内","relief":0.12,"rule":"限制在已有印刷区，近看再分辨网点","blood":false,"section":"痕迹"},{"id":"fx-print-2","name":"线状网屏","group":"涂绘与印记","tags":["网点","褪色"],"mode":"面内","relief":0.12,"rule":"限制在已有印刷区，近看再分辨网点","blood":false,"section":"痕迹"},{"id":"fx-print-3","name":"错版半调","group":"涂绘与印记","tags":["网点","褪色"],"mode":"面内","relief":0.12,"rule":"限制在已有印刷区，近看再分辨网点","blood":false,"section":"痕迹"},{"id":"fx-print-4","name":"碎边印泥","group":"涂绘与印记","tags":["网点","褪色"],"mode":"面内","relief":0.12,"rule":"限制在已有印刷区，近看再分辨网点","blood":false,"section":"痕迹"},{"id":"fx-glue-1","name":"方贴胶痕","group":"涂绘与印记","tags":["残胶","胶带"],"mode":"局部","relief":0.32,"rule":"先确定贴附范围，底色保留局部残胶","blood":false,"section":"痕迹"},{"id":"fx-glue-2","name":"圆签残胶","group":"涂绘与印记","tags":["残胶","胶带"],"mode":"局部","relief":0.32,"rule":"先确定贴附范围，底色保留局部残胶","blood":false,"section":"痕迹"},{"id":"fx-glue-3","name":"封条撕痕","group":"涂绘与印记","tags":["残胶","胶带"],"mode":"局部","relief":0.32,"rule":"先确定贴附范围，底色保留局部残胶","blood":false,"section":"痕迹"},{"id":"fx-glue-4","name":"胶珠挤出","group":"涂绘与印记","tags":["残胶","胶带"],"mode":"局部","relief":0.32,"rule":"先确定贴附范围，底色保留局部残胶","blood":false,"section":"痕迹"},{"id":"fx-sand-1","name":"碎砂散布","group":"颗粒与残留","tags":["尘沙","颗粒"],"mode":"局部","relief":0.63,"rule":"用接触路径区分散落与压实","blood":false,"section":"痕迹"},{"id":"fx-sand-2","name":"冲积细沙","group":"颗粒与残留","tags":["尘沙","颗粒"],"mode":"局部","relief":0.63,"rule":"用接触路径区分散落与压实","blood":false,"section":"痕迹"},{"id":"fx-sand-3","name":"足迹压砂","group":"颗粒与残留","tags":["尘沙","颗粒"],"mode":"局部","relief":0.63,"rule":"用接触路径区分散落与压实","blood":false,"section":"痕迹"},{"id":"fx-sand-4","name":"扫帚细路","group":"颗粒与残留","tags":["尘沙","颗粒"],"mode":"局部","relief":0.63,"rule":"用接触路径区分散落与压实","blood":false,"section":"痕迹"},{"id":"fx-flake-1","name":"粉屑团块","group":"颗粒与残留","tags":["残屑","碎片"],"mode":"面内","relief":0.78,"rule":"零散成组，保留大片空白","blood":false,"section":"痕迹"},{"id":"fx-flake-2","name":"金属碎屑","group":"颗粒与残留","tags":["残屑","碎片"],"mode":"面内","relief":0.78,"rule":"零散成组，保留大片空白","blood":false,"section":"痕迹"},{"id":"fx-flake-3","name":"碎箔散点","group":"颗粒与残留","tags":["残屑","碎片"],"mode":"面内","relief":0.78,"rule":"零散成组，保留大片空白","blood":false,"section":"痕迹"},{"id":"fx-flake-4","name":"毛絮缠结","group":"颗粒与残留","tags":["残屑","碎片"],"mode":"面内","relief":0.78,"rule":"零散成组，保留大片空白","blood":false,"section":"痕迹"},{"id":"fx-moss-1","name":"苔斑绒边","group":"颗粒与残留","tags":["霉菌","苔藓"],"mode":"局部","relief":0.84,"rule":"依据水分与材质判断位置，保持物体原有轮廓","blood":false,"section":"痕迹"},{"id":"fx-moss-2","name":"裂缝青苔","group":"颗粒与残留","tags":["霉菌","苔藓"],"mode":"局部","relief":0.84,"rule":"依据水分与材质判断位置，保持物体原有轮廓","blood":false,"section":"痕迹"},{"id":"fx-moss-3","name":"岩面地衣","group":"颗粒与残留","tags":["霉菌","苔藓"],"mode":"局部","relief":0.84,"rule":"依据水分与材质判断位置，保持物体原有轮廓","blood":false,"section":"痕迹"},{"id":"fx-moss-4","name":"沿边霉菌","group":"颗粒与残留","tags":["霉菌","苔藓"],"mode":"局部","relief":0.84,"rule":"依据水分与材质判断位置，保持物体原有轮廓","blood":false,"section":"痕迹"},{"id":"fx-press-1","name":"扣件挤压","group":"软体压痕","tags":["压陷","勒痕"],"mode":"沿边","relief":-0.74,"rule":"由真实接触范围限定，不复制 AO 灰度","blood":false,"section":"痕迹"},{"id":"fx-press-2","name":"弹带勒痕","group":"软体压痕","tags":["压陷","勒痕"],"mode":"沿边","relief":-0.74,"rule":"由真实接触范围限定，不复制 AO 灰度","blood":false,"section":"痕迹"},{"id":"fx-press-3","name":"缝孔压陷","group":"软体压痕","tags":["压陷","勒痕"],"mode":"沿边","relief":-0.74,"rule":"由真实接触范围限定，不复制 AO 灰度","blood":false,"section":"痕迹"},{"id":"fx-press-4","name":"环形压痕","group":"软体压痕","tags":["压陷","勒痕"],"mode":"沿边","relief":-0.74,"rule":"由真实接触范围限定，不复制 AO 灰度","blood":false,"section":"痕迹"},{"id":"fib-oxford","name":"牛津方平纹","group":"机织组织","mode":"面内","tags":["衬衣","双股","经纬"],"rule":"每两根合股，交点保留细缝。","relief":0.42,"section":"织物"},{"id":"fib-rep","name":"横棱府绸","group":"机织组织","mode":"面内","tags":["棉织","横向罗纹","细经粗纬"],"rule":"顺布边排细经纱，横棱按纬向校准。","relief":0.42,"section":"织物"},{"id":"fib-satin","name":"五枚经缎","group":"机织组织","mode":"面内","tags":["缎面","浮长","丝绸"],"rule":"浮线沿经向延伸，降低法线强度。","relief":0.42,"section":"织物"},{"id":"fib-broken","name":"破斜纹","group":"机织组织","mode":"面内","tags":["牛仔","错位斜纹","粗纺"],"rule":"斜纹每四列断开，沿裁片统一错位方向。","relief":0.42,"section":"织物"},{"id":"fib-point","name":"菱形斜纹","group":"机织组织","mode":"面内","tags":["菱格","提花","织锦"],"rule":"让斜线在菱角回折，四角保持相同相位。","relief":0.42,"section":"织物"},{"id":"fib-leno","name":"绞纱纱罗","group":"机织组织","mode":"面内","tags":["纱窗","透孔","纱巾"],"rule":"绞经绕过纬纱，透明度另按孔隙制作。","relief":0.5,"section":"织物"},{"id":"fib-pique","name":"珠地网眼","group":"机织组织","mode":"面内","tags":["运动衫","凸粒","网眼布"],"rule":"小孔按行交错，小于一个纹素时减弱孔边。","relief":0.55,"section":"织物"},{"id":"fib-waffle","name":"蜂巢华夫格","group":"机织组织","mode":"面内","tags":["浴巾","凹格","蜂巢织物"],"rule":"保留方格凹心，外框沿布边走向排列。","relief":0.68,"section":"织物"},{"id":"fib-seersucker","name":"泡泡纱条","group":"机织组织","mode":"面内","tags":["皱布","夏装","褶泡"],"rule":"平条与起皱条交替，皱幅随经纱张力变化。","relief":0.74,"section":"织物"},{"id":"fib-ripstop","name":"防撕裂加筋格","group":"机织组织","mode":"面内","tags":["帐篷","尼龙","加固线"],"rule":"粗筋成对铺设，格内底纱减弱。","relief":0.34,"section":"织物"},{"id":"fib-jersey","name":"平针正面","group":"针织线圈","mode":"面内","tags":["针织衫","线圈","正针"],"rule":"针脚尖端同向，按成衣下摆校准。","relief":0.66,"section":"织物"},{"id":"fib-purl","name":"反针横结","group":"针织线圈","mode":"面内","tags":["毛线","反面","珠针"],"rule":"横向弧结相扣，避免当作独立珠粒。","relief":0.66,"section":"织物"},{"id":"fib-rib","name":"双罗纹袖口","group":"针织线圈","mode":"面内","tags":["领口","弹力","罗纹"],"rule":"两列正针形成凸棱，伸缩方向横跨棱线。","relief":0.7,"section":"织物"},{"id":"fib-moss","name":"桂花针","group":"针织线圈","mode":"面内","tags":["米粒针","正反交替","毛衣"],"rule":"正反针错开一列，保留颗粒间小凹口。","relief":0.8,"section":"织物"},{"id":"fib-cable-knit","name":"交叉麻花针","group":"针织线圈","mode":"面内","tags":["绞花","毛衣","粗针"],"rule":"交叉处按上下股遮挡，外侧留反针底。","relief":1,"section":"织物"},{"id":"fib-netknit","name":"漏针花孔","group":"针织线圈","mode":"面内","tags":["镂空","针织披肩","网针"],"rule":"用左右并针围住叶片形花孔。","relief":0.7,"section":"织物"},{"id":"fib-brioche","name":"元宝针","group":"针织线圈","mode":"面内","tags":["双面针","厚针围巾","蓬松"],"rule":"拉长的针圈内保留细股，列间错半针。","relief":0.88,"section":"织物"},{"id":"fib-crochet","name":"钩针扇贝花","group":"针织线圈","mode":"面内","tags":["钩花","罩衫","花簇"],"rule":"扇根收束，扇弧与上一行花簇相接。","relief":0.78,"section":"织物"},{"id":"fib-bobble","name":"爆米花针","group":"针织线圈","mode":"面内","tags":["立体球","毛线球","绒结"],"rule":"球结错行分布，球面保留并股纹。","relief":1.1,"section":"织物"},{"id":"fib-chevron-knit","name":"波浪镂空针","group":"针织线圈","mode":"面内","tags":["波形下摆","花边针","织片"],"rule":"波峰加针，在波谷集中减针。","relief":0.73,"section":"织物"},{"id":"fib-terry","name":"毛巾卷圈","group":"绒面与散纤","mode":"面内","tags":["毛圈布","浴巾","绒圈"],"rule":"线圈随绒向略偏斜，圈心留空。","relief":0.68,"section":"织物"},{"id":"fib-corduroy","name":"灯芯绒沟","group":"绒面与散纤","mode":"面内","tags":["条绒","植绒","裤料"],"rule":"绒条连续，沟底短毛密度低。","relief":0.78,"section":"织物"},{"id":"fib-felt","name":"毡化纤维","group":"绒面与散纤","mode":"面内","tags":["羊毛毡","毡帽","压绒"],"rule":"多方向纤维交错，避免形成规则经纬。","relief":0.27,"section":"织物"},{"id":"fib-boucle","name":"圈圈纱结","group":"绒面与散纤","mode":"面内","tags":["泰迪绒","花式纱","外套"],"rule":"不规则绒团以卷曲细股相连。","relief":0.62,"section":"织物"},{"id":"fib-flock","name":"短绒倒伏斑","group":"绒面与散纤","mode":"面内","tags":["植绒","沙发","倒毛"],"rule":"顺手扫过的方向分组改变粗糙度。","relief":0.25,"section":"织物"},{"id":"fib-shetland","name":"长毛束尖","group":"绒面与散纤","mode":"面内","tags":["长绒","仿毛皮","毛束"],"rule":"沿重力方向梳毛，束尖收细。","relief":0.64,"section":"织物"},{"id":"fib-tweed","name":"粗花呢彩结","group":"绒面与散纤","mode":"面内","tags":["呢料","粗纺","彩点"],"rule":"彩纱短节叠在混纺底上，结点稀疏。","relief":0.34,"section":"织物"},{"id":"fib-wisp","name":"拉丝绒梢","group":"绒面与散纤","mode":"面内","tags":["刷毛","毛毯","毛羽"],"rule":"弯曲毛束保留长短变化，避免画死高光。","relief":0.36,"section":"织物"},{"id":"fib-tuft","name":"簇绒割圈","group":"绒面与散纤","mode":"面内","tags":["地毯","地垫","割绒"],"rule":"束根排成行，顶部向外散开。","relief":0.74,"section":"织物"},{"id":"fib-pilling","name":"起球绒粒","group":"绒面与散纤","mode":"面内","tags":["毛球","摩擦起球","滚毛"],"rule":"只在接触摩擦区叠加，保留大小不同的毛球。","relief":0.58,"section":"织物"},{"id":"fib-gator","name":"鳄腹方鳞","group":"皮革压纹","mode":"面内","tags":["鳄鱼皮","箱包","压花"],"rule":"腹鳞宽扁，鳞列在弯折区收窄。","relief":0.73,"section":"织物"},{"id":"fib-python","name":"蟒皮覆鳞","group":"皮革压纹","mode":"面内","tags":["蛇纹","鳞片","蛇皮"],"rule":"鳞尖沿皮张纵向，鳞根相互遮叠。","relief":0.64,"section":"织物"},{"id":"fib-quill","name":"鸵鸟毛孔","group":"皮革压纹","mode":"面内","tags":["毛根凸点","鸵鸟皮","皮包"],"rule":"保留毛根突起与偏心小孔。","relief":0.65,"section":"织物"},{"id":"fib-ray","name":"珍珠鱼皮","group":"皮革压纹","mode":"面内","tags":["魟鱼皮","珠粒皮","鲨革"],"rule":"中脊附近的珠粒较大，两侧收细。","relief":0.62,"section":"织物"},{"id":"fib-saffiano","name":"十字压花革","group":"皮革压纹","mode":"面内","tags":["交叉纹","包袋","压印"],"rule":"两组斜压线相交，交叉点轻微错开。","relief":0.37,"section":"织物"},{"id":"fib-epi","name":"水波压纹革","group":"皮革压纹","mode":"面内","tags":["波纹皮","箱包","压纹"],"rule":"长波水平连续，短压线在波谷断开。","relief":0.42,"section":"织物"},{"id":"fib-nappa","name":"细褶软羊皮","group":"皮革压纹","mode":"面内","tags":["纳帕革","软革","皱褶"],"rule":"仅保留浅细褶，减少大面积深沟。","relief":-0.32,"section":"织物"},{"id":"fib-crease","name":"折弯皮褶","group":"皮革压纹","mode":"面内","tags":["鞋面","褶线","反复弯折"],"rule":"褶弧横跨鞋面弯折区，两端淡出。","relief":-0.47,"section":"织物"},{"id":"fib-brogue","name":"燕尾雕孔","group":"皮革压纹","mode":"面内","tags":["布洛克","皮鞋","鞋面孔"],"rule":"成对小孔夹在主孔之间，沿拼接走向铺排。","relief":-0.85,"section":"织物"},{"id":"fib-tooling","name":"花瓣压皮","group":"皮革压纹","mode":"面内","tags":["皮雕","压花","皮具"],"rule":"花瓣轮廓压入皮面，花心单独收口。","relief":-0.69,"section":"织物"},{"id":"fib-chester","name":"菱格拉扣","group":"绗缝软包","mode":"面内","tags":["沙发","拉点","菱形软包"],"rule":"扣点处褶线收拢，格心保持饱满。","relief":-0.94,"section":"织物"},{"id":"fib-puff","name":"方格棉包","group":"绗缝软包","mode":"面内","tags":["棉被","棉服","鼓包"],"rule":"四周收紧，中间填充量最高。","relief":1.07,"section":"织物"},{"id":"fib-channel","name":"羽绒分仓","group":"绗缝软包","mode":"面内","tags":["羽绒服","横向绗线","充绒"],"rule":"分仓沿横向走线，两侧留浅皱。","relief":0.93,"section":"织物"},{"id":"fib-hex-quilt","name":"六角绗缝","group":"绗缝软包","mode":"面内","tags":["蜂窝","内衬","绗线"],"rule":"相邻六边共用一条缝线。","relief":-0.65,"section":"织物"},{"id":"fib-onion","name":"葫芦绗线","group":"绗缝软包","mode":"面内","tags":["军装","内胆","曲线绗缝"],"rule":"连续弧线在细腰处接近。","relief":-0.7,"section":"织物"},{"id":"fib-shell","name":"扇弧绗线","group":"绗缝软包","mode":"面内","tags":["鱼鳞绗缝","羽绒被","贝壳"],"rule":"半圆弧顶错开半个仓宽。","relief":-0.77,"section":"织物"},{"id":"fib-pinch","name":"捏褶拉花","group":"绗缝软包","mode":"面内","tags":["枕套","抽点","玫瑰褶"],"rule":"褶线围绕拉点轻微旋拧。","relief":-0.88,"section":"织物"},{"id":"fib-log-quilt","name":"回框拼布","group":"绗缝软包","mode":"面内","tags":["拼布","回字形","木屋格"],"rule":"方框按拼条宽度递进，缝角对齐。","relief":-0.5,"section":"织物"},{"id":"fib-wedding","name":"连环绗圈","group":"绗缝软包","mode":"面内","tags":["拼被","连环图案","双环"],"rule":"弧段相交位置保持单层压线。","relief":-0.62,"section":"织物"},{"id":"fib-smock","name":"抽褶蜂巢","group":"绗缝软包","mode":"面内","tags":["童装","手工抽褶","胸褶"],"rule":"上下两行束点交替，褶量在中间释放。","relief":0.97,"section":"织物"},{"id":"fib-saddle","name":"斜马鞍针","group":"手缝与锁边","mode":"沿边","tags":["皮件","斜缝","双针"],"rule":"针孔顺斜线两端落针。","relief":0.73,"section":"织物"},{"id":"fib-cross","name":"十字缝","group":"手缝与锁边","mode":"沿边","tags":["棒球","皮革","交叉针"],"rule":"两条线交叠处保留上下层次。","relief":0.73,"section":"织物"},{"id":"fib-zig","name":"曲折缝","group":"手缝与锁边","mode":"沿边","tags":["锯齿线","弹力缝","之字针"],"rule":"两边针孔交替，拉伸方向沿线。","relief":0.73,"section":"织物"},{"id":"fib-blanket","name":"毯边锁针","group":"手缝与锁边","mode":"沿边","tags":["包边","毛毯","毯子针"],"rule":"横线贴边，针脚向布内延伸。","relief":0.73,"section":"织物"},{"id":"fib-chain","name":"链式绣线","group":"手缝与锁边","mode":"沿边","tags":["锁链针","辫子绣","环针"],"rule":"针圈前端套住下一圈根部。","relief":0.73,"section":"织物"},{"id":"fib-feather","name":"羽毛缝","group":"手缝与锁边","mode":"沿边","tags":["枝叶绣","羽毛针","叶形"],"rule":"左右斜针交替汇入中线。","relief":0.73,"section":"织物"},{"id":"fib-flatlock","name":"绷缝包线","group":"手缝与锁边","mode":"沿边","tags":["运动服","四针","平锁"],"rule":"直线限制两侧，底线跨接。","relief":0.73,"section":"织物"},{"id":"fib-fly","name":"飞鸟针","group":"手缝与锁边","mode":"沿边","tags":["缀花","飞针","Y形"],"rule":"叉针下方留一截固定线。","relief":0.73,"section":"织物"},{"id":"fib-knot","name":"法式结粒","group":"手缝与锁边","mode":"沿边","tags":["小结","粒绣","结粒针"],"rule":"结粒沿线分开，中心保留旋入点。","relief":0.73,"section":"织物"},{"id":"fib-couch","name":"盘金钉线","group":"手缝与锁边","mode":"沿边","tags":["绳绣","钉线绣","盘绣"],"rule":"短线横压绳股，按弯曲处加密。","relief":0.73,"section":"织物"},{"id":"fib-hawser","name":"三股捻绳","group":"绳结与编带","mode":"沿边","tags":["麻绳","缆绳","搓绳"],"rule":"沿绳轴排捻向，外轮廓随绳股起伏。","relief":0.73,"section":"织物"},{"id":"fib-braid3","name":"三股发辫","group":"绳结与编带","mode":"沿边","tags":["辫绳","发束","麻花辫"],"rule":"左右两股交替压过中间股。","relief":0.73,"section":"织物"},{"id":"fib-square-knot","name":"平结串","group":"绳结与编带","mode":"沿边","tags":["编绳","手环","平结"],"rule":"外环包住中心双股，连接处留缝。","relief":0.73,"section":"织物"},{"id":"fib-snake-knot","name":"蛇结","group":"绳结与编带","mode":"沿边","tags":["挂绳","结绳","蛇腹"],"rule":"横向结头错位压住外圈。","relief":0.73,"section":"织物"},{"id":"fib-fishtail","name":"鱼尾编","group":"绳结与编带","mode":"沿边","tags":["扁绳","鱼骨编","伞绳"],"rule":"绳股斜向中缝，左右错半股。","relief":0.73,"section":"织物"},{"id":"fib-cord-wrap","name":"缠把绳","group":"绳结与编带","mode":"沿边","tags":["绑扎","缠绕","握把"],"rule":"缠线在两侧转向，末端单独处理。","relief":0.73,"section":"织物"},{"id":"fib-cargo","name":"货网绳结","group":"绳结与编带","mode":"面内","tags":["渔网","网兜","菱形网"],"rule":"交点固定结头，孔区另接透明度。","relief":0.9,"section":"织物"},{"id":"fib-cane","name":"八角藤编","group":"绳结与编带","mode":"面内","tags":["椅面","藤席","藤网"],"rule":"成对经纬限制八角孔，斜藤跨过窄缝。","relief":0.66,"section":"织物"},{"id":"fib-plait","name":"竹篾席纹","group":"绳结与编带","mode":"面内","tags":["篮编","草席","扁篾"],"rule":"扁条交替，保留篾片纵向细纤维。","relief":0.73,"section":"织物"},{"id":"fib-macrame","name":"菱形花结网","group":"绳结与编带","mode":"面内","tags":["挂毯","编结","流苏网"],"rule":"以并股斜线围成大菱形，中心挂小结。","relief":0.8,"section":"织物"},{"id":"fib-picot","name":"齿圈花边","group":"蕾丝与饰边","mode":"沿边","tags":["牙边","蕾丝","袖口"],"rule":"小圈根部与贴边带相接。","relief":0.73,"section":"织物"},{"id":"fib-fringe","name":"穗束流苏","group":"蕾丝与饰边","mode":"沿边","tags":["披肩","穗子","窗帘"],"rule":"束头靠近缝边，末端沿重力散开。","relief":0.73,"section":"织物"},{"id":"fib-pompom","name":"绒球花边","group":"蕾丝与饰边","mode":"沿边","tags":["小毛球","窗帘","滚边"],"rule":"短绳下接绒球，球底保留毛边。","relief":0.73,"section":"织物"},{"id":"fib-ruffle","name":"荷叶边","group":"蕾丝与饰边","mode":"沿边","tags":["裙边","褶边","波浪边"],"rule":"固定边收紧，外缘放宽并形成波浪。","relief":0.73,"section":"织物"},{"id":"fib-pearls","name":"串珠镶边","group":"蕾丝与饰边","mode":"沿边","tags":["珠链","珍珠","珠饰"],"rule":"大小珠交替，珠间保留穿线。","relief":0.73,"section":"织物"},{"id":"fib-greek","name":"回纹织带","group":"蕾丝与饰边","mode":"沿边","tags":["回字边","提花带","织唛"],"rule":"回折直角与边沿平行。","relief":0.73,"section":"织物"},{"id":"fib-lace","name":"扇叶蕾丝","group":"蕾丝与饰边","mode":"沿边","tags":["花边","蕾丝裙","披肩"],"rule":"花扇根部对齐布边，外弧配小孔。","relief":0.73,"section":"织物"},{"id":"fib-ricrac","name":"波形花带","group":"蕾丝与饰边","mode":"沿边","tags":["蛇形带","波浪饰带","曲边"],"rule":"弯道压低织条宽度的变化。","relief":0.73,"section":"织物"},{"id":"fib-bunting","name":"三角牙边","group":"蕾丝与饰边","mode":"沿边","tags":["旗边","牙子","锯齿边"],"rule":"三角尖朝向外缘，根部连成整条。","relief":0.73,"section":"织物"},{"id":"fib-leaf-border","name":"藤叶绣边","group":"蕾丝与饰边","mode":"沿边","tags":["花边","叶片","绣带"],"rule":"叶尖朝向走线前方，两侧交错。","relief":0.73,"section":"织物"},{"id":"fib-gingham","name":"野餐方格","group":"服装格纹","mode":"面内","tags":["维希格","衬衫","桌布"],"rule":"经纬染色相交处加深。","relief":0,"section":"织物"},{"id":"fib-tartan","name":"苏格兰格","group":"服装格纹","mode":"面内","tags":["格裙","羊毛","格子呢"],"rule":"主格宽带与细格线分开调色。","relief":0,"section":"织物"},{"id":"fib-hound","name":"犬牙格","group":"服装格纹","mode":"面内","tags":["千鸟格","大衣","经典格"],"rule":"锯齿端保持阶梯轮廓。","relief":0,"section":"织物"},{"id":"fib-argyle","name":"菱格袜纹","group":"服装格纹","mode":"面内","tags":["阿盖尔","针织背心","菱纹"],"rule":"实菱形上叠细斜线，交点落在菱心。","relief":0,"section":"织物"},{"id":"fib-glen","name":"威尔士亲王格","group":"服装格纹","mode":"面内","tags":["格伦格","西服","小格"],"rule":"紧密小格与疏条组成宽窄分区。","relief":0,"section":"织物"},{"id":"fib-window","name":"窗框格","group":"服装格纹","mode":"面内","tags":["窗格纹","正装","边框"],"rule":"疏格细线内留较大净面。","relief":0,"section":"织物"},{"id":"fib-chalk","name":"粉笔条","group":"服装格纹","mode":"面内","tags":["条纹西装","粉笔纹","西裤"],"rule":"线条轻微断续，沿裤管顺直。","relief":0,"section":"织物"},{"id":"fib-awning","name":"遮阳篷条","group":"服装格纹","mode":"面内","tags":["帆布","宽窄条","海滩椅"],"rule":"宽色条一侧配两根窄线。","relief":0,"section":"织物"},{"id":"fib-ikat","name":"经向絣纹","group":"服装格纹","mode":"面内","tags":["伊卡特","扎经染","晕边"],"rule":"染纱错位沿经向拉出毛边。","relief":0,"section":"织物"},{"id":"fib-space-dye","name":"竹节段染","group":"服装格纹","mode":"面内","tags":["空间染","段染线","彩纱"],"rule":"色段错开，接头沿纬向过渡。","relief":0,"section":"织物"},{"id":"fib-polka","name":"错行波点","group":"印染花型","mode":"面内","tags":["圆点","复古印花","连衣裙"],"rule":"相邻行错开半格，保持圆点比例。","relief":0,"section":"织物"},{"id":"fib-sprig","name":"枝芽碎花","group":"印染花型","mode":"面内","tags":["碎花","裙料","枝叶"],"rule":"花枝左右交替，印在布料底纹上。","relief":0,"section":"织物"},{"id":"fib-leopard","name":"豹斑印花","group":"印染花型","mode":"面内","tags":["豹纹","兽纹","斑环"],"rule":"斑环留开口，内部保留少量染色。","relief":0,"section":"织物"},{"id":"fib-zebra","name":"斑马纹","group":"印染花型","mode":"面内","tags":["黑白兽纹","条斑","野性"],"rule":"条纹随局部弧度转向并分叉。","relief":0,"section":"织物"},{"id":"fib-shibori","name":"扎染雪花","group":"印染花型","mode":"面内","tags":["扎结染","印染","冰花"],"rule":"结扎中心放射，保留天然洇边。","relief":0,"section":"织物"},{"id":"fib-paisley","name":"腰果花","group":"印染花型","mode":"面内","tags":["佩斯利","水滴纹","方巾"],"rule":"弯尾顺着布面，内外两层保留间距。","relief":0,"section":"织物"},{"id":"fib-fans","name":"青海波印花","group":"印染花型","mode":"面内","tags":["水波纹","和服","扇纹"],"rule":"扇弧逐行交错，内圈依次缩小。","relief":0,"section":"织物"},{"id":"fib-star","name":"四芒星散花","group":"印染花型","mode":"面内","tags":["星光","夜空","闪星"],"rule":"大星错位，小点填充空隙。","relief":0,"section":"织物"},{"id":"fib-hearts","name":"桃心印花","group":"印染花型","mode":"面内","tags":["爱心","童装","睡衣"],"rule":"心尖向下，凹口和两瓣保持分明。","relief":0,"section":"织物"},{"id":"fib-block","name":"木版菱花","group":"印染花型","mode":"面内","tags":["木刻","版印","印花布"],"rule":"轮廓保留手刻缺口，格心叠小花。","relief":0,"section":"织物"},{"id":"fib-rosette","name":"绣花章","group":"刺绣与贴饰","mode":"局部","tags":["胸花","花朵","刺绣"],"rule":"花瓣缎面针沿径向排开。","relief":0.78,"section":"织物"},{"id":"fib-shield","name":"盾形布章","group":"刺绣与贴饰","mode":"局部","tags":["臂章","盾牌","徽章"],"rule":"双道绣线勾边，中心可叠独立标记。","relief":0.78,"section":"织物"},{"id":"fib-sun","name":"太阳放射绣","group":"刺绣与贴饰","mode":"局部","tags":["放射纹","射线","太阳花"],"rule":"长短针交错，中心一圈压边。","relief":0.78,"section":"织物"},{"id":"fib-laurel","name":"月桂叶环","group":"刺绣与贴饰","mode":"局部","tags":["枝叶","花环","叶冠"],"rule":"叶尖沿花环外展，顶部留口。","relief":0.78,"section":"织物"},{"id":"fib-bow","name":"蝴蝶结贴花","group":"刺绣与贴饰","mode":"局部","tags":["缎带","领花","饰结"],"rule":"结心遮住两翼根部，带尾分开。","relief":0.78,"section":"织物"},{"id":"fib-leaf","name":"羽状叶绣","group":"刺绣与贴饰","mode":"局部","tags":["单叶","叶脉","平绣"],"rule":"叶脉两侧针向对称，边缘收尖。","relief":0.78,"section":"织物"},{"id":"fib-seal","name":"圆形绣标","group":"刺绣与贴饰","mode":"局部","tags":["圆章","包边","校服"],"rule":"内圈虚线与外圈密锁边分开。","relief":0.78,"section":"织物"},{"id":"fib-star-patch","name":"五角星贴布","group":"刺绣与贴饰","mode":"局部","tags":["星章","布贴","星形"],"rule":"缝线沿五个角转折，内芯留织纹。","relief":0.78,"section":"织物"},{"id":"fib-knot-flower","name":"四环盘扣花","group":"刺绣与贴饰","mode":"局部","tags":["盘花","如意结","绳扣"],"rule":"四个绳圈交叠，结心收紧。","relief":0.78,"section":"织物"},{"id":"fib-darn","name":"织补针脚","group":"刺绣与贴饰","mode":"局部","tags":["补丁","织补","补洞"],"rule":"补线两端不齐，交叉线跨过破口。","relief":0.78,"section":"织物"},{"id":"fib-button","name":"四孔衣扣","group":"服装结构","mode":"局部","tags":["纽扣","衬衣扣","扣眼"],"rule":"靠近镜头时给扣缘补实际厚度。","relief":1.1,"section":"织物"},{"id":"fib-eyelet","name":"包线气眼","group":"服装结构","mode":"局部","tags":["鸡眼","穿绳孔","金属环"],"rule":"外圈有缠线，孔心另开透明。","relief":0.78,"section":"织物"},{"id":"fib-buttonhole","name":"圆头扣眼","group":"服装结构","mode":"局部","tags":["锁眼","西装","凤眼"],"rule":"圆头朝向受力端，另一端打枣固定。","relief":0.78,"section":"织物"},{"id":"fib-bar","name":"加固套结","group":"服装结构","mode":"局部","tags":["打枣","袋口","加固线"],"rule":"短密缝横压受力处，末端圆收。","relief":0.78,"section":"织物"},{"id":"fib-pocket","name":"尖底袋明线","group":"服装结构","mode":"局部","tags":["衬衫","胸袋","贴袋"],"rule":"袋口双折线，袋底沿尖角走针。","relief":0.78,"section":"织物"},{"id":"fib-corset","name":"交叉穿带","group":"服装结构","mode":"局部","tags":["鞋带","束腰","背带"],"rule":"穿孔沿两侧排列，鞋带交替压过。","relief":0.78,"section":"织物"},{"id":"fib-patch-x","name":"方框交叉固缝","group":"服装结构","mode":"局部","tags":["背带","加固","框叉缝"],"rule":"叉线端点落在加固框的四个角。","relief":0.78,"section":"织物"},{"id":"fib-knife","name":"顺向百褶","group":"服装结构","mode":"面内","tags":["褶裙","刀褶","百褶裙"],"rule":"连续倒向同一边，下摆略放宽。","relief":0.91,"section":"织物"},{"id":"fib-boxpleat","name":"工字褶","group":"服装结构","mode":"面内","tags":["箱褶","制服","反褶"],"rule":"两条折边对称，褶底比面料窄。","relief":0.93,"section":"织物"},{"id":"fib-gather","name":"松紧带抽皱","group":"服装结构","mode":"面内","tags":["腰头","皱褶","蓬裙"],"rule":"腰部褶间距密，离开固定线后逐渐舒展。","relief":0.87,"section":"织物"},{"id":"mec-face-mill","name":"平行面铣弧","group":"铣削刀路","mode":"面内","tags":["面铣刀","进给","铝板"],"rule":"弧心沿刀具进给方向平移，弱化接刀处","relief":-0.34,"section":"工业"},{"id":"mec-pocket","name":"型腔等距刀路","group":"铣削刀路","mode":"面内","tags":["数控","铣槽","内角"],"rule":"拐角留出刀具半径，避开侧壁","relief":-0.48,"section":"工业"},{"id":"mec-ball-end","name":"球刀残留脊","group":"铣削刀路","mode":"面内","tags":["球头铣刀","曲面加工","波峰"],"rule":"沿走刀方向排布细脊，按步距调密度","relief":0.38,"section":"工业"},{"id":"mec-slot-feed","name":"往复槽铣纹","group":"铣削刀路","mode":"面内","tags":["往返铣削","进刀","退刀"],"rule":"让相邻刀带的进给方向相反","relief":-0.45,"section":"工业"},{"id":"mec-boring","name":"螺旋镗纹","group":"铣削刀路","mode":"局部","tags":["镗孔","螺旋进给","端面"],"rule":"对准圆孔轴心，控制螺距以保留中孔","relief":-0.32,"section":"工业"},{"id":"mec-saw-band","name":"带锯断面纹","group":"铣削刀路","mode":"面内","tags":["锯切","锯齿","断料"],"rule":"顺锯带行程拉长细纹，缩小表面起伏","relief":-0.43,"section":"工业"},{"id":"mec-perlage","name":"鱼鳞圆磨纹","group":"研磨与压纹","mode":"面内","tags":["机芯","珍珠纹","圆刷"],"rule":"按圆刷直径叠压，保持同排覆盖顺序","relief":0.22,"section":"工业"},{"id":"mec-hone","name":"珩磨交叉纹","group":"研磨与压纹","mode":"面内","tags":["汽缸","缸套","油膜"],"rule":"随缸孔展开排布，两道磨痕保留断续","relief":-0.26,"section":"工业"},{"id":"mec-scrape","name":"铲刮月牙斑","group":"研磨与压纹","mode":"面内","tags":["刮研","导轨","蓄油"],"rule":"在导轨接触面错列浅凹，保持平顶连片","relief":-0.47,"section":"工业"},{"id":"mec-guilloche","name":"机刻玑镂花","group":"研磨与压纹","mode":"局部","tags":["波玑纹","表盘","交叠花线"],"rule":"围绕表盘轴心定相，保留中心标识区","relief":-0.29,"section":"工业"},{"id":"mec-flute","name":"放射拉槽","group":"研磨与压纹","mode":"局部","tags":["太阳纹","刻槽","旋钮"],"rule":"按轴心放射，槽口由内向外渐宽","relief":-0.5,"section":"工业"},{"id":"mec-waffle","name":"方锥冲压纹","group":"研磨与压纹","mode":"面内","tags":["压花","金字塔","机壳"],"rule":"保持方锥四面斜率一致，限制顶面亮斑","relief":0.86,"section":"工业"},{"id":"mec-splines","name":"平顶直齿滚花","group":"握持滚花","mode":"面内","tags":["直纹","键齿","把手"],"rule":"沿握柄轴线校准沟槽，留平齿顶","relief":0.77,"section":"工业"},{"id":"mec-rope-knurl","name":"绳边斜齿","group":"握持滚花","mode":"沿边","tags":["斜滚花","旋盖","边圈"],"rule":"围绕盖缘排齿，上下各留一道止口","relief":0.81,"section":"工业"},{"id":"mec-pyramid-cut","name":"截顶菱齿","group":"握持滚花","mode":"面内","tags":["网纹滚花","菱面","防滑柄"],"rule":"限制滚花顶宽，避免深谷连成黑块","relief":0.81,"section":"工业"},{"id":"mec-barley","name":"麦粒握纹","group":"握持滚花","mode":"面内","tags":["菱形压纹","麦穗","手柄"],"rule":"麦粒轴向跟随握持区，错开相邻排","relief":0.68,"section":"工业"},{"id":"mec-grip-notch","name":"指槽断齿","group":"握持滚花","mode":"面内","tags":["错齿","护套","抓握"],"rule":"横向止滑齿错位排列，给指槽留空隙","relief":0.77,"section":"工业"},{"id":"mec-thumb-pad","name":"拇指弧槽","group":"握持滚花","mode":"局部","tags":["拇指托","按钮","压槽"],"rule":"弧槽限在接触垫内，不跨出按键边界","relief":-0.69,"section":"工业"},{"id":"mec-rice-plate","name":"柳叶单筋板","group":"防滑花板","mode":"面内","tags":["花纹钢板","单条筋","船舶"],"rule":"顺板材压延方向排叶，保留筋尖渐收","relief":0.96,"section":"工业"},{"id":"mec-twin-plate","name":"双筋交替板","group":"防滑花板","mode":"面内","tags":["铝板","双条筋","脚踏"],"rule":"双筋成对压制，邻组方向交替","relief":0.92,"section":"工业"},{"id":"mec-five-plate","name":"五条筋花板","group":"防滑花板","mode":"面内","tags":["五筋铝板","楼梯","踏步"],"rule":"整组按板宽排布，外侧短筋留边","relief":0.89,"section":"工业"},{"id":"mec-lozenge","name":"菱框凸点板","group":"防滑花板","mode":"面内","tags":["凸菱","花钢板","防滑台"],"rule":"保持菱框相连，实心凸点置于框心","relief":1,"section":"工业"},{"id":"mec-button-plate","name":"圆台防滑板","group":"防滑花板","mode":"面内","tags":["凸台","压模","地板"],"rule":"凸台边缘做圆角过渡，注意相邻间距","relief":0.89,"section":"工业"},{"id":"mec-grater","name":"翻边齿孔板","group":"防滑花板","mode":"面内","tags":["冲齿","钢踏步","排水"],"rule":"齿峰朝外，通孔另用透明或实体处理","relief":1.1,"section":"工业"},{"id":"mec-tractor","name":"拖拉机人字胎","group":"橡胶胎纹","mode":"面内","tags":["农机","越野","牵引"],"rule":"对齐轮胎中心线，核对胎肩排泥方向","relief":1.3,"section":"工业"},{"id":"mec-road-tire","name":"公路胎排水纹","group":"橡胶胎纹","mode":"面内","tags":["汽车","纵沟","细割纹"],"rule":"纵沟沿滚动方向，肩部横槽通向外侧","relief":-0.93,"section":"工业"},{"id":"mec-mud-block","name":"越野块状胎","group":"橡胶胎纹","mode":"面内","tags":["胎块","泥地","厚胶"],"rule":"在胎块之间留出泥槽，减少细纹深度","relief":1.23,"section":"工业"},{"id":"mec-sipes","name":"雪地折线割纹","group":"橡胶胎纹","mode":"面内","tags":["冬季胎","刀槽","排雪"],"rule":"浅折线分布在胎块内，主排雪沟保持更深","relief":-0.8,"section":"工业"},{"id":"mec-boot-lug","name":"鞋底多向齿","group":"橡胶胎纹","mode":"面内","tags":["登山靴","鞋底胶","十字块"],"rule":"按受力区域裁切，前掌与后跟单独定向","relief":1.07,"section":"工业"},{"id":"mec-drain-mat","name":"疏水胶垫","group":"橡胶胎纹","mode":"面内","tags":["排水垫","橡胶圈","孔垫"],"rule":"环肋间的连筋压低，保留圆心排水孔","relief":0.94,"section":"工业"},{"id":"mec-oblong","name":"错排腰形孔","group":"冲孔筛板","mode":"面内","tags":["冲孔","长圆孔","筛板"],"rule":"顺物料流向布长孔，核对端头半径","relief":-1,"section":"工业"},{"id":"mec-square-die","name":"圆角方筛孔","group":"冲孔筛板","mode":"面内","tags":["滤网","冲模","方孔"],"rule":"按筛孔宽度定桥宽，角部留冲模圆角","relief":-1,"section":"工业"},{"id":"mec-hex-punch","name":"蜂窝冲孔","group":"冲孔筛板","mode":"面内","tags":["冲网","六方孔","蜂巢"],"rule":"按对边距离匹配孔距，避免细桥断裂","relief":-1,"section":"工业"},{"id":"mec-keyhole","name":"葫芦挂孔","group":"冲孔筛板","mode":"面内","tags":["钥匙孔","背挂板","挂钩"],"rule":"大孔朝向装入端，窄颈按固定方向校准","relief":-1,"section":"工业"},{"id":"mec-tri-punch","name":"对顶三角孔","group":"冲孔筛板","mode":"面内","tags":["三角穿孔","音箱","冲压"],"rule":"三角尖端避开板边，保留连续横梁","relief":-1,"section":"工业"},{"id":"mec-satellite","name":"梅花复合孔","group":"冲孔筛板","mode":"面内","tags":["大小孔","透声板","音响"],"rule":"将小孔排在主孔之间，保持孔桥连贯","relief":-0.93,"section":"工业"},{"id":"mec-louvre","name":"百叶折片","group":"通风格栅","mode":"面内","tags":["风口","百叶窗","冲压舌"],"rule":"叶片朝排风侧渐高，侧边保留支撑","relief":0.97,"section":"工业"},{"id":"mec-fish-gill","name":"鳃式散热口","group":"通风格栅","mode":"局部","tags":["进气孔","弧叶","机盖"],"rule":"各排开口逐渐收窄，弧口沿气流排列","relief":-0.9,"section":"工业"},{"id":"mec-fan-guard","name":"同心风扇护网","group":"通风格栅","mode":"局部","tags":["风机","圆栅","风罩"],"rule":"在轮毂外布同心钢丝，校正四条支撑","relief":0.97,"section":"工业"},{"id":"mec-vane","name":"旋流风道","group":"通风格栅","mode":"局部","tags":["叶轮","径向风口","旋片"],"rule":"以轮毂为中心排弯叶，按旋向镜像","relief":-0.96,"section":"工业"},{"id":"mec-fin","name":"散热片断桥","group":"通风格栅","mode":"面内","tags":["冷排","翅片","散热器"],"rule":"翅片顺风道，分段接缝交替错开","relief":1.12,"section":"工业"},{"id":"mec-speaker","name":"圆形音孔阵","group":"通风格栅","mode":"局部","tags":["扬声器","面罩","听筒"],"rule":"孔心收在圆边之内，缩小边缘孔径","relief":-0.88,"section":"工业"},{"id":"mec-expand","name":"拉伸钢板网","group":"金属网片","mode":"面内","tags":["菱形网","扩张网","拉网"],"rule":"网孔长轴跟随拉伸工序，节点保留重叠","relief":0.96,"section":"工业"},{"id":"mec-wire","name":"编织丝网","group":"金属网片","mode":"面内","tags":["钢丝网","编织","过滤"],"rule":"经纬交替压叠，不把交点画成焊疤","relief":0.78,"section":"工业"},{"id":"mec-weld-mesh","name":"焊点钢筋网","group":"金属网片","mode":"面内","tags":["点焊","钢筋栅","围栏"],"rule":"杆件相交处单独保留焊核圆斑","relief":1,"section":"工业"},{"id":"mec-crimp","name":"轧花波纹网","group":"金属网片","mode":"面内","tags":["轧波","金属筛","粗丝"],"rule":"交点处波峰相扣，波距服从杆间距","relief":0.94,"section":"工业"},{"id":"mec-chain-link","name":"勾花围网","group":"金属网片","mode":"面内","tags":["铁丝网","勾丝","护栏"],"rule":"菱格交点保留绞丝弯钩，注意挂网方向","relief":0.88,"section":"工业"},{"id":"mec-bar-grate","name":"承重扁钢栅","group":"金属网片","mode":"面内","tags":["格栅板","地沟盖","横杆"],"rule":"主肋沿承重跨度排布，横撑低于主肋","relief":1.17,"section":"工业"},{"id":"mec-chamfer","name":"切角舱盖","group":"钣金面板","mode":"局部","tags":["机甲","检修盖","斜角"],"rule":"四角倒切，固定孔留在板框内侧","relief":-0.79,"section":"工业"},{"id":"mec-access","name":"内嵌拉手盖","group":"钣金面板","mode":"局部","tags":["拉环","凹把手","检修门"],"rule":"把手靠开合边，给手指留出凹位","relief":-0.89,"section":"工业"},{"id":"mec-cross-rib","name":"十字斜撑压筋","group":"钣金面板","mode":"局部","tags":["油桶","冲压","加强筋"],"rule":"四条筋终止于圆角框，中心留平区","relief":1,"section":"工业"},{"id":"mec-corrugate","name":"梯形压型板","group":"钣金面板","mode":"面内","tags":["彩钢板","瓦楞","波峰板"],"rule":"排水坡向顺长肋，低谷加浅加强筋","relief":1.06,"section":"工业"},{"id":"mec-panel-grid","name":"拼接壁板","group":"钣金面板","mode":"面内","tags":["舱壁","分缝","检修板"],"rule":"各板接缝对齐，短槽只放在转角","relief":-0.77,"section":"工业"},{"id":"mec-capsule-hatch","name":"椭圆检修口","group":"钣金面板","mode":"局部","tags":["法兰盖","舱口","圆头门"],"rule":"两端半圆连续，螺栓沿密封边排列","relief":-0.82,"section":"工业"},{"id":"mec-rivet","name":"双排错铆","group":"装配接缝","mode":"沿边","tags":["铆钉","机翼","蒙皮"],"rule":"沿搭接边错开钉距，避免铆钉越界","relief":0.76,"section":"工业"},{"id":"mec-piano","name":"长排铰链","group":"装配接缝","mode":"沿边","tags":["合页","钢琴铰链","转轴"],"rule":"铰筒对齐转轴，分清两侧叶片","relief":1.17,"section":"工业"},{"id":"mec-fold","name":"咬合折边","group":"装配接缝","mode":"沿边","tags":["板缝","翻边","锁边"],"rule":"沿薄板边界延展，压合处降低厚度","relief":0.85,"section":"工业"},{"id":"mec-dovetail","name":"燕尾拼缝","group":"装配接缝","mode":"沿边","tags":["榫槽","锁扣","阶梯缝"],"rule":"燕尾榫宽端指向被连接件","relief":-0.77,"section":"工业"},{"id":"mec-staple","name":"骑缝搭扣","group":"装配接缝","mode":"沿边","tags":["卡扣","钢夹","固定片"],"rule":"跨缝压住两块面板，保留夹片空心区","relief":0.88,"section":"工业"},{"id":"mec-gasket","name":"密封压条","group":"装配接缝","mode":"沿边","tags":["橡胶条","密封圈","胶边"],"rule":"沿门框布置并保证压条连续","relief":0.78,"section":"工业"},{"id":"mec-spot-weld","name":"电阻点焊","group":"焊接与铆接","mode":"沿边","tags":["焊核","压痕","点焊枪"],"rule":"焊点沿搭接区压入，边缘不过度锐化","relief":-0.56,"section":"工业"},{"id":"mec-stitch-weld","name":"断续角焊","group":"焊接与铆接","mode":"沿边","tags":["间断焊","小焊段","角缝"],"rule":"保留焊段间距，收弧处略微变浅","relief":0.82,"section":"工业"},{"id":"mec-weave-weld","name":"摆动焊道","group":"焊接与铆接","mode":"沿边","tags":["之字焊","焊波","堆焊"],"rule":"横摆轨迹围绕接缝，防止焊趾过宽","relief":0.91,"section":"工业"},{"id":"mec-plug-weld","name":"塞焊填孔","group":"焊接与铆接","mode":"沿边","tags":["圆焊缝","塞孔焊","焊疤"],"rule":"孔内留填充波纹，焊趾止于外缘","relief":0.66,"section":"工业"},{"id":"mec-blind-rivet","name":"抽芯铆钉","group":"焊接与铆接","mode":"局部","tags":["拉铆钉","钉帽","断芯"],"rule":"让断芯孔对准铆帽中心，控制翻边高度","relief":0.88,"section":"工业"},{"id":"mec-braze","name":"钎焊漫边","group":"焊接与铆接","mode":"沿边","tags":["锡焊","焊锡","焊脚"],"rule":"焊料贴合接触线，沿边缘形成不规则弯月面","relief":0.67,"section":"工业"},{"id":"mec-cross-drive","name":"十字沉头槽","group":"紧固件槽口","mode":"局部","tags":["螺丝","十字批头","沉孔"],"rule":"槽臂止于沉头内，交点保留锥形扩口","relief":-0.94,"section":"工业"},{"id":"mec-six-lobe","name":"内梅花防拆槽","group":"紧固件槽口","mode":"局部","tags":["星形螺丝","六瓣","防盗"],"rule":"中心防拆柱不随凹槽下陷","relief":-1,"section":"工业"},{"id":"mec-allen","name":"内六角深孔","group":"紧固件槽口","mode":"局部","tags":["六方套筒","圆柱头","螺栓"],"rule":"六方面与螺帽同心，外圈保留倒角","relief":-1,"section":"工业"},{"id":"mec-wing","name":"三翼槽","group":"紧固件槽口","mode":"局部","tags":["三叉","防拆螺丝","机壳"],"rule":"三条槽臂偏置，注意装配面旋向","relief":-0.95,"section":"工业"},{"id":"mec-spanner","name":"双孔端面槽","group":"紧固件槽口","mode":"局部","tags":["蛇眼","防盗螺钉","双针"],"rule":"双孔等距分布在轴心两侧","relief":-0.91,"section":"工业"},{"id":"mec-square-drive","name":"方孔塞头","group":"紧固件槽口","mode":"局部","tags":["方榫","油塞","堵头"],"rule":"方孔居中，六角外轮廓沿轴端对齐","relief":-0.88,"section":"工业"},{"id":"mec-flange","name":"等距法兰孔","group":"轴端零件","mode":"局部","tags":["管接盘","螺栓孔","法兰"],"rule":"孔心置于同一节圆，避开内外密封圈","relief":-1,"section":"工业"},{"id":"mec-gear","name":"开键槽齿轮","group":"轴端零件","mode":"局部","tags":["齿圈","键槽","传动"],"rule":"校正齿数与轴径，轮廓近景用实体齿","relief":1.21,"section":"工业"},{"id":"mec-lock-washer","name":"内齿止动垫圈","group":"轴端零件","mode":"局部","tags":["防松","垫片","内爪"],"rule":"内爪朝轴心，外圈保持平整","relief":0.91,"section":"工业"},{"id":"mec-circlip","name":"外卡簧","group":"轴端零件","mode":"局部","tags":["挡圈","轴卡","弹性垫片"],"rule":"开口朝可拆装方向，保留钳孔间隙","relief":0.89,"section":"工业"},{"id":"mec-bearing","name":"滚珠轴承端面","group":"轴端零件","mode":"局部","tags":["钢珠","滚道","轴承"],"rule":"钢珠中心位于两道滚道之间","relief":1,"section":"工业"},{"id":"mec-castle","name":"开槽六角螺母","group":"轴端零件","mode":"局部","tags":["锁紧螺母","城堡螺帽","销槽"],"rule":"销槽指向轴心，六角平面对准扳手位","relief":1,"section":"工业"},{"id":"mec-hose","name":"波纹护管","group":"管线与卡箍","mode":"沿边","tags":["软管","波纹套","线缆"],"rule":"波纹横跨管径，管壁沿边缘圆滑收束","relief":1,"section":"工业"},{"id":"mec-clamp","name":"抱箍锁紧片","group":"管线与卡箍","mode":"沿边","tags":["卡箍","水管","固定夹"],"rule":"喉箍垂直管线，压低箍带交接处","relief":0.94,"section":"工业"},{"id":"mec-cable","name":"排线束带","group":"管线与卡箍","mode":"沿边","tags":["排线","扎带","扎线"],"rule":"平行导线沿轴铺开，绑带压住整束","relief":0.78,"section":"工业"},{"id":"mec-threads","name":"外螺纹接头","group":"管线与卡箍","mode":"沿边","tags":["螺距","管接头","丝扣"],"rule":"螺纹留退刀槽，避免延伸至扳手位","relief":0.93,"section":"工业"},{"id":"mec-elbow","name":"直角弯管","group":"管线与卡箍","mode":"局部","tags":["管线","弯头","连接管"],"rule":"弯管内外弧同心，端头套环贴合直管","relief":0.92,"section":"工业"},{"id":"mec-tee","name":"三通管件","group":"管线与卡箍","mode":"局部","tags":["管道","分流","三通"],"rule":"分支与主管连通，端口套环等宽","relief":1,"section":"工业"},{"id":"mec-trace","name":"转折走线","group":"电路连接","mode":"面内","tags":["印制板","铜线","电路板"],"rule":"斜接铜线平行转角，保留线间距","relief":0.38,"section":"工业"},{"id":"mec-via","name":"过孔焊盘","group":"电路连接","mode":"面内","tags":["通孔","铜环","电路板"],"rule":"铜环环绕通孔，走线在孔心前结束","relief":0.49,"section":"工业"},{"id":"mec-contacts","name":"金手指触片","group":"电路连接","mode":"沿边","tags":["插槽","触点","镀金"],"rule":"沿插入方向留圆角导入端","relief":0.37,"section":"工业"},{"id":"mec-chip","name":"方形芯片引脚","group":"电路连接","mode":"局部","tags":["集成电路","芯片","封装"],"rule":"引脚分列四边，圆点标明首脚位置","relief":0.76,"section":"工业"},{"id":"mec-coil","name":"方形平面线圈","group":"电路连接","mode":"局部","tags":["电感","蚀刻","线圈"],"rule":"线圈保持连续，内外端点留焊盘","relief":0.53,"section":"工业"},{"id":"mec-socket","name":"双排针座","group":"电路连接","mode":"沿边","tags":["插针","排母","接插件"],"rule":"针脚对齐插座，孔距与外框同步","relief":0.65,"section":"工业"},{"id":"mec-ruler","name":"分度直尺","group":"量具刻度","mode":"沿边","tags":["毫米尺","刻线","标尺"],"rule":"以长刻线为起点匹配物体尺寸","relief":-0.4,"section":"工业"},{"id":"mec-dial","name":"仪表扇形刻度","group":"量具刻度","mode":"局部","tags":["指针表","速度计","分度"],"rule":"扇形缺口朝下，轴心对应指针","relief":0,"section":"工业"},{"id":"mec-encoder","name":"码盘开窗","group":"量具刻度","mode":"局部","tags":["编码器","光栅","码盘"],"rule":"扇形窗口使用整数分区，内圈保留索引","relief":-1,"section":"工业"},{"id":"mec-target","name":"同心对位靶","group":"量具刻度","mode":"局部","tags":["对心","校准","靶标"],"rule":"交点与安装中心重合，外圈分段留白","relief":0,"section":"工业"},{"id":"mec-level","name":"液位分段窗","group":"量具刻度","mode":"局部","tags":["仪器","油量","液位计"],"rule":"刻度沿观察窗排布，确认上下方向","relief":0,"section":"工业"},{"id":"mec-meter","name":"阶梯电平条","group":"量具刻度","mode":"局部","tags":["音量","信号","仪器"],"rule":"列高沿读数增大，栏间保持等距","relief":0,"section":"工业"},{"id":"mec-forward","name":"直行箭头","group":"导向符号","mode":"局部","tags":["通行","地面","导向"],"rule":"箭头指向通行方向","relief":0,"section":"工业"},{"id":"mec-turn-arrow","name":"折向箭头","group":"导向符号","mode":"局部","tags":["转弯","流向","右转"],"rule":"折点对齐实际转向位置","relief":0,"section":"工业"},{"id":"mec-split","name":"分流箭头","group":"导向符号","mode":"局部","tags":["分叉","分向","指路"],"rule":"两侧箭头对应实际分支","relief":0,"section":"工业"},{"id":"mec-return","name":"回转箭头","group":"导向符号","mode":"局部","tags":["返程","掉头","回路"],"rule":"回转口保持开敞","relief":0,"section":"工业"},{"id":"mec-expand-arrows","name":"双向伸缩","group":"导向符号","mode":"局部","tags":["距离","伸展","宽度"],"rule":"双箭头沿可移动轴线放置","relief":0,"section":"工业"},{"id":"mec-spin","name":"旋转方向","group":"导向符号","mode":"局部","tags":["旋拧","旋向","回转"],"rule":"确认观察面后再定旋向","relief":0,"section":"工业"},{"id":"mec-chevron","name":"连续导向尖纹","group":"警示边带","mode":"沿边","tags":["物流","传送带","箭纹"],"rule":"尖端按输送方向布置","relief":0,"section":"工业"},{"id":"mec-check","name":"方格终点带","group":"警示边带","mode":"沿边","tags":["棋盘赛道","方格旗","终点"],"rule":"方格按赛道宽度等比分配","relief":0,"section":"工业"},{"id":"mec-dash","name":"双线虚实带","group":"警示边带","mode":"沿边","tags":["停车线","车道","虚线"],"rule":"实线侧与虚线侧需按场景定向","relief":0,"section":"工业"},{"id":"mec-saw","name":"三角警戒齿","group":"警示边带","mode":"沿边","tags":["锯齿","边界","尖角"],"rule":"三角尖端统一指向边界一侧","relief":0,"section":"工业"},{"id":"mec-reflector","name":"反光块边带","group":"警示边带","mode":"沿边","tags":["车身","反光条","断块"],"rule":"反光色块独立调节粗糙度","relief":0,"section":"工业"},{"id":"mec-warning","name":"三角警叹号","group":"警示边带","mode":"局部","tags":["警示","感叹号","注意"],"rule":"置于平整可读区域，避免遮挡","relief":0,"section":"工业"},{"id":"mec-power","name":"电源开关","group":"控制面板","mode":"局部","tags":["开机","启动","按钮"],"rule":"圆弧上方开口与竖线居中","relief":0,"section":"工业"},{"id":"mec-earth","name":"接地标识","group":"控制面板","mode":"局部","tags":["地线","接线","端子"],"rule":"对齐端子，保留横线长短层级","relief":0,"section":"工业"},{"id":"mec-plus-minus","name":"正负极","group":"控制面板","mode":"局部","tags":["电池","极性","电极"],"rule":"按接线位置调整正负顺序","relief":0,"section":"工业"},{"id":"mec-flash","name":"闪电折标","group":"控制面板","mode":"局部","tags":["电气","电压","电力"],"rule":"保留闪电尖角和周围留白","relief":0,"section":"工业"},{"id":"mec-pause-play","name":"播放暂停","group":"控制面板","mode":"局部","tags":["媒体","按键","播放器"],"rule":"播放三角朝右，暂停双线平行","relief":0,"section":"工业"},{"id":"mec-eject","name":"弹出按键","group":"控制面板","mode":"局部","tags":["退盘","弹出","控制键"],"rule":"保持三角底边与下横线平行","relief":0,"section":"工业"},{"id":"mec-up","name":"向上搬运标","group":"包装定位","mode":"局部","tags":["包装箱","朝上","运输"],"rule":"成对箭头朝向包装顶部","relief":0,"section":"工业"},{"id":"mec-glass","name":"易碎杯标","group":"包装定位","mode":"局部","tags":["玻璃杯","易碎品","包装"],"rule":"杯脚朝下，杯身内保留折痕","relief":0,"section":"工业"},{"id":"mec-umbrella","name":"防潮伞标","group":"包装定位","mode":"局部","tags":["怕雨","货箱","雨伞"],"rule":"伞面上方留雨滴间距","relief":0,"section":"工业"},{"id":"mec-crop","name":"裁切角标","group":"包装定位","mode":"局部","tags":["对位","印刷","裁切线"],"rule":"直角内侧对齐裁切边界","relief":0,"section":"工业"},{"id":"mec-register","name":"四色套准位","group":"包装定位","mode":"局部","tags":["套色","印刷","对位圆"],"rule":"每个色版分别检查象限与轮廓重合","relief":0,"section":"工业"},{"id":"mec-barcode","name":"包装条纹码","group":"包装定位","mode":"局部","tags":["条码","标签","物流"],"rule":"仅作非扫描示意，真实编码需单独生成","relief":0,"section":"工业"},{"id":"nat-cathedral","name":"山形木纹","tags":["弦切","木板","山纹"],"group":"木材切面","mode":"面内","rule":"拱尖顺着木板长边排布。","relief":0.26,"section":"自然"},{"id":"nat-knot","name":"节疤绕纹","tags":["木结","枝节","松木"],"group":"木材切面","mode":"局部","rule":"将纹理中心落在枝条穿出处。","relief":-0.36,"section":"自然"},{"id":"nat-birdseye","name":"鸟眼枫斑","tags":["鸟眼枫","木瘤","芽痕"],"group":"木材切面","mode":"面内","rule":"分散小眼，避开规则板缝。","relief":0.18,"section":"自然"},{"id":"nat-oak-ray","name":"橡木银纹","tags":["髓射线","径切","白橡"],"group":"木材切面","mode":"面内","rule":"亮片横穿纵向导管，保留木底。","relief":0,"section":"自然"},{"id":"nat-ribbon","name":"交错带纹","tags":["沙比利","桃花心","交错纹"],"group":"木材切面","mode":"面内","rule":"深浅交替带跟随木材纵轴。","relief":0,"section":"自然"},{"id":"nat-fiddle","name":"琴背波纹","tags":["虎纹枫","卷曲木","吉他"],"group":"木材切面","mode":"面内","rule":"让横波穿过连续的细纵丝。","relief":0.16,"section":"自然"},{"id":"nat-medulla","name":"木芯放射线","tags":["原木","横断面","木髓"],"group":"木材切面","mode":"局部","rule":"以髓心为极点，控制裂线数量。","relief":-0.28,"section":"自然"},{"id":"nat-ring-pore","name":"环孔材导管","tags":["榆木","橡木","早材"],"group":"木材切面","mode":"面内","rule":"粗孔沿早材带密集分布。","relief":-0.56,"section":"自然"},{"id":"nat-burl","name":"树瘤旋涡","tags":["瘿木","根雕","旋花"],"group":"木材切面","mode":"面内","rule":"保留不规则旋涡的尺度变化。","relief":0.12,"section":"自然"},{"id":"nat-spalt","name":"腐朽界线","tags":["菌纹","腐木","黑线木"],"group":"木材切面","mode":"面内","rule":"黑色菌界只染色，保留底层纤维。","relief":0,"section":"自然"},{"id":"nat-pine-bark","name":"松皮纵裂","tags":["树干","纵沟","老树皮"],"group":"树皮与茎秆","mode":"面内","rule":"主裂顺干生长，横裂较浅。","relief":-0.88,"section":"自然"},{"id":"nat-birch","name":"桦皮横斑","tags":["白桦","皮孔","树皮"],"group":"树皮与茎秆","mode":"面内","rule":"横斑沿树围展开，疏密分区。","relief":-0.27,"section":"自然"},{"id":"nat-plane","name":"悬铃木剥斑","tags":["法桐","脱皮","树干"],"group":"树皮与茎秆","mode":"面内","rule":"将脱落斑与新生表皮分层。","relief":-0.28,"section":"自然"},{"id":"nat-cork","name":"软木颗粒","tags":["栓皮","软木塞","木屑"],"group":"树皮与茎秆","mode":"面内","rule":"颗粒间夹暗隙，压制面减弱起伏。","relief":0.41,"section":"自然"},{"id":"nat-palm","name":"棕榈叶基","tags":["椰树","鳞状树干","棕树"],"group":"树皮与茎秆","mode":"面内","rule":"叶基尖端顺着脱落方向排列。","relief":0.93,"section":"自然"},{"id":"nat-bamboo","name":"竹节环脊","tags":["竹竿","节间","竹丝"],"group":"树皮与茎秆","mode":"沿边","rule":"对齐真实竹节，节点两边保留纵丝。","relief":0.74,"section":"自然"},{"id":"nat-areole","name":"仙人掌刺座","tags":["肉质茎","棱脊","仙人球"],"group":"树皮与茎秆","mode":"面内","rule":"刺座沿肋峰分布，长刺另做几何。","relief":0.72,"section":"自然"},{"id":"nat-reed","name":"芦苇鞘痕","tags":["茎节","草秆","禾草"],"group":"树皮与茎秆","mode":"面内","rule":"斜向叶鞘在茎节附近收拢。","relief":-0.32,"section":"自然"},{"id":"nat-root","name":"气根分叉","tags":["树根","攀援","藤根"],"group":"树皮与茎秆","mode":"局部","rule":"根系由上向下分叉，主根略粗。","relief":0.96,"section":"自然"},{"id":"nat-resin","name":"树脂挂滴","tags":["琥珀","松脂","树液"],"group":"树皮与茎秆","mode":"局部","rule":"沿重力方向拉长，滴端保留鼓包。","relief":0.91,"section":"自然"},{"id":"nat-strata","name":"砂岩层理","tags":["砂岩","沉积岩","岩壁"],"group":"岩层与石材","mode":"面内","rule":"层带跟随沉积面起伏。","relief":0.41,"section":"自然"},{"id":"nat-fold","name":"片麻岩褶皱","tags":["变质岩","褶曲","石带"],"group":"岩层与石材","mode":"面内","rule":"压褶处保留细密暗带。","relief":0.3,"section":"自然"},{"id":"nat-slate","name":"板岩劈理","tags":["页岩","薄片","岩板"],"group":"岩层与石材","mode":"面内","rule":"片缝顺着石板的剥离方向。","relief":-0.68,"section":"自然"},{"id":"nat-travertine","name":"洞石带孔","tags":["石灰华","石灰岩","孔洞"],"group":"岩层与石材","mode":"面内","rule":"凹孔在沉积带内成簇。","relief":-0.94,"section":"自然"},{"id":"nat-granite","name":"花岗岩晶斑","tags":["长石","黑云母","麻石"],"group":"岩层与石材","mode":"面内","rule":"颗粒多级混合，磨面压低起伏。","relief":0.21,"section":"自然"},{"id":"nat-breccia","name":"角砾胶结","tags":["碎石","角砾岩","岩屑"],"group":"岩层与石材","mode":"面内","rule":"棱角碎块之间露出胶结物。","relief":0.43,"section":"自然"},{"id":"nat-vesicle","name":"火山气孔","tags":["浮石","熔岩","多孔玄武岩"],"group":"岩层与石材","mode":"面内","rule":"大孔之间穿插细小气泡。","relief":-1.13,"section":"自然"},{"id":"nat-karst","name":"溶蚀沟槽","tags":["喀斯特","石灰岩","水蚀"],"group":"岩层与石材","mode":"面内","rule":"顺坡延伸，深沟两侧留缓肩。","relief":-0.9,"section":"自然"},{"id":"nat-marble","name":"大理石乱脉","tags":["云石","石纹","矿脉"],"group":"岩层与石材","mode":"面内","rule":"主脉周围带出断续细纹。","relief":0,"section":"自然"},{"id":"nat-basalt","name":"玄武岩柱端","tags":["柱状节理","六角石","岩柱"],"group":"岩层与石材","mode":"面内","rule":"依柱端大小调整缝宽。","relief":-0.92,"section":"自然"},{"id":"nat-agate","name":"玛瑙同心带","tags":["玉髓","缠丝","宝石"],"group":"矿物与宝石","mode":"局部","rule":"沿晶洞外缘逐层包裹。","relief":0,"section":"自然"},{"id":"nat-malachite","name":"孔雀石眼","tags":["铜矿","眼状矿纹","绿矿"],"group":"矿物与宝石","mode":"面内","rule":"多个斑眼彼此挤压。","relief":0,"section":"自然"},{"id":"nat-quartz","name":"水晶棱柱","tags":["石英","晶簇","晶面"],"group":"矿物与宝石","mode":"面内","rule":"晶面保持平整，尖端方向错开。","relief":0.82,"section":"自然"},{"id":"nat-pyrite","name":"黄铁矿方晶","tags":["立方晶","黄铁矿","矿石"],"group":"矿物与宝石","mode":"面内","rule":"方晶面保留交替条纹。","relief":0.91,"section":"自然"},{"id":"nat-mica","name":"云母闪片","tags":["片晶","花岗石","亮片"],"group":"矿物与宝石","mode":"面内","rule":"利用片状分布控制光泽。","relief":0.29,"section":"自然"},{"id":"nat-rutile","name":"发晶针束","tags":["金红石","针晶","水晶"],"group":"矿物与宝石","mode":"面内","rule":"针束包裹在晶体内部。","relief":0,"section":"自然"},{"id":"nat-geode","name":"晶洞内壁","tags":["紫晶洞","空腔","晶簇"],"group":"矿物与宝石","mode":"局部","rule":"碎晶只沿空腔内壁聚集。","relief":0.88,"section":"自然"},{"id":"nat-jade","name":"玉石飘花","tags":["翡翠","玉髓","色根"],"group":"矿物与宝石","mode":"面内","rule":"色根随云絮聚散，压低表面起伏。","relief":0,"section":"自然"},{"id":"nat-opal","name":"蛋白石碎彩","tags":["欧泊","火彩","宝石"],"group":"矿物与宝石","mode":"面内","rule":"碎彩作为分区遮罩，另设角度响应。","relief":0,"section":"自然"},{"id":"nat-stalactite","name":"钟乳石流帘","tags":["钙华","石幔","洞穴"],"group":"矿物与宝石","mode":"面内","rule":"层叠垂幔朝重力方向展开。","relief":0.84,"section":"自然"},{"id":"nat-dune","name":"沙丘脊线","tags":["沙漠","风成","沙脊"],"group":"沙土与地貌","mode":"面内","rule":"统一背风陡坡的朝向。","relief":0.82,"section":"自然"},{"id":"nat-ripple","name":"潮滩沙波","tags":["滩涂","沙纹","浅滩"],"group":"沙土与地貌","mode":"面内","rule":"分叉波纹沿潮流转折。","relief":0.54,"section":"自然"},{"id":"nat-clay","name":"干泥翘边","tags":["泥裂","干涸","黏土"],"group":"沙土与地貌","mode":"面内","rule":"突出泥片卷边，裂隙处留暗。","relief":0.73,"section":"自然"},{"id":"nat-loam","name":"团粒壤土","tags":["田土","土块","耕地"],"group":"沙土与地貌","mode":"面内","rule":"土团中夹杂疏松细粒。","relief":0.93,"section":"自然"},{"id":"nat-gravel","name":"河床卵石","tags":["砾石","鹅卵石","河滩"],"group":"沙土与地貌","mode":"面内","rule":"卵石之间留砂砾缝。","relief":1.06,"section":"自然"},{"id":"nat-saltpan","name":"盐滩棱边","tags":["盐碱地","盐壳","盐湖"],"group":"沙土与地貌","mode":"面内","rule":"交汇处堆积更厚的结晶。","relief":0.64,"section":"自然"},{"id":"nat-terrace","name":"梯田等高线","tags":["山坡","等高","地形"],"group":"沙土与地貌","mode":"面内","rule":"田埂围绕坡面高程展开。","relief":0.69,"section":"自然"},{"id":"nat-furrow","name":"翻耕垄沟","tags":["农田","犁沟","土垄"],"group":"沙土与地貌","mode":"面内","rule":"顺耕作方向铺开，打散土块边界。","relief":1.13,"section":"自然"},{"id":"nat-rill","name":"雨蚀冲沟","tags":["冲刷","坡面","水道"],"group":"沙土与地貌","mode":"局部","rule":"支沟沿坡面汇入主沟。","relief":-0.98,"section":"自然"},{"id":"nat-crater","name":"撞击环坑","tags":["陨石坑","月表","火山口"],"group":"沙土与地貌","mode":"局部","rule":"外圈堆积喷出物，坑底留空。","relief":0.88,"section":"自然"},{"id":"nat-caustic","name":"水底焦散","tags":["泳池","折射","水光"],"group":"水面与水迹","mode":"面内","rule":"用于照明遮罩，保持底面法线。","relief":0,"section":"自然"},{"id":"nat-drop","name":"落水涟漪","tags":["雨滴","同心波","水环"],"group":"水面与水迹","mode":"局部","rule":"从落点向外逐渐衰减。","relief":0.43,"section":"自然"},{"id":"nat-crosswave","name":"交叠波场","tags":["干涉","水面","双波源"],"group":"水面与水迹","mode":"面内","rule":"两处波源处于同一水面。","relief":0.34,"section":"自然"},{"id":"nat-foam","name":"浪花泡沫","tags":["海浪","白沫","泡膜"],"group":"水面与水迹","mode":"面内","rule":"泡膜聚在浪尖，保留大小气孔。","relief":0.46,"section":"自然"},{"id":"nat-meniscus","name":"贴壁弯月面","tags":["水边","液面","液膜"],"group":"水面与水迹","mode":"沿边","rule":"对准容器内壁接触线。","relief":0.53,"section":"自然"},{"id":"nat-surf","name":"浪花前缘","tags":["沙滩","海岸","潮沫"],"group":"水面与水迹","mode":"沿边","rule":"泡沫在水线内侧断续展开。","relief":0.37,"section":"自然"},{"id":"nat-droplet","name":"凝露水珠","tags":["冷凝","露水","水滴"],"group":"水面与水迹","mode":"面内","rule":"水珠中间鼓起，向边缘收紧。","relief":1.05,"section":"自然"},{"id":"nat-waterfall","name":"瀑布流丝","tags":["瀑布","水帘","急流"],"group":"水面与水迹","mode":"面内","rule":"细丝在下落方向分束。","relief":0.45,"section":"自然"},{"id":"nat-whirlpool","name":"水面旋流","tags":["涡流","漩涡","河面"],"group":"水面与水迹","mode":"局部","rule":"旋臂围绕中心收拢。","relief":0.4,"section":"自然"},{"id":"nat-wake","name":"船尾波","tags":["船迹","尾流","航道"],"group":"水面与水迹","mode":"局部","rule":"尖端朝船头，波列向后展开。","relief":0.52,"section":"自然"},{"id":"nat-snowflake","name":"六枝雪晶","tags":["雪花","冰晶","霜花"],"group":"冰霜与积雪","mode":"局部","rule":"单枚晶体可用于近景特写。","relief":0.64,"section":"自然"},{"id":"nat-frost","name":"窗霜羽枝","tags":["玻璃","冰花","树挂"],"group":"冰霜与积雪","mode":"面内","rule":"羽枝从低温边缘向内生长。","relief":0.56,"section":"自然"},{"id":"nat-icicle","name":"冰挂尖锥","tags":["冰柱","屋檐","冰凌"],"group":"冰霜与积雪","mode":"沿边","rule":"尖锥向下，外轮廓另配几何。","relief":1.2,"section":"自然"},{"id":"nat-glacier","name":"冰川裂隙","tags":["冰隙","冰原","冰河"],"group":"冰霜与积雪","mode":"面内","rule":"裂隙在受拉带成排展开。","relief":-1.1,"section":"自然"},{"id":"nat-pack","name":"浮冰断片","tags":["冰排","海冰","冰块"],"group":"冰霜与积雪","mode":"面内","rule":"浮冰块之间保留开阔水道。","relief":0.72,"section":"自然"},{"id":"nat-ice-air","name":"封冻气泡","tags":["湖冰","气柱","冰泡"],"group":"冰霜与积雪","mode":"面内","rule":"气泡在透明冰层内部叠放。","relief":0,"section":"自然"},{"id":"nat-snowbank","name":"檐边积雪","tags":["积雪","雪檐","覆雪"],"group":"冰霜与积雪","mode":"沿边","rule":"积雪在朝上的边缘连成厚带。","relief":1.21,"section":"自然"},{"id":"nat-sastrugi","name":"风蚀雪脊","tags":["风吹雪","雪垄","风积"],"group":"冰霜与积雪","mode":"面内","rule":"梭形脊线顺强风延伸。","relief":0.83,"section":"自然"},{"id":"nat-hoar","name":"针状白霜","tags":["白霜","霜针","冻雾"],"group":"冰霜与积雪","mode":"面内","rule":"针晶成簇，底层保留空隙。","relief":0.61,"section":"自然"},{"id":"nat-blackice","name":"冰面放射裂","tags":["冰湖","冰裂","破冰"],"group":"冰霜与积雪","mode":"局部","rule":"裂线从承压中心向外延伸。","relief":-0.57,"section":"自然"},{"id":"nat-pinnate","name":"羽状叶脉","tags":["叶筋","树叶","侧脉"],"group":"叶片与植被","mode":"局部","rule":"主脉顺叶柄，次脉逐渐收细。","relief":0.41,"section":"自然"},{"id":"nat-lotus","name":"荷叶辐脉","tags":["莲叶","叶脉","荷塘"],"group":"叶片与植被","mode":"局部","rule":"以叶柄着生点为放射中心。","relief":0.42,"section":"自然"},{"id":"nat-grass","name":"草叶平行脉","tags":["禾本科","细脉","草茎"],"group":"叶片与植被","mode":"面内","rule":"由叶基到叶尖平行延伸。","relief":0.32,"section":"自然"},{"id":"nat-fern","name":"蕨叶羽片","tags":["蕨类","羽叶","林下"],"group":"叶片与植被","mode":"局部","rule":"沿中轴交替排布小叶片。","relief":0.49,"section":"自然"},{"id":"nat-monstera","name":"龟背竹裂孔","tags":["天南星科","叶孔","热带"],"group":"叶片与植被","mode":"局部","rule":"裂孔顺叶脉排列，镂空另接透明度。","relief":-0.5,"section":"自然"},{"id":"nat-ginkgo","name":"银杏扇脉","tags":["扇叶","叉状","叶脉"],"group":"叶片与植被","mode":"局部","rule":"叶脉从叶柄分叉至扇缘。","relief":0.38,"section":"自然"},{"id":"nat-reticle","name":"网状细脉","tags":["叶肉","叶脉","细胞"],"group":"叶片与植被","mode":"面内","rule":"主网内部再铺细小支脉。","relief":0.34,"section":"自然"},{"id":"nat-lichen","name":"地衣轮斑","tags":["岩生地衣","树衣","斑块"],"group":"叶片与植被","mode":"面内","rule":"边缘浅裂，中心保留裸露区。","relief":0.46,"section":"自然"},{"id":"nat-moss","name":"绒苔团簇","tags":["苔藓","青苔","潮湿"],"group":"叶片与植被","mode":"面内","rule":"短绒团在潮湿区聚集。","relief":0.87,"section":"自然"},{"id":"nat-ivy","name":"藤蔓对叶","tags":["常春藤","蔓生","叶片"],"group":"叶片与植被","mode":"局部","rule":"让茎蔓顺攀爬路线起伏。","relief":0.54,"section":"自然"},{"id":"nat-citrus","name":"柑橘油胞","tags":["橙皮","柚皮","油腺"],"group":"花果与种子","mode":"面内","rule":"小油胞夹在起伏果皮间。","relief":-0.46,"section":"自然"},{"id":"nat-melon","name":"哈密瓜网纹","tags":["甜瓜","瓜皮","果皮"],"group":"花果与种子","mode":"面内","rule":"网纹隆起，交界处略增厚。","relief":0.63,"section":"自然"},{"id":"nat-strawberry","name":"草莓籽窝","tags":["瘦果","草莓","果粒"],"group":"花果与种子","mode":"面内","rule":"籽窝围住凸起的小籽。","relief":-0.62,"section":"自然"},{"id":"nat-pineapple","name":"菠萝果眼","tags":["凤梨","果眼","鳞状"],"group":"花果与种子","mode":"面内","rule":"斜向相连的果眼中留出芽点。","relief":0.83,"section":"自然"},{"id":"nat-slice","name":"柑橘瓣膜","tags":["橙子","横切面","果肉"],"group":"花果与种子","mode":"局部","rule":"瓣膜延伸到外皮内侧。","relief":0.37,"section":"自然"},{"id":"nat-sunflower","name":"葵花籽盘","tags":["葵花","向日葵","螺旋"],"group":"花果与种子","mode":"局部","rule":"籽粒按两组螺旋交织。","relief":0.72,"section":"自然"},{"id":"nat-kiwi","name":"猕猴桃籽环","tags":["奇异果","果心","种子"],"group":"花果与种子","mode":"局部","rule":"深色种子围绕浅色髓心。","relief":0.23,"section":"自然"},{"id":"nat-pomegranate","name":"石榴籽粒","tags":["浆果","果粒","果肉"],"group":"花果与种子","mode":"面内","rule":"籽粒挤压处保留薄膜。","relief":0.88,"section":"自然"},{"id":"nat-daisy","name":"雏菊舌瓣","tags":["菊花","花瓣","花盘"],"group":"花果与种子","mode":"局部","rule":"花瓣从花盘边缘向外舒展。","relief":0.63,"section":"自然"},{"id":"nat-pollen","name":"花粉刺粒","tags":["花药","花粉","刺球"],"group":"花果与种子","mode":"面内","rule":"近景保留颗粒边缘短刺。","relief":0.51,"section":"自然"},{"id":"nat-zebra","name":"斑马条带","tags":["斑马","兽皮","条纹"],"group":"兽皮与毛发","mode":"面内","rule":"条带随躯干弧度偏转。","relief":0,"section":"自然"},{"id":"nat-tiger","name":"虎皮尖纹","tags":["老虎","虎斑","条纹"],"group":"兽皮与毛发","mode":"面内","rule":"斑纹从背脊向体侧收尖。","relief":0,"section":"自然"},{"id":"nat-leopard","name":"豹纹玫瑰斑","tags":["花豹","豹斑","兽纹"],"group":"兽皮与毛发","mode":"面内","rule":"环斑保留不闭合缺口。","relief":0,"section":"自然"},{"id":"nat-giraffe","name":"长颈鹿斑块","tags":["长颈鹿","兽斑","网纹"],"group":"兽皮与毛发","mode":"面内","rule":"斑块之间留浅色网带。","relief":0,"section":"自然"},{"id":"nat-cow","name":"奶牛云斑","tags":["牛皮","荷斯坦","奶牛"],"group":"兽皮与毛发","mode":"面内","rule":"大块斑纹边缘留少量碎斑。","relief":0,"section":"自然"},{"id":"nat-fawn","name":"幼鹿背斑","tags":["梅花鹿","白斑","鹿皮"],"group":"兽皮与毛发","mode":"面内","rule":"白点沿背脊两侧成行。","relief":0,"section":"自然"},{"id":"nat-fur","name":"针毛分束","tags":["狼毛","皮草","毛流"],"group":"兽皮与毛发","mode":"面内","rule":"粗针毛随下层绒毛分束。","relief":0.54,"section":"自然"},{"id":"nat-whorl","name":"毛流旋心","tags":["发旋","毛发","头皮"],"group":"兽皮与毛发","mode":"局部","rule":"发束绕旋心改变方向。","relief":0.48,"section":"自然"},{"id":"nat-fleece","name":"羊毛卷束","tags":["羊羔毛","绒卷","卷毛"],"group":"兽皮与毛发","mode":"面内","rule":"卷束间留暗缝，避免整面发亮。","relief":0.73,"section":"自然"},{"id":"nat-hide","name":"象皮褶沟","tags":["象皮","厚皮","皱褶"],"group":"兽皮与毛发","mode":"面内","rule":"主皱褶围绕关节弯折。","relief":-0.81,"section":"自然"},{"id":"nat-carp","name":"鲤鱼圆鳞","tags":["鱼鳞","圆鳞","鲤鱼"],"group":"鳞片与甲羽","mode":"面内","rule":"鳞片下弧沿鱼身叠压。","relief":0.54,"section":"自然"},{"id":"nat-snake","name":"蛇腹横鳞","tags":["爬虫","腹板","蛇皮"],"group":"鳞片与甲羽","mode":"面内","rule":"腹板横贯腹面，中间略宽。","relief":0.69,"section":"自然"},{"id":"nat-viper","name":"蝮蛇菱鳞","tags":["蛇皮","背鳞","蛇纹"],"group":"鳞片与甲羽","mode":"面内","rule":"每片菱鳞中央带纵脊。","relief":0.66,"section":"自然"},{"id":"nat-croc","name":"鳄鱼背甲","tags":["鳄鱼皮","骨板","甲片"],"group":"鳞片与甲羽","mode":"面内","rule":"方形甲板中部保留硬脊。","relief":0.98,"section":"自然"},{"id":"nat-turtle","name":"龟甲生长纹","tags":["龟壳","盾片","甲壳"],"group":"鳞片与甲羽","mode":"面内","rule":"生长纹贴合盾片轮廓。","relief":0.69,"section":"自然"},{"id":"nat-feather","name":"羽轴斜枝","tags":["羽毛","鸟羽","羽枝"],"group":"鳞片与甲羽","mode":"局部","rule":"羽枝沿中央羽轴向两侧斜伸。","relief":0.52,"section":"自然"},{"id":"nat-peacock","name":"孔雀眼羽","tags":["尾羽","翠羽","眼斑"],"group":"鳞片与甲羽","mode":"局部","rule":"内斑略向羽根偏移。","relief":0,"section":"自然"},{"id":"nat-quill","name":"羽端横斑","tags":["横斑","羽尖","飞羽"],"group":"鳞片与甲羽","mode":"局部","rule":"深浅横斑沿羽轴两侧错开。","relief":0,"section":"自然"},{"id":"nat-wing","name":"蝶翼鳞粉","tags":["蝴蝶","粉鳞","翅膀"],"group":"鳞片与甲羽","mode":"面内","rule":"翅鳞末端保留齿状轮廓。","relief":0.4,"section":"自然"},{"id":"nat-carapace","name":"甲虫鞘翅","tags":["甲壳虫","虫翅","鞘翅"],"group":"鳞片与甲羽","mode":"局部","rule":"点刻纵列对称分布在翅缝两侧。","relief":-0.63,"section":"自然"},{"id":"nat-scallop","name":"扇贝放射肋","tags":["扇贝","贝壳","海贝"],"group":"贝壳与海生物","mode":"局部","rule":"放射肋从铰合端展开。","relief":0.94,"section":"自然"},{"id":"nat-oyster","name":"牡蛎层唇","tags":["生蚝","牡蛎","贝壳"],"group":"贝壳与海生物","mode":"局部","rule":"壳层不均匀叠生。","relief":0.8,"section":"自然"},{"id":"nat-nautilus","name":"鹦鹉螺隔室","tags":["螺旋","贝壳","螺室"],"group":"贝壳与海生物","mode":"局部","rule":"隔室宽度随螺旋向外增大。","relief":0.61,"section":"自然"},{"id":"nat-cowrie","name":"宝螺齿沟","tags":["宝螺","齿纹","海贝"],"group":"贝壳与海生物","mode":"局部","rule":"齿沟在壳口两侧相对排列。","relief":-0.64,"section":"自然"},{"id":"nat-urchin","name":"海胆疣粒","tags":["海胆","棘座","海生物"],"group":"贝壳与海生物","mode":"局部","rule":"疣粒沿步带呈放射状排列。","relief":0.84,"section":"自然"},{"id":"nat-starfish","name":"海星棘沟","tags":["海星","五腕","管足"],"group":"贝壳与海生物","mode":"局部","rule":"步带沟从中心延伸到五腕。","relief":0.64,"section":"自然"},{"id":"nat-brain","name":"脑珊瑚回沟","tags":["珊瑚","石珊瑚","脑纹"],"group":"贝壳与海生物","mode":"面内","rule":"连续回沟之间留出圆钝脊。","relief":0.86,"section":"自然"},{"id":"nat-polyp","name":"珊瑚虫杯","tags":["花珊瑚","珊瑚","礁石"],"group":"贝壳与海生物","mode":"面内","rule":"杯口隔片围绕中央凹心。","relief":0.92,"section":"自然"},{"id":"nat-barnacle","name":"藤壶锥口","tags":["海蛎","附着物","礁石"],"group":"贝壳与海生物","mode":"面内","rule":"锥口中空，基部相互挤压。","relief":1.18,"section":"自然"},{"id":"nat-kelp","name":"海带波褶","tags":["海草","海藻","裙带菜"],"group":"贝壳与海生物","mode":"面内","rule":"带状褶边顺水流方向弯曲。","relief":0.53,"section":"自然"}], $=n=>document.getElementById(n)
+let active=list.find(x=>x.id==='fx-soak-1'),section='全部',mode='sphere',timer
+const orbit=surfaceOrbit($)
+const opts={scale:['纹理频率',.1,5,.05,1],stretch:['横向伸缩',.1,5,.05,1],angle:['旋转角度',-180,180,1,0],density:['疏密',.1,3,.05,1],softness:['边缘过渡',.2,3,.05,1],gain:['强度',0,2,.025,1],offsetX:['水平位移',-.6,.6,.01,0],offsetY:['垂直位移',-.6,.6,.01,0]}
+const properties={relief:['凹凸深度',-2,2,.01,1],wick:['渗入程度',0,1,.01,.52],age:['干结程度',0,1,.01,.72],wet:['湿润程度',0,1,.01,.13]}
+const labels={sphere:'三维球',mask:'遮罩',normal:'法线',color:'固有色',rough:'粗糙度',light:'侧光'}
+function el(e,t,s){let a=document.createElement(t);if(s)a.textContent=s;e.appendChild(a);return a}
+const numbers=obj=>Object.fromEntries(Object.keys(obj).map(k=>[k,+$(k).value]))
+function values(){let seed=Math.min(2147483647,Math.max(0,Math.floor(+$('seed').value)))
+ const finish=active.blood?numbers(properties):{relief:+$('relief').value}
+ return {id:active.id,params:{seed,...numbers(opts)},finish,channels:active.blood?'all':'normal',width:+$('dim').value}}
+function draw(canvas,n){
+ let r=values(),data=surfaceMaps(active,r,n,n,maskFor(active.id,r.params))
+ const isSphere=mode==='sphere'
+ if(isSphere)data.roughness=new Uint8Array(n*n)
+ canvas.width=canvas.height=n
+ const ctx=canvas.getContext('2d'),img=ctx.createImageData(n,n)
+ const raw=data[mode]
+ for(let i=0,j=0;i<n*n;i++,j+=4){
+ const q=i*3,s=data.state[q]/255
+ const rough=active.blood?.79*(1-s)+data.state[q+1]*s/255:data.state[q+1]/255
+ if(isSphere)data.roughness[i]=Math.round(rough*255)
+ const x=i%n/n,y=Math.floor(i/n)/n
+ const warp=active.blood?1+.044*Math.sin(x*893)*Math.cos(y*863)+.032*Math.sin(76*y+19*x):1
+ const shade=mode==='light'?.55+.72*(data.normal[q+2]/255*.58-(data.normal[q]-128)/128*.8+(data.normal[q+1]-128)/128*.31)+.16*(1-rough):1
+ for(let k=0;k<3;k++){
+ let c=data.pigment[q+k]
+ if(active.blood)c=Math.sqrt((1-s)*[19881,14161,10000][k]+s*c*c)
+ img.data[j+k]=raw?raw[q+k]:mode==='rough'?rough*255:c*warp*shade
+ }
+ img.data[j+3]=255}
+ if(isSphere)orbit.update(n,img.data,data.normal,data.roughness,active.mode==='局部',active.blood)
+ else ctx.putImageData(img,0,0)
+}
+function preview(){
+ const isSphere=mode==='sphere'
+ $('hero').hidden=isSphere;$('orbit').hidden=$('viewTools').hidden=!isSphere
+ $('stage').classList.toggle('sphere',isSphere)
+ $('save').textContent=isSphere?'保存三维预览 PNG':'导出当前通道 PNG'
+ if(!isSphere)orbit.stop()
+ for(let k in {...opts,...properties})$('o'+k).textContent=$(k).value
+ $('info').textContent=({normal:'OpenGL 切线法线。负深度为凹，零深度为平面。合成时保留原法线。',mask:'白色覆盖，黑色保留。局部素材需要和实际表面位置对齐。',rough:'灰度越亮越粗糙。此处为示例基底，正式数值按实际材质合成。',color:'固有色基于示例底材，仅供观察色阶。正式贴图请用参数与项目底色合成。',light:'斜向光照示意，便于检查凹凸。请勿直接用作固有色。'})[mode]
+ if(isSphere)$('info').textContent='示例底材上实时预览固有色、切线法线和粗糙度。'+(active.mode==='局部'?'局部图案仅覆正面。':'背面镜像展示。')+'切换二维通道可导出贴图。'
+ clearTimeout(timer);timer=setTimeout(()=>{try{draw($('hero'),384);$('error').textContent=''}catch(e){$('error').textContent=e.message}},50)
+}
+function show(it,reset=false){active=it
+ if(reset)orbit.reset()
+ $('group').textContent=it.group+'　/　'+it.mode;$('title').textContent=it.name;$('hint').textContent=it.rule
+ for(let k in properties){$('p'+k).hidden=k!=='relief'&&!it.blood;$(k).value=k==='relief'?it.relief:properties[k][4]}
+ $('prelief').className=it.blood?'':'full'
+ for(let b of $('cards').children)b.classList.toggle('on',b.id==='a'+it.id)
+ if(reset){for(let k in opts)$(k).value=opts[k][4];$('seed').value=41}
+ preview()
+}
+function groups(){
+ $('groups').replaceChildren()
+ for(let g of ['全部分类',...new Set(list.filter(i=>section==='全部'||i.section===section).map(i=>i.group))])el($('groups'),'option',g)
+}
+const gallery=proceduralGallery($('pattern-engine').textContent,
+ item=>surfaceMaps(item,item,112,112,maskFor(item.id)).mask,
+ (_,data)=>{
+   const c=document.createElement('canvas')
+   c.width=c.height=112
+   const ctx=c.getContext('2d'),image=ctx.createImageData(112,112)
+   for(let i=0,j=0;i<data.length;i+=3,j+=4){
+    image.data[j]=image.data[j+1]=image.data[j+2]=data[i]
+    image.data[j+3]=255
+   }
+   ctx.putImageData(image,0,0)
+   return c.toDataURL()
+ })
+function refresh(){
+ gallery.reset()
+ let s=$('search').value.toLowerCase().trim(),group=$('groups').value
+ $('cards').replaceChildren()
+ for(let it of list)if((section==='全部'||it.section===section)&&(group==='全部分类'||group===it.group)&&[it.name,it.id,it.group,...it.tags].join(' ').toLowerCase().includes(s)){
+ let b=el($('cards'),'button');b.id='a'+it.id;b.classList.toggle('on',it.id===active.id)
+ let img=el(b,'img');img.alt='';gallery.watch(img,it);el(b,'span',it.name)
+ b.onclick=()=>{show(it,true);if(innerWidth<=930)$('detail').scrollIntoView()}}
+ $('count').textContent=$('cards').childElementCount+' / '+list.length+'　项'
+}
+for(let key of ['全部',...new Set(list.map(i=>i.section))]){
+ let b=el($('sections'),'button',key);b.classList.toggle('on',key===section)
+ b.onclick=()=>{section=key;for(let x of $('sections').children)x.classList.toggle('on',x===b);groups();refresh()}
+}
+for(let k in labels){let b=el($('channels'),'button',labels[k]);b.id='show'+k;b.classList.toggle('on',k===mode)
+ b.onclick=()=>{mode=k;for(let x of $('channels').children)x.classList.toggle('on',x===b);preview()}}
+for(let [k,[title,min,max,step,value]] of Object.entries({...opts,...properties})){
+ let e=el($(k in opts?'knobs':'special'),'div');e.id='p'+k;let a=el(e,'label',title);a.htmlFor=k;el(a,'output').id='o'+k
+ let inp=el(e,'input');Object.assign(inp,{id:k,type:'range',min,max,step,value});inp.oninput=preview}
+$('stat').textContent=list.length+' 种素材　/　'+new Set(list.map(i=>i.group)).size+' 个分类'
+$('reset').onclick=()=>show(active,true);$('search').oninput=refresh;$('groups').onchange=refresh
+$('seed').oninput=preview;$('vary').onclick=()=>{$('seed').value=Math.floor(Math.random()*999999);preview()}
+$('jump').onclick=()=>$('browse').scrollIntoView();$('top').onclick=()=>window.scrollTo(0,0)
+function download(blob,ext){const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=active.id+'-'+values().params.seed+ext;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),15000)}
+$('recipe').onclick=()=>download(new Blob([JSON.stringify(values(),null,2)],{type:'application/json'}),'.json')
+$('save').onclick=()=>{const c=document.createElement('canvas'),name=mode
+ if(name==='sphere'){clearTimeout(timer);draw($('hero'),384);orbit.snapshot(c,+$('dim').value)}
+ else draw(c,+$('dim').value)
+ c.toBlob(b=>download(b,'-'+name+'.png'))}
+$('open').onclick=()=>$('local').click()
+$('local').onchange=async e=>{try{const f=e.target.files[0];if(!f)return
+ const d=JSON.parse(await f.text()),it=list.find(a=>a.id===d.id)
+ if(!it||!d.params||!['256','512','1024','2048'].includes(String(d.width)))throw Error('请载入工坊导出的单份 JSON')
+ show(it,true);for(let [k,v] of Object.entries({...d.params,...d.finish}))if(Object.hasOwn(opts,k)||Object.hasOwn(properties,k)||k==='seed')$(k).value=v
+ $('dim').value=d.width;preview()
+ }catch(err){$('error').textContent=err.message}finally{e.target.value=''}}
+groups();refresh();show(active,true)
+</script></html>

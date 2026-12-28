@@ -1,0 +1,21 @@
+#wireBar{--accent:var(--sage,var(--gold,var(--a,#c5e0b5)));display:flex;align-items:center;gap:12px;min-height:40px;padding:0 0 8px;flex-shrink:0;font-size:13px}
+body:has(#models) #wireBar{padding:9px 0 0}
+#wireBar button{height:29px;font:inherit;line-height:1.1;padding:0 12px;color:#d7d9d4;border-radius:6px}
+#wireBar button[aria-pressed=true]{background:var(--accent);color:#1a2119;font-weight:600}
+#wireToggle{border:1px solid #56594f}
+#wireHint{color:#b0b6ae;font-size:12px}
+#wireTools,#wireTools [role=group],#wireTools label{display:flex;gap:4px;align-items:center}
+#wireTools [role=group]{background:#232522;border-radius:7px}
+#wireTools{gap:15px}
+#wireTools label{font-size:12px;margin:0;padding:0;height:26px}
+#wireTools #wireWidth{appearance:auto;width:90px;height:16px;margin:0 4px;accent-color:var(--accent);background:transparent}
+#wireTools #wireWidth:after{display:none}
+#wireRead{font-size:12px;min-width:44px;color:var(--accent)}
+.wireStats{position:absolute;z-index:2;pointer-events:none;left:50%;bottom:11px;transform:translateX(-50%);border-radius:7px;max-width:96%;width:max-content;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 12px;padding:6px 10px;background:#101412eb;color:#ebf0ec;font-size:12px;font-variant-numeric:tabular-nums;line-height:1.4}
+.wireStats b{font-weight:600;color:#ffd39a}
+@media(hover:hover){.wireStats{pointer-events:auto;cursor:help}}
+.wireStats[data-origin=source] b{color:#a8ebce}
+.wireStats span{white-space:nowrap}
+@media(max-width:760px){#wireBar,#wireTools{gap:6px}#wireBar button{font-size:12px;padding:0 7px}#wireTools #wireWidth{width:60px} .wireStats{font-size:10px;gap:2px 6px;padding:4px;bottom:6px}.wireStats span:last-child{flex-basis:100%;text-align:center}}
+@media(max-width:530px){#wireBar{min-height:70px;align-items:flex-start;padding-top:3px}#wireTools{flex-wrap:wrap;max-width:285px}#wireHint{padding-top:4px}#wireTools #wireWidth{width:100px}#wireTools label{height:20px}#wireBar button{height:27px}#wireTools button{padding:0 5px}.wireStats{width:94%}#channel button{min-width:0;padding-left:2px;padding-right:2px}}
+@media(max-width:365px){#wireTools button{font-size:11px;padding:0 3px}#wireTools,#wireBar{gap:4px}#wireTools [role=group]{gap:2px}}

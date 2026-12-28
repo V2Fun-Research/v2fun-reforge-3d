@@ -1,0 +1,35 @@
+{
+  "objects": [
+    {
+      "object": "Panel",
+      "prep": [
+        "multires=2"
+      ],
+      "strokes": [
+        {
+          "type": "crease",
+          "points_m": [
+            [
+              0,
+              -0.034,
+              0.01
+            ],
+            [
+              0,
+              0.034,
+              0.01
+            ]
+          ],
+          "radius_m": 0.011,
+          "depth_m": 0.002,
+          "pinch": 0.2,
+          "ray": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>材质图鉴 · ambientCG / CC0</title>
+<style>
+:root{color-scheme:dark;--bg:#141618;--panel:#1d2023;--field:#22262a;--light:#edf0f1;--soft:#abb3b9;--muted:#8d989e;--rule:#343a3e;--gold:#ffce8d;--active:#3d342b;--pad:clamp(16px,2.35vw,46px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--light);font:14px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:.1px}
+a,button{cursor:pointer;color:inherit;text-decoration:none}
+a:hover{color:var(--gold);text-decoration:underline}
+button,input,select{font:inherit;background:none;color:inherit;border:0;padding:0}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+svg{width:18px;height:18px;vertical-align:middle;flex:none}
+[hidden]{display:none!important}
+.flex,header,.brand,.actions,.tabs,.page,.search,.card-info,.row{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;gap:18px;padding:21px var(--pad);border-bottom:1px solid var(--rule);background:#16191b}
+.brand>svg{width:38px;height:38px;color:var(--gold)}
+h1,h2,p{margin:0}
+h1{font-size:21px;font-weight:650;line-height:1.3;letter-spacing:1px}
+.small,.brand p,.actions{color:var(--soft);font-size:12px}
+.brand p{margin-top:3px}
+.actions{gap:18px}
+.credit{border:1px solid #455545;color:#c5e4b2;background:#263226;border-radius:5px;padding:5px 9px;font-weight:600;letter-spacing:.4px}
+.layout{display:grid;grid-template-columns:clamp(205px,18%,300px) minmax(0,1fr)}
+aside{position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#434a50 transparent;border-right:1px solid var(--rule);padding:21px 13px 30px var(--pad)}
+.heading{font-size:12px;color:var(--soft);margin:0 8px 11px;display:flex;justify-content:space-between;align-items:center}
+.heading span,.number{font-variant-numeric:tabular-nums}
+#groups{display:grid;gap:3px}
+.group{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:8px 10px;border-radius:6px;gap:6px;min-width:0}
+.group b{font-weight:500;font-size:13px;display:block}
+.group em{display:block;font:11px/1.3 "Segoe UI",sans-serif;color:var(--muted);overflow-wrap:anywhere}
+.group .number{color:var(--muted);font-size:12px}
+.group:hover,.btn:not(:disabled):hover{background:#2c3135}
+.group[aria-pressed=true],.tabs button[aria-pressed=true]{background:var(--active);color:var(--gold)}
+.group[aria-pressed=true] em,.group[aria-pressed=true] .number{color:var(--gold)}
+main{min-width:0;padding:22px var(--pad) 12px}
+.row{justify-content:space-between;flex-wrap:wrap}
+.types{background:#0f1113;padding:4px;display:flex;gap:3px;border-radius:8px}
+.types button{font-size:13px;padding:7px 13px;color:var(--soft);border-radius:5px;white-space:nowrap}
+.types button[aria-pressed=true]{background:var(--gold);color:#211b16;font-weight:600}
+.types span{font:12px ui-monospace,monospace;opacity:.8;margin-left:8px}
+.search{border-radius:6px;border:1px solid #40474d;padding:0 13px;height:40px;width:min(100%,355px);background:var(--panel);color:var(--soft)}
+.search:focus-within{border-color:var(--gold)}
+.search input{outline:none;color:var(--light);width:100%;min-width:0}
+.search input::placeholder{color:var(--muted);font-size:13px}
+#groupSelect{display:none}
+.tabs{gap:6px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--rule)}
+.tabs button,.btn,#groupSelect{border:1px solid var(--rule);border-radius:6px;min-height:33px;padding:6px 11px;font-size:12px;background:var(--panel);color:#c9d0d4}
+.tabs button{display:inline-flex;align-items:center;gap:7px}
+.tabs button:hover{border-color:#697177}
+.tabs button[aria-pressed=true]{border-color:#806649}
+.tabs button:before{display:inline-block;content:"";height:12px;width:12px;border-radius:50%;background:var(--ink);box-shadow:inset 0 0 0 1px #aaa3}
+#summary{font-size:13px;margin-right:auto;color:var(--soft)}
+#summary b{font-size:15px;font-weight:600;margin-right:8px;color:var(--light)}
+#reset{font-size:12px;color:var(--gold)}
+#report{margin:16px 0;gap:15px}
+.page{gap:9px;font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums}
+.page button,.iconbtn{width:30px;height:30px;background:var(--field);border:1px solid var(--rule);border-radius:6px;display:grid;place-items:center}
+.page button:not(:disabled):hover,.iconbtn:hover{color:var(--gold);border-color:#806649}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),1fr));gap:16px}
+.card{display:block;text-align:left;border-radius:9px;overflow:hidden;background:var(--panel);border:1px solid var(--rule);min-width:0;transition:border-color .15s}
+.card:hover{border-color:#ac875e}
+.swatch{position:relative;aspect-ratio:1;overflow:hidden;background:#22262a;display:grid;place-items:center}
+.swatch img{display:block;width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;bottom:10px;right:10px;padding:3px 7px;color:#eee;background:#141619d9;border:1px solid #ffffff12;font:11px/1.4 "Segoe UI",sans-serif;border-radius:4px;letter-spacing:.3px}
+.card-info{justify-content:space-between;padding:11px 13px;gap:6px}
+.card-info strong,.card-info small{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.card-info div{min-width:0}
+.card-info strong{font-size:14px;font-weight:600}
+.card-info small{font-size:12px;color:var(--soft);margin-top:3px}
+.card-info>svg{color:var(--muted);width:15px}
+.card:hover .card-info>svg{color:var(--gold)}
+footer{display:flex;align-items:center;justify-content:space-between;padding:22px 0;gap:12px;flex-wrap:wrap}
+#empty{padding:70px 24px;text-align:center;color:var(--soft);background:var(--panel);border-radius:8px}
+#empty h2{font-size:18px;color:var(--light);margin-bottom:7px}
+dialog{background:var(--panel);color:inherit;border:1px solid #464d53;padding:0;border-radius:12px;max-width:min(1140px,95vw);max-height:94vh;max-height:94dvh;width:100%;box-shadow:0 15px 60px #0008;overscroll-behavior:contain}
+dialog::backdrop{background:#080b0dda}
+dialog[open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,33%)}
+body:has(dialog[open]){overflow:hidden}
+.zoom{position:relative;align-self:center;aspect-ratio:1;width:min(100%,90vh);justify-self:center;overflow:hidden;cursor:zoom-in;background:#131619}
+.zoom img{width:100%;height:100%;display:block;object-fit:contain}
+.zoom.big{cursor:zoom-out;touch-action:none}
+.zoom.big img{transform-origin:var(--x,50%) var(--y,50%);transform:scale(2)}
+.zoom .badge{font-size:12px;bottom:16px;right:16px}
+.meta{padding:24px 22px;display:flex;flex-direction:column;gap:17px;border-left:1px solid var(--rule)}
+.meta h2{font-size:22px;font-weight:600;overflow-wrap:anywhere}
+.meta .row{gap:6px}
+.meta .small{color:#adb6bc}
+.meta .tabs{padding:0;border:0}
+.meta .tabs button{padding:5px 9px}
+.meta .title{font-size:12px;color:var(--muted);margin-bottom:7px}
+.file{border:1px solid var(--rule);padding:13px;border-radius:7px;background:#17191b;font-size:13px;overflow-wrap:anywhere}
+.file p{margin-top:6px}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--soft);font-size:12px}
+code{display:block;margin-top:7px;word-break:break-all;user-select:all;color:#c9d2d9;font:12px/1.55 Consolas,monospace}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links .btn{font-size:13px;background:var(--field);padding:8px 11px}
+.links .primary,.links .primary:hover{background:var(--gold);color:#181613;border-color:var(--gold);font-weight:600}
+.links a:hover{border-color:var(--gold);text-decoration:none}
+.notes{margin-top:auto;border-top:1px solid var(--rule);padding-top:15px;display:grid;gap:9px}
+.notes a{color:var(--gold);margin-right:10px}
+#mobileClose{display:none}
+@media(max-width:1000px){
+.actions{gap:11px}.search{flex:1;min-width:205px}#grid{grid-template-columns:repeat(auto-fill,minmax(164px,1fr));gap:12px}
+.layout{grid-template-columns:182px minmax(0,1fr)}aside{padding-left:12px}
+}
+@media(max-width:790px){
+aside{display:none}.layout{display:block}#groupSelect{display:block;max-width:100%;width:100%;font-size:14px}
+.actions a:not(.credit){display:none}header{padding-block:15px}.types{flex:1}.types button{flex:1}
+dialog[open]{display:block;max-width:min(94vw,600px)}.meta{border:0;padding:16px;gap:13px}.zoom{width:100%;max-height:51vh}
+#mobileClose{display:grid;position:absolute;right:12px;top:12px;background:#171a1dda}
+#dismiss{display:none}
+}
+@media(max-width:540px){
+h1{font-size:19px}.brand>svg{width:29px;height:29px}.brand p{font-size:11px}.credit{font-size:11px;padding:5px 7px}
+main{padding-top:15px}.types,.search{flex-basis:100%}.types button{padding:6px}
+.tabs{gap:5px;padding:12px 0}.tabs button{padding:5px 8px}.tabs button:before{width:10px;height:10px}
+#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card-info{padding:9px}.card-info strong{font-size:13px}.card-info>svg{display:none}
+#report{gap:10px;margin:12px 0}#summary{font-size:12px}#summary b{font-size:13px}.page{gap:7px}.badge{right:6px;bottom:6px}
+}
+#report{flex-wrap:wrap}
+#verifyAll{padding:5px 10px;border-radius:6px;color:#c4dfb7;background:#263227;border:1px solid #405541;font-size:12px}
+#verifyAll:hover{border-color:#afd196}
+#checkStatus{font-variant-numeric:tabular-nums}
+#fileNotice p{color:var(--gold);margin:10px 0}
+#paths{margin:0 0 16px}#pathsList{max-height:10em;overflow:auto;font-size:12px}
+@media(max-width:540px){.verifyRow{width:100%;justify-content:space-between;order:5}}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M7 17 18 6M8 6h10v10"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</defs></svg>
+<header>
+<div class="brand">
+<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m20 3 17 9-17 9L3 12Z" fill="#ffce8d18"/><path d="m3 20 17 9 17-9M3 28l17 9 17-9M12 7.5l17 9M20 21v8"/></svg>
+<div><h1>材质图鉴</h1><p id="intro">ambientCG · 离线原始贴图</p></div>
+</div>
+<nav class="actions"><a href="licenses.csv" download="材质授权清单.csv">下载授权清单</a><a href="https://docs.ambientcg.com/license/" target="_blank" rel="noopener noreferrer">官方授权说明 ↗</a><a class="credit" href="CC0-1.0.txt" target="_blank" rel="noopener noreferrer" title="打开本地许可全文">CC0 1.0</a></nav>
+</header>
+<div class="layout">
+<aside><div class="heading">材质分类 <span id="nGroups"></span></div><div id="groups"></div></aside>
+<main>
+<div class="row" id="filters">
+<div id="types" class="types" aria-label="素材类型"></div>
+<label class="search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.4"/><path d="m15.5 15.5 5 5"/></svg>
+<input id="query" type="search" autocomplete="off" placeholder="搜索名称、类别或编号" aria-label="搜索材质">
+</label>
+<select id="groupSelect" aria-label="选择材质分类"></select>
+</div>
+<div class="tabs" id="channels" aria-label="筛选贴图通道"></div>
+<div id="report" class="row">
+<div id="summary" aria-live="polite"></div>
+<div class="row verifyRow"><span id="checkStatus" class="small"></span><button type="button" id="verifyAll" title="离线核对所有通道的读取和像素尺寸">检查全部贴图</button></div>
+<button id="reset" hidden>清除筛选</button>
+<div class="page" id="topPage"></div>
+</div>
+<section id="fileNotice">
+ <p id="unavailable" hidden role="status"></p>
+ <details id="paths" hidden><summary>无法读取的文件</summary><pre id="pathsList"></pre></details>
+</section>
+<div id="grid"></div>
+<div id="empty"><h2>未读取到材质索引</h2><p>请先完整解压目录，确保 catalog.js 和 maps 文件夹与本页放在一起。</p></div>
+<footer><div class="small" id="totals"></div><div class="page" id="bottomPage"></div></footer>
+</main>
+</div>
+<dialog id="detail" aria-labelledby="name">
+<div class="zoom" id="zoom" title="点击切换放大，移动查看细节"><img id="full" draggable="false" alt=""><span id="zoomTip" class="badge">点击放大</span></div>
+<button id="mobileClose" class="iconbtn" aria-label="关闭预览"></button>
+<section class="meta">
+<div class="row">
+<div class="flex"><button id="before" class="iconbtn" aria-label="上一件"></button><button id="after" class="iconbtn" aria-label="下一件"></button><span class="small" id="position"></span></div>
+<button id="dismiss" class="iconbtn" aria-label="关闭预览"></button></div>
+<div><div class="small" id="category"></div><h2 id="name"></h2></div>
+<div><div class="title">可用通道</div><div class="tabs" id="modes"></div></div>
+<div class="file"><strong id="mapName"></strong><p id="dimensions" class="small"></p><p id="filename"></p><details><summary>SHA-256 校验值</summary><code id="hash"></code></details></div>
+<div class="links"><a class="btn primary" id="save" download>保存当前贴图</a><a class="btn" id="raw" target="_blank" rel="noopener noreferrer">打开原图 ↗</a></div>
+<div class="notes small">
+<div>来源为 ambientCG，采用 CC0 1.0 许可。</div>
+<div><a href="CC0-1.0.txt" target="_blank" rel="noopener noreferrer">本地许可</a><a id="source" target="_blank" rel="noopener noreferrer">素材页 ↗</a><a id="archive" target="_blank" rel="noopener noreferrer">原始包 ↗</a></div>
+</div>
+</section>
+</dialog>
+<script src="catalog.js?v=7cf9409b20d6f3"></script>
+<script>
+'use strict';
+(() => {
+const items=window.CC0_LIBRARY?.items;
+if (!Array.isArray(items) || !items.length) return;
+const $=id=>document.getElementById(id);
+const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
+const icon=id=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#'+id+'"/></svg>';
+const button=(txt,action,selected,cls)=>{const e=node('button',txt,cls);e.onclick=action;if(selected!==null)e.setAttribute('aria-pressed',String(selected));return e};
+const maps={
+ Color:['底色','Base Color','linear-gradient(130deg,#d7b894,#915846)'],
+ NormalGL:['法线','Normal GL','linear-gradient(140deg,#ddbcff,#656be9)'],
+ Roughness:['粗糙度','Roughness','linear-gradient(140deg,#fff,#81868d)'],
+ Metalness:['金属度','Metalness','linear-gradient(140deg,#575f61 10%,#fcfffa 48%,#727d87 70%,#27282f)'],
+ AmbientOcclusion:['环境遮蔽','AO','radial-gradient(#444,#eee)'],
+ Displacement:['置换','Displacement','linear-gradient(110deg,#333,#c9ccc8)'],
+ Opacity:['不透明度','Opacity','conic-gradient(#eee 25%,#555 0 50%,#eee 0 75%,#555 0)']
+};
+const label=k=>maps[k]?.[0]||k;
+const doc=window.CC0_LIBRARY;
+if(doc.revision!=='7cf9409b20d6f3'){
+ $('empty').textContent='图鉴与本地索引版本不一致。请使用同一份解压目录中的文件，并重新打开图鉴。';return;
+}
+const proof="https://docs.ambientcg.com/license/";
+const approved=doc.publisher==='ambientCG' && doc.license==='CC0-1.0' && doc.version===1 &&
+  doc.source_license===proof && doc.legal==='https://creativecommons.org/publicdomain/zero/1.0/';
+const catalog=items.filter(i=> approved && i && /^[A-Za-z]+[0-9]+[A-Za-z0-9]*$/.test(i.id) &&
+  i.license==='CC0-1.0' && i.license_url===proof && i.asset==='https://ambientcg.com/a/'+i.id &&
+  i.url==='https://ambientcg.com/get?file='+i.id+'_1K-JPG.zip' && /^[a-f0-9]{64}$/.test(i.archive_sha256) &&
+  ['effect','pbr'].includes(i.kind) && i.channels && Object.keys(i.channels).length &&
+  (i.kind!=='pbr'||['Color','Roughness','NormalGL'].every(k=>i.channels[k])) &&
+  Object.entries(i.channels).every(([key,v])=>Object.hasOwn(maps,key) &&
+    v.path==='maps/'+i.id+'/'+i.id+'_1K-JPG_'+key+'.jpg' && /^[a-f0-9]{64}$/.test(v.sha256)));
+if(catalog.length!==items.length || !catalog.length){
+  $('empty').textContent='授权信息或通道清单不完整，已停止加载。请运行 cc0_library.py verify 核验。';
+  return;
+}
+const types=[['','全部'],['pbr','PBR 材质'],['effect','细节素材']];
+const entries=[];
+const channels=Object.keys(maps).filter(k=>catalog.some(i=>i.channels[k]));
+const groups=new Map();
+const order=new Map();
+const readable=s=>s.replace(/([a-z])([A-Z])/g,'$1 $2');
+const norm=s=>s.toLowerCase().replace(/[\s_-]/g,'');
+const pageSize=24;
+let type='',group='',channel='',page=1,visible=[],index=0,activeMap='';
+function choose(a,b,c){
+ type=a;group=b;channel=c;page=1;render(true);
+}
+function mapButton(k,selected,action){
+ const b=button(k?label(k):'全部通道',action,selected,null);
+ b.style.setProperty('--ink',maps[k]?.[2]||'conic-gradient(#edb777,#b6d7aa,#bcacf5,#edb777)');
+ b.title=maps[k]?.[1]||'底色优先，缺少时展示首个可用通道';
+ return b;
+}
+function renderControls(){
+ const g=$('groups'),sel=$('groupSelect');
+ g.replaceChildren();sel.replaceChildren();
+ $('nGroups').textContent=groups.size;
+ for(const [key,a] of [['',{title:'全部分类',n:entries.length}],...groups]){
+   const b=button(undefined,()=>{choose('',key,channel);window.scrollTo(0,0)},key===group,'group');
+   const title=node('div');title.append(node('b',a.title));
+   if(key)title.append(node('em',readable(key)));
+   b.append(title,node('span',a.n,'number'));
+   g.append(b);
+   sel.append(new Option(a.title+(key?' / '+readable(key):'')+'  ('+a.n+')',key,false,group===key));
+ }
+ $('types').replaceChildren(...types.map(([key,txt])=>{
+   const b=button(txt,()=>choose(key,'',channel),key===type,null);
+   b.append(node('span',entries.filter(i=>!key||i.kind===key).length));return b;
+ }));
+ $('channels').replaceChildren(...['',...channels].map(k=>mapButton(k,k===channel,()=>choose(type,group,k))));
+}
+function pager(id,total){
+ const el=$(id);el.hidden=total<2;
+ const move=delta=>{page+=delta;render(false);window.scrollTo(0,0)};
+ const side=(delta,disabled,title)=>{
+  const b=button(undefined,()=>move(delta),null);b.innerHTML=icon(delta===1?'next':'prev');
+  b.disabled=disabled;b.setAttribute('aria-label',title);return b;
+ };
+ el.replaceChildren(side(-1,page===1,'上一页'),node('span',page+' / '+total),side(1,page===total,'下一页'));
+}
+function safePath(p){
+ if(typeof p!=='string'||!p.startsWith('maps/')||p.includes('..')||p.includes('\\')||/[?#:]/.test(p))throw Error('非本地图像路径');
+ return p;
+}
+function preferred(i){
+ return [channel,'Color','Roughness','Opacity','Displacement','NormalGL',...Object.keys(i.channels)].find(k=>k&&i.channels[k]);
+}
+function card(i,idx){
+ const buttonEl=button(undefined,()=>openItem(idx),null,'card');
+ const k=preferred(i), ch=i.channels[k];
+ const swatch=node('div',undefined,'swatch');swatch.append(node('span',label(k),'badge'));
+ addPreview(swatch,i,k,ch);
+ const row=node('div',undefined,'card-info'),details=node('div');
+ details.append(node('strong',i.id),node('small',i.category+' · '+Object.keys(i.channels).length+' 个通道'));
+ row.append(details);row.insertAdjacentHTML('beforeend',icon('out'));buttonEl.append(swatch,row);
+ buttonEl.title=i.id+' · '+i.category+' / '+readable(i.group)+' · '+ch.pixels.join(' × ');
+ return buttonEl;
+}
+function render(refresh){
+ if(refresh)renderControls();
+ const words=$('query').value.trim().toLowerCase().split(/\s+/).map(norm).filter(Boolean);
+ visible=entries.filter(i=>(!type||i.kind===type)&&(!group||i.group===group)&&(!channel||i.channels[channel])&&
+   words.every(q=>norm(i.id+' '+i.category+' '+i.group).includes(q)));
+ const total=Math.ceil(visible.length/pageSize);
+ page=Math.min(Math.max(1,total),Math.max(1,page));const start=(page-1)*pageSize;
+ $('grid').replaceChildren(...visible.slice(start,start+pageSize).map((i,n)=>card(i,n+start)));
+ $('empty').hidden=visible.length>0;
+ if(!entries.length)$('empty').textContent='没有可读取的本地素材。请确认 maps 文件夹与本页位于同一目录。';
+ else if(!visible.length)$('empty').replaceChildren(node('h2','没有匹配的素材'),node('p','试试其他类别或通道，也可以清除筛选。'));
+ $('reset').hidden=!(type||channel||group||words.length);
+ $('summary').replaceChildren(node('b',groups.get(group)?.title||types.find(t=>t[0]===type)[1]),node('span',visible.length+' 件'));
+ pager('topPage',total);pager('bottomPage',total);
+}
+$('query').oninput=()=>{page=1;render(false)};
+$('groupSelect').onchange=e=>choose('',e.target.value,channel);
+$('reset').onclick=()=>{$('query').value='';choose('','','')};
+$('intro').textContent='ambientCG · '+catalog.length+' 组原始贴图 · 离线版';
+const d=$('detail'),z=$('zoom');
+const zoom=(big)=>{z.classList.toggle('big',big);$('zoomTip').textContent=big?'移动查看 · 点击还原':'点击放大'};
+function origin(id,href){
+ const target=$(id);
+ target.hidden=!/^https:\/\/(?:www\.)?ambientcg\.com\//i.test(href||'');
+ if(!target.hidden)target.href=href;
+}
+let ticket=0;
+function inspect(k){
+ activeMap=k;zoom(false);
+ const i=visible[index],ch=i.channels[k],p=safePath(ch.path);
+ const t=++ticket;
+ $('full').hidden=true;
+ $('zoomTip').textContent='读取贴图中';
+ $('raw').hidden=$('save').hidden=true;
+ schedule(async()=>{
+   if(ticket!==t)return;
+   const img=await loadLocal(ch);
+   if(ticket!==t||!d.open)return;
+   if(!img){rejectMap(i,ch);return}
+   img.id='full';img.alt=i.id+' '+label(k);img.draggable=false;
+   $('full').replaceWith(img);
+   $('raw').hidden=$('save').hidden=false;
+   zoom(false);
+ });
+ $('modes').replaceChildren(...[...new Set([...channels,...Object.keys(i.channels)])].filter(c=>i.channels[c]).map(c=>mapButton(c,c===k,()=>inspect(c))));
+ $('mapName').textContent=label(k)+' / '+(maps[k]?.[1]||k);
+ $('dimensions').textContent=ch.pixels.join(' × ')+' px · '+(ch.size>1048576?(ch.size/1048576).toFixed(2)+' MiB':(ch.size/1024).toFixed(1)+' KiB')+' · '+(k==='Color'?'sRGB':'非颜色数据');
+ $('hash').textContent=ch.sha256;$('filename').textContent=p.split('/').pop();
+ $('raw').href=p;$('save').href=p;$('save').download=$('filename').textContent;
+}
+function openItem(n){
+ index=n;const i=visible[index];
+ $('before').disabled=n===0;$('after').disabled=n===visible.length-1;
+ $('position').textContent=(n+1)+' / '+visible.length;
+ $('name').textContent=i.id;$('category').textContent=i.category+' / '+readable(i.group);
+ origin('source',i.asset);origin('archive',i.url||i.download||i.download_url||i.archive_url);
+ inspect(d.open&&i.channels[activeMap]?activeMap:preferred(i));
+ if(!d.open)d.showModal();
+ d.scrollTop=0;
+}
+for(const [id,svg,delta] of [['before','prev',-1],['after','next',1],['dismiss','close',0],['mobileClose','close',0]]){
+ $(id).innerHTML=icon(svg);$(id).onclick=()=>delta?openItem(index+delta):d.close();
+}
+d.onkeydown=e=>{if(e.key==='ArrowLeft')$('before').click();if(e.key==='ArrowRight')$('after').click()};
+d.onclick=e=>{if(e.target===d)d.close()};
+d.onclose=()=>{++ticket;if(pendingRefresh){rebuild();return}const target=Math.floor(index/pageSize)+1;if(target!==page){page=target;render(false)}};
+z.onpointermove=e=>{
+ const r=z.getBoundingClientRect();
+ z.style.setProperty('--x',(e.clientX-r.left)/r.width*100+'%');
+ z.style.setProperty('--y',(e.clientY-r.top)/r.height*100+'%');
+};
+z.onclick=()=>zoom(!z.classList.contains('big'));
+// The loading queue bounds disk and decode pressure. Network fallbacks are deliberately absent.
+const excluded=new Map(),queue=[];
+let running=0,pendingRefresh=false,checking=false;
+const previewLimit=4;
+function schedule(job){
+ return new Promise((resolve,reject)=>{
+   queue.push({job,resolve,reject});pump();
+ });
+}
+function pump(){
+ while(queue.length&&running<previewLimit){
+   const task=queue.shift();
+   running++;
+   Promise.resolve().then(task.job).then(task.resolve,task.reject).finally(()=>{running--;pump()});
+ }
+}
+function decoded(ch,retry){
+ return new Promise(resolve=>{
+   const img=new Image();
+   let finished=false;
+   function end(answer){
+     if(finished)return;
+     finished=true;clearTimeout(timer);img.onload=img.onerror=null;
+     resolve(answer);
+   }
+   const timer=setTimeout(()=>end(null),15000);
+   img.alt='';img.decoding='async';
+   img.onerror=()=>end(null);
+   img.onload=async()=>{
+     if(img.naturalWidth!==ch.pixels[0]||img.naturalHeight!==ch.pixels[1])return end(null);
+     try{if(img.decode)await img.decode();end(img)}catch{end(null)}
+   };
+   img.src=safePath(ch.path)+(retry?'?check='+Date.now():'');
+ });
+}
+async function loadLocal(ch){
+ return await decoded(ch,false)||await decoded(ch,true);
+}
+function updateCounts(){
+ $('totals').textContent=entries.length+' 件素材 · '+entries.reduce((n,i)=>n+Object.keys(i.channels).length,0)+' 张贴图';
+ const note=$('unavailable');note.hidden=!excluded.size;
+ if(excluded.size)note.textContent='已排除 '+excluded.size+' 组无法读取的素材。请确认已完整解压且浏览器允许读取本地贴图。修复后可重新检查。';
+ $('paths').hidden=!excluded.size;
+ $('pathsList').textContent=[...excluded.values()].join('\n');
+}
+function rebuild(){
+ if(d.open){pendingRefresh=true;return}
+ pendingRefresh=false;
+ entries.splice(0,entries.length,...catalog.filter(i=>!excluded.has(i.id)));
+ groups.clear();order.clear();
+ for(const item of entries){
+   const a=groups.get(item.group)||{title:item.category,n:0};
+   order.set(item,a.n);a.n++;groups.set(item.group,a);
+ }
+ entries.sort((a,b)=>order.get(a)-order.get(b));
+ if(group&&!groups.has(group))group='';
+ updateCounts();render(true);
+}
+let delay;
+function rejectMap(item,ch){
+ excluded.set(item.id,ch.path);
+ updateCounts();
+ if(d.open&&visible[index]===item)d.close();
+ clearTimeout(delay);delay=setTimeout(rebuild,90);
+}
+function addPreview(swatch,i,k,ch){
+ schedule(async()=>{
+   if(!swatch.isConnected||excluded.has(i.id))return;
+   const img=await loadLocal(ch);
+   if(!img){rejectMap(i,ch);return}
+   if(!swatch.isConnected)return;
+   img.alt=i.id+' '+label(k);img.width=img.height=256;
+   swatch.prepend(img);
+ });
+}
+$('verifyAll').onclick=async()=>{
+ if(checking)return;
+ checking=true;
+ const b=$('verifyAll'),msg=$('checkStatus');
+ b.disabled=true;b.textContent='检查中';
+ const failed=new Map();
+ let done=0;
+ const list=catalog.flatMap(i=>Object.values(i.channels).map(ch=>({i,ch})));
+ msg.textContent='0 / '+list.length;
+ let cursor=0;
+ async function worker(){
+   while(cursor<list.length){
+     const {i,ch}=list[cursor++];
+     const img=await schedule(()=>loadLocal(ch));
+     if(!img)failed.set(i.id,ch.path);
+     msg.textContent=(++done)+' / '+list.length;
+   }
+ }
+ try{
+   await Promise.all(Array.from({length:3},worker));
+   clearTimeout(delay);
+   excluded.clear();
+   for(const [id,path] of failed)excluded.set(id,path);
+   if(d.open)d.close();
+   rebuild();
+   msg.textContent=failed.size?'检查完成 · 可用 '+entries.length+' 组':done+' 张贴图均可读取';
+ }finally{
+   checking=false;b.disabled=false;b.textContent='重新检查';
+ }
+};
+
+rebuild();
+})();
+</script>
+</body>
+</html>

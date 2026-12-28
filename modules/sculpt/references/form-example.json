@@ -1,0 +1,224 @@
+{
+  "cloud": {
+    "rotation": [
+      [
+        0.8805079563640028,
+        0,
+        0.47403136898277864
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        -0.47403136898277864,
+        0,
+        0.8805079563640028
+      ]
+    ],
+    "center_m": [
+      0.2933937,
+      2.6E-05,
+      0.5167163
+    ],
+    "scale": 1.9072902
+  },
+  "candidate": {
+    "center_m": [
+      0.0488353,
+      0.0007021,
+      -0.0056446
+    ],
+    "scale": 1.3737865
+  },
+  "views": [
+    {
+      "id": "crown",
+      "center": [
+        0.35,
+        0,
+        0.76
+      ],
+      "view": [
+        0.474,
+        0.003,
+        0.88
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "span": 1.03,
+      "pixels": 510,
+      "aspect": 0.54,
+      "role": "end",
+      "basis": "端视中央隆脊与上下承接，正面石刺设计优先。",
+      "materials": [
+        "weathered-stone",
+        "clasp"
+      ],
+      "limits": {
+        "new_steps": 0.038
+      },
+      "primary_limits": {
+        "new_steps": 0.038
+      },
+      "secondary_limits": {
+        "new_steps": 0.038
+      }
+    },
+    {
+      "id": "shoulder",
+      "center": [
+        0.008,
+        0,
+        0.21
+      ],
+      "view": [
+        0.473,
+        0.638,
+        0.607
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "span": 0.494,
+      "pixels": 475,
+      "aspect": 1,
+      "role": "oblique",
+      "basis": "背斜视木肩三道上卷边，防止裸露平切封盖。",
+      "materials": [
+        "branch"
+      ],
+      "limits": {
+        "new_steps": 0.02
+      },
+      "primary_limits": {
+        "depth_p90": 0.26
+      },
+      "secondary_limits": {
+        "depth_p90": 0.26
+      }
+    },
+    {
+      "id": "front",
+      "center": [
+        0.348,
+        0,
+        0.76
+      ],
+      "view": [
+        0,
+        -1,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "span": 0.62,
+      "pixels": 350,
+      "aspect": 1.65,
+      "role": "art",
+      "basis": "原画石块尖角及分叉，不追随云端的全圆滑。",
+      "materials": [
+        "weathered-stone",
+        "clasp"
+      ],
+      "limits": {
+        "depth_p90": 0.1
+      },
+      "primary_limits": {
+        "depth_p90": 0.1
+      },
+      "secondary_limits": {
+        "depth_p90": 0.1
+      }
+    },
+    {
+      "id": "shoulder_front",
+      "center": [
+        0.014,
+        0,
+        0.177
+      ],
+      "view": [
+        0,
+        -1,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "span": 0.47,
+      "pixels": 396,
+      "aspect": 1.22,
+      "role": "art",
+      "basis": "原画肩尖与扇面收束，不追随云端对劈木轮廓的改动。",
+      "materials": [
+        "branch"
+      ],
+      "limits": {
+        "depth_p90": 0.11
+      },
+      "primary_limits": {
+        "depth_p90": 0.12
+      },
+      "secondary_limits": {
+        "depth_p90": 0.12
+      }
+    }
+  ],
+  "materials": {
+    "weathered-stone": {
+      "substrate": "蓝绿色断裂石质块体，非均一软塑料",
+      "evidence": "原画顶沿断片、左侧锐角、分叉裂隙。云模型端部有连续中脊和侧谷。",
+      "construction": "嵌石与包爪分属不同材质，分块削面，保留破裂处的层差。",
+      "direction": "沿石冠长度分段转折，端面由中向外收束。",
+      "relief": "实做迎角、脊谷、厚薄变化和大裂口。",
+      "surface_only": "矿物颗粒、色带、氧化染色与极细麻点。",
+      "protect": "保护正视不规则裂缝与石尖，不能把木爪焊进石内。",
+      "objects": [
+        "Stone.Crest",
+        "Stone.Horn",
+        "Stone.Face"
+      ]
+    },
+    "branch": {
+      "substrate": "扭曲劈裂的木质根干，浅色露木和深色树皮",
+      "evidence": "原画弯颈纹向随根干延伸，折口呈扇形。云模型背斜视有三层卷边，朝颈部渐浅。",
+      "construction": "同根生长的木肩与挑檐共享体积，柄、藤条和独立木刺不直接融合。",
+      "direction": "从弯颈沿纤维流向肩部，分叉后沿开裂方向收束。",
+      "relief": "上层挑檐放大厚薄差，次级木脊和沟槽顺纹渐隐，末端劈开。",
+      "surface_only": "浅深木纹颜色、风化、薄苔和微毛刺。",
+      "protect": "保留木钩负形、正面折尖和绑带缝隙，避免平齐切头。",
+      "objects": [
+        "Mantle"
+      ],
+      "single_shell": [
+        "Mantle"
+      ]
+    },
+    "clasp": {
+      "substrate": "包石木质爪",
+      "evidence": "原画棕色卷爪跨过青石，端视中央木尖收紧。",
+      "construction": "分件包裹并有接触",
+      "direction": "木纤维沿卷爪弯曲方向",
+      "relief": "两侧木爪夹持，中心尖部自然收束。",
+      "surface_only": "浅色高光、木染色与苔痕。",
+      "protect": "正面爪孔与缝内露石",
+      "objects": [
+        "Talon",
+        "Talon.Rear",
+        "Talon.Crown"
+      ]
+    }
+  }
+}

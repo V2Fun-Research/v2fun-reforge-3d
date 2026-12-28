@@ -1,0 +1,2307 @@
+{
+  "blender": "5.2.3 LTS",
+  "files": {
+    "catalog.js": "7328b62bc2045e6a7d4778d6ba4caa15f3265abf3297edf89d2d70015babc5dd",
+    "exemplar_index.py": "1dc0f30ff298c5ee09a8666bf771b846e8a8b2409eae5563108a92922e984d43",
+    "exemplar_relief.py": "e6e0dbfe273d37fe818501954c760fe2f3e065c07b76af68e3962f52a89b1367",
+    "licenses.csv": "91059636b09935454bef582d4899dd8ead6f44eebce07f4961bf8cc99447aaa8"
+  },
+  "items": {
+    "AcousticFoam003": {
+      "bands_rms": [
+        0.0022941897623240948,
+        0.012850615195930004,
+        0.04678603261709213
+      ],
+      "pigment_roughness_correlation": -0.427133709192276,
+      "roughness_median": 0.874509871006012,
+      "roughness_sigma": 0.00491415336728096,
+      "signature": "250574f7192b40fc3f6122c9297afcbc6414143f79ccd5d145e7ea584f84ab88",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.2171255648136139,
+      "source": "AcousticFoam003"
+    },
+    "Asphalt001": {
+      "bands_rms": [
+        0.023923473432660103,
+        0.08057849854230881,
+        0.22902442514896393
+      ],
+      "pigment_roughness_correlation": -0.9730632305145264,
+      "roughness_median": 0.2862745225429535,
+      "roughness_sigma": 0.08297469466924667,
+      "signature": "71f85f4fb7506c5174936c3284e92ff02ecbf5146a4065fa91b748d00ca44a42",
+      "size": [
+        1024,
+        737
+      ],
+      "slope_rms": 0.14303529262542725,
+      "source": "Asphalt001"
+    },
+    "Bamboo001A": {
+      "bands_rms": [
+        0.04181414097547531,
+        0.06888449192047119,
+        0.04505230113863945
+      ],
+      "pigment_roughness_correlation": -0.14383162558078766,
+      "roughness_median": 0.46274513006210327,
+      "roughness_sigma": 0.045675329864025116,
+      "signature": "ef5c9ef9124f03f47a2c915120a8d8778bf9990ceb6249990808ee67159ce1ab",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.3134482204914093,
+      "source": "Bamboo001A"
+    },
+    "Bark001": {
+      "bands_rms": [
+        0.2385641187429428,
+        0.43855032324790955,
+        0.2896721363067627
+      ],
+      "pigment_roughness_correlation": -0.8489704132080078,
+      "roughness_median": 0.7254902124404907,
+      "roughness_sigma": 0.13455474376678467,
+      "signature": "c09e12967edebf4a0063546fcb17d99f3d3e40f3243f38dda8388f08f847c68c",
+      "size": [
+        512,
+        1024
+      ],
+      "slope_rms": 0.3804835379123688,
+      "source": "Bark001"
+    },
+    "Bark008": {
+      "bands_rms": [
+        0.07344088703393936,
+        0.1005755290389061,
+        0.1532936543226242
+      ],
+      "pigment_roughness_correlation": -0.5320948362350464,
+      "roughness_median": 0.9137255549430847,
+      "roughness_sigma": 0.03116086684167385,
+      "signature": "58122ba146a6b8d863ca8b4c8bb1493b36ca7cc3c31603802f667e919e7a242c",
+      "size": [
+        512,
+        1024
+      ],
+      "slope_rms": 0.3512836992740631,
+      "source": "Bark008"
+    },
+    "Bark011": {
+      "bands_rms": [
+        0.02536199800670147,
+        0.053392279893159866,
+        0.09886866807937622
+      ],
+      "pigment_roughness_correlation": -0.4398024082183838,
+      "roughness_median": 0.5137255191802979,
+      "roughness_sigma": 0.059841811656951904,
+      "signature": "5a631b1b2041db4cd62301aabd66b818c5dbec50b6a73ec658acfcca8fc7e3f5",
+      "size": [
+        512,
+        1024
+      ],
+      "slope_rms": 0.34125468134880066,
+      "source": "Bark011"
+    },
+    "Bricks097": {
+      "bands_rms": [
+        0.20703743398189545,
+        0.32273513078689575,
+        0.15323975682258606
+      ],
+      "pigment_roughness_correlation": 0.4707881510257721,
+      "roughness_median": 0.5921568870544434,
+      "roughness_sigma": 0.08830433338880539,
+      "signature": "fffdc8a1d430dc1cd356e6fb2c2ef0a036f9ac068e16ab5f29929415f6643365",
+      "size": [
+        1024,
+        512
+      ],
+      "slope_rms": 0.15536224842071533,
+      "source": "Bricks097"
+    },
+    "Bricks100": {
+      "bands_rms": [
+        0.21995863318443298,
+        0.13002228736877441,
+        0.07928358763456345
+      ],
+      "pigment_roughness_correlation": 0.36857685446739197,
+      "roughness_median": 0.49803924560546875,
+      "roughness_sigma": 0.06336378306150436,
+      "signature": "9342b43028f9ffb6b93a3ff44409757e95f5ba6abdc6b993ddaf9dd79e4123f1",
+      "size": [
+        1024,
+        512
+      ],
+      "slope_rms": 0.0900474265217781,
+      "source": "Bricks100"
+    },
+    "Cardboard001": {
+      "bands_rms": [
+        0.04061172157526016,
+        0.03411375358700752,
+        0.07958419620990753
+      ],
+      "pigment_roughness_correlation": -0.6320376992225647,
+      "roughness_median": 0.6470588445663452,
+      "roughness_sigma": 0.06332193315029144,
+      "signature": "b6b184f3a8e9537e5ae6fbb17837aa610841c03924c506849dd8d94592d2b30f",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.14965112507343292,
+      "source": "Cardboard001"
+    },
+    "Carpet001": {
+      "bands_rms": [
+        0.02186506800353527,
+        0.020812448114156723,
+        0.11984346061944962
+      ],
+      "pigment_roughness_correlation": -0.4443841576576233,
+      "roughness_median": 0.8117647767066956,
+      "roughness_sigma": 0.0496533177793026,
+      "signature": "7ab282e3edf8460f030d13058824883f419762fb62222175dfc66a34ceebb910",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.4088471233844757,
+      "source": "Carpet001"
+    },
+    "Chainmail001": {
+      "bands_rms": [
+        0.0504101887345314,
+        0.16821515560150146,
+        2.2146971225738525
+      ],
+      "pigment_roughness_correlation": -0.04824146628379822,
+      "roughness_median": 0.2352941334247589,
+      "roughness_sigma": 0.10261202603578568,
+      "signature": "deb80a5c8798aa0d9e1ae9e74dc3c8f30152a01b3c2a21c0f9c717775d09d4e4",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.6223292946815491,
+      "source": "Chainmail001"
+    },
+    "Chainmail004": {
+      "bands_rms": [
+        0.14517365396022797,
+        2.014444589614868,
+        1.0714647769927979
+      ],
+      "pigment_roughness_correlation": -0.027320772409439087,
+      "roughness_median": 0.2666666805744171,
+      "roughness_sigma": 0.06256558001041412,
+      "signature": "02c73e982bd63e10be2ed82e7f7fcf2ef069a349708753d69a5b18518158114e",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.16405007243156433,
+      "source": "Chainmail004"
+    },
+    "Chipboard004": {
+      "bands_rms": [
+        0.04267628490924835,
+        0.08713896572589874,
+        0.1063368171453476
+      ],
+      "pigment_roughness_correlation": 0.8766734600067139,
+      "roughness_median": 0.8000000715255737,
+      "roughness_sigma": 0.088035948574543,
+      "signature": "747e72402502dcb7ba468897e1fe62210c4764c88475b1e3db3eb856bfa2886e",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.10473043471574783,
+      "source": "Chipboard004"
+    },
+    "Clay006": {
+      "bands_rms": [
+        0.04695739224553108,
+        0.02269584871828556,
+        0.04017220437526703
+      ],
+      "pigment_roughness_correlation": -0.548734724521637,
+      "roughness_median": 0.501960813999176,
+      "roughness_sigma": 0.02899463102221489,
+      "signature": "5ce2480b539bcbd91c0b8c91059301fb785c34dac3423f0e6982763a75ef05c5",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.1724187433719635,
+      "source": "Clay006"
+    },
+    "Concrete002": {
+      "bands_rms": [
+        0.04864506050944328,
+        0.03755543380975723,
+        0.07349176704883575
+      ],
+      "pigment_roughness_correlation": -0.9891320466995239,
+      "roughness_median": 0.35686275362968445,
+      "roughness_sigma": 0.04046913608908653,
+      "signature": "694880bc30a5365b9c8de47983d55f6088d3e0c6c5421596e9142ae248ed19c4",
+      "size": [
+        1024,
+        596
+      ],
+      "slope_rms": 0.18072286248207092,
+      "source": "Concrete002"
+    },
+    "Concrete013": {
+      "bands_rms": [
+        0.011529565788805485,
+        0.021019626408815384,
+        0.06231248751282692
+      ],
+      "pigment_roughness_correlation": -0.4359284043312073,
+      "roughness_median": 0.8117647767066956,
+      "roughness_sigma": 0.035085733979940414,
+      "signature": "d77cc41b0c05206da4a4ab4136a52ce5e9d7bab65d299348d9a629eea57a5303",
+      "size": [
+        1024,
+        512
+      ],
+      "slope_rms": 0.23177629709243774,
+      "source": "Concrete013"
+    },
+    "Concrete035": {
+      "bands_rms": [
+        0.1420663595199585,
+        0.0909167006611824,
+        0.10203114151954651
+      ],
+      "pigment_roughness_correlation": -0.9800524115562439,
+      "roughness_median": 0.4745098352432251,
+      "roughness_sigma": 0.06754094362258911,
+      "signature": "7594fa54b3bba35af933f1e4f26dc0191f4a839c84b483795d288f4a7fa21062",
+      "size": [
+        1024,
+        512
+      ],
+      "slope_rms": 0.04178401827812195,
+      "source": "Concrete035"
+    },
+    "Cork004": {
+      "bands_rms": [
+        0.01983000710606575,
+        0.1283164769411087,
+        0.27301520109176636
+      ],
+      "pigment_roughness_correlation": -0.7905118465423584,
+      "roughness_median": 0.6823529601097107,
+      "roughness_sigma": 0.06086742877960205,
+      "signature": "4fadb881660d8bcac3711fbe493a715807a26dfa29d58ffcff163067a0b6fb5c",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.12724792957305908,
+      "source": "Cork004"
+    },
+    "CorrugatedSteel005": {
+      "bands_rms": [
+        0.07354430854320526,
+        0.04362396150827408,
+        0.05212979391217232
+      ],
+      "pigment_roughness_correlation": 0.16833004355430603,
+      "roughness_median": 0.38823533058166504,
+      "roughness_sigma": 0.10194176435470581,
+      "signature": "3ea95f25f869daa1b1d2643ffb62aa7aa69020217b02af55e0e878e21bb358d0",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.14619290828704834,
+      "source": "CorrugatedSteel005"
+    },
+    "CorrugatedSteel009": {
+      "bands_rms": [
+        0.054837655276060104,
+        0.18525415658950806,
+        0.09841994196176529
+      ],
+      "pigment_roughness_correlation": -0.620066225528717,
+      "roughness_median": 0.38431376218795776,
+      "roughness_sigma": 0.17220546305179596,
+      "signature": "403554fe6357b6f677da82de37c2c7537677e63ab5a0bd1f0c900576172ece60",
+      "size": [
+        1024,
+        512
+      ],
+      "slope_rms": 0.23675476014614105,
+      "source": "CorrugatedSteel009"
+    },
+    "DiamondPlate007A": {
+      "bands_rms": [
+        0.013931125402450562,
+        0.006545156706124544,
+        0.0044984458945691586
+      ],
+      "pigment_roughness_correlation": 0.605863630771637,
+      "roughness_median": 0.3294117748737335,
+      "roughness_sigma": 0.034904010593891144,
+      "signature": "d83f719dc84afc5b670010fcd49cb1f2c113fe7103c37461f7d1b74811cc7452",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.13902297616004944,
+      "source": "DiamondPlate007A"
+    },
+    "DiamondPlate008C": {
+      "bands_rms": [
+        0.031881947070360184,
+        0.06194933131337166,
+        0.06588452309370041
+      ],
+      "pigment_roughness_correlation": -0.35422277450561523,
+      "roughness_median": 0.48235297203063965,
+      "roughness_sigma": 0.10715451091527939,
+      "signature": "028dbb62597b974b18f721298f90b2a53bb7d874a29f443bc9867bd0271cd59e",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.17157572507858276,
+      "source": "DiamondPlate008C"
+    },
+    "Fabric004": {
+      "bands_rms": [
+        0.1558515578508377,
+        0.13199859857559204,
+        0.05171261727809906
+      ],
+      "pigment_roughness_correlation": -0.0071503398939967155,
+      "roughness_median": 0.22352942824363708,
+      "roughness_sigma": 0.08396432548761368,
+      "signature": "c6acf1083954654eba056974c2e7c696cdb4acf5ea0416441397e357564ba13a",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.2610411047935486,
+      "source": "Fabric004"
+    },
+    "Fabric010": {
+      "bands_rms": [
+        0.08401788771152496,
+        0.6194374561309814,
+        1.0138704776763916
+      ],
+      "pigment_roughness_correlation": 0.6617891788482666,
+      "roughness_median": 0.5803921818733215,
+      "roughness_sigma": 0.04224119707942009,
+      "signature": "0e20088bc11b46fded015f6f41d07925b135a7ece3f97790fe2f6a566fd06b5b",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.19586703181266785,
+      "source": "Fabric010"
+    },
+    "Fabric015": {
+      "bands_rms": [
+        0.3512764871120453,
+        1.0557165145874023,
+        0.8181388974189758
+      ],
+      "pigment_roughness_correlation": 0.4147616922855377,
+      "roughness_median": 0.4078431725502014,
+      "roughness_sigma": 0.016749462112784386,
+      "signature": "3c08e9c44b8620e62d8b6cc6e322908b5e5676b155c342ee32c9900962c531ad",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.07411760091781616,
+      "source": "Fabric015"
+    },
+    "Fabric018": {
+      "bands_rms": [
+        0.08096548169851303,
+        0.2041926234960556,
+        0.09240119159221649
+      ],
+      "pigment_roughness_correlation": 0.5623737573623657,
+      "roughness_median": 0.917647123336792,
+      "roughness_sigma": 0.02789941616356373,
+      "signature": "77edf13a460378475840788a9ca982d261ffb051c197fb1b426786c714273aa7",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.13449706137180328,
+      "source": "Fabric018"
+    },
+    "Fabric023": {
+      "bands_rms": [
+        0.035647131502628326,
+        0.054549917578697205,
+        0.2858031988143921
+      ],
+      "pigment_roughness_correlation": -0.7328633666038513,
+      "roughness_median": 0.7529412508010864,
+      "roughness_sigma": 0.043053243309259415,
+      "signature": "12c6e374642ec1b0459793324606f205b5f3b05f6710a0a9065cae03245c4596",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.33857661485671997,
+      "source": "Fabric023"
+    },
+    "Fabric028": {
+      "bands_rms": [
+        0.07444355636835098,
+        0.07599715888500214,
+        0.35692912340164185
+      ],
+      "pigment_roughness_correlation": -0.805106520652771,
+      "roughness_median": 0.658823549747467,
+      "roughness_sigma": 0.09624527394771576,
+      "signature": "47bfd42158d0454418e4c751b7e2cd5e692f584f8c45e12110c3ccb1b2f6045a",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.2653849720954895,
+      "source": "Fabric028"
+    },
+    "Fabric030": {
+      "bands_rms": [
+        0.00492899538949132,
+        0.02997715398669243,
+        0.327961802482605
+      ],
+      "pigment_roughness_correlation": -0.8073715567588806,
+      "roughness_median": 0.7176470756530762,
+      "roughness_sigma": 0.10361938923597336,
+      "signature": "23edaf1e8e2a5076d9d6937760975240a0cc068e6993765ef6c4b3c036f17c28",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.6096553802490234,
+      "source": "Fabric030"
+    },
+    "Fabric035": {
+      "bands_rms": [
+        0.007260605227202177,
+        0.025611748918890953,
+        0.18127521872520447
+      ],
+      "pigment_roughness_correlation": 0.08519500494003296,
+      "roughness_median": 0.847058892250061,
+      "roughness_sigma": 0.0384141206741333,
+      "signature": "1feb828025d59182913491e8727785c6844c73f943ec480221d63e6a24f8f191",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.3354632556438446,
+      "source": "Fabric035"
+    },
+    "Fabric048": {
+      "bands_rms": [
+        0.025902042165398598,
+        0.04509495198726654,
+        0.022874001413583755
+      ],
+      "pigment_roughness_correlation": -0.7270764708518982,
+      "roughness_median": 0.5333333611488342,
+      "roughness_sigma": 0.06822914630174637,
+      "signature": "128381cf6f719b772000fc55375c9caaadf12a96adbade2e2a586f43c56ce8dc",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.1975431591272354,
+      "source": "Fabric048"
+    },
+    "Fabric080": {
+      "bands_rms": [
+        0.4454652965068817,
+        0.18304301798343658,
+        0.25863009691238403
+      ],
+      "pigment_roughness_correlation": 0.02341240458190441,
+      "roughness_median": 0.6509804129600525,
+      "roughness_sigma": 0.04841241613030434,
+      "signature": "5f9140048a78d682fb640d82abfb1cae5a53730951b59aef75d4723b41d1856c",
+      "size": [
+        1024,
+        512
+      ],
+      "slope_rms": 0.07666326314210892,
+      "source": "Fabric080"
+    },
+    "Fence007A": {
+      "bands_rms": [
+        0.05858130380511284,
+        0.07182038575410843,
+        0.08549566566944122
+      ],
+      "pigment_roughness_correlation": 0.18165791034698486,
+      "roughness_median": 0.46274513006210327,
+      "roughness_sigma": 0.10928173363208771,
+      "signature": "19acdd5e6b47a0d32e0776b8ba10c6304cb91dd1b05455966ab6a96798a4e896",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.4440916180610657,
+      "source": "Fence007A"
+    },
+    "Foam003": {
+      "bands_rms": [
+        0.604681134223938,
+        0.8716950416564941,
+        0.6098449230194092
+      ],
+      "pigment_roughness_correlation": 0.45660093426704407,
+      "roughness_median": 0.1764705926179886,
+      "roughness_sigma": 0.13158240914344788,
+      "signature": "885ed3b9999c68d5c9405b40cbc5bb25ee975d954b36f0ab8cf705a98f35d380",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.18857553601264954,
+      "source": "Foam003"
+    },
+    "Foil003": {
+      "bands_rms": [
+        0.0015864622546359897,
+        0.004346011206507683,
+        0.012269961647689342
+      ],
+      "pigment_roughness_correlation": 0.8310075402259827,
+      "roughness_median": 0.20000001788139343,
+      "roughness_sigma": 0.008397364057600498,
+      "signature": "d7b3bf309d43c65c0c4accb2335bee30186ab68ac8ecd5436461b6c3482fdcbf",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.07692354917526245,
+      "source": "Foil003"
+    },
+    "GlazedTerracotta001": {
+      "bands_rms": [
+        0.1395723670721054,
+        0.04990595206618309,
+        0.03963376209139824
+      ],
+      "pigment_roughness_correlation": 0.17458899319171906,
+      "roughness_median": 0.1411764770746231,
+      "roughness_sigma": 0.02536086179316044,
+      "signature": "a9580e45dd8f28dd81ec99f08b271dc19ff2191ec5a017497acbcc68110a7345",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.018878648057579994,
+      "source": "GlazedTerracotta001"
+    },
+    "Granite007A": {
+      "bands_rms": [
+        0.11492562294006348,
+        0.22834326326847076,
+        0.28916072845458984
+      ],
+      "pigment_roughness_correlation": -0.5299878120422363,
+      "roughness_median": 0.03529411926865578,
+      "roughness_sigma": 0.038634978234767914,
+      "signature": "6e893cbed26b1c3d141dd206edc36f5a299bbcbd133b479e307c185721c1e68d",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.004565002862364054,
+      "source": "Granite007A"
+    },
+    "Grass004": {
+      "bands_rms": [
+        0.027866512537002563,
+        0.12617942690849304,
+        0.305971622467041
+      ],
+      "pigment_roughness_correlation": 0.13561777770519257,
+      "roughness_median": 0.2549019753932953,
+      "roughness_sigma": 0.08635837584733963,
+      "signature": "d5a3f2b55f579262b3244075231e8b1ec26953553a24f3697ec5f351f2d86d45",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.3194020688533783,
+      "source": "Grass004"
+    },
+    "Grate002": {
+      "bands_rms": [
+        0.45732441544532776,
+        0.4230906069278717,
+        0.17116056382656097
+      ],
+      "pigment_roughness_correlation": 0.5809929370880127,
+      "roughness_median": 0.5137255191802979,
+      "roughness_sigma": 0.06066623702645302,
+      "signature": "b6221e95d66c291c8c674fc5b210c50776c85a3bceca0bd196b5443d88754372",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.18902653455734253,
+      "source": "Grate002"
+    },
+    "Gravel041": {
+      "bands_rms": [
+        0.03594489023089409,
+        0.15017572045326233,
+        0.2337103933095932
+      ],
+      "pigment_roughness_correlation": -0.34062135219573975,
+      "roughness_median": 0.46274513006210327,
+      "roughness_sigma": 0.0793074369430542,
+      "signature": "2ab03b285f3e7fdd7d1e77f733392788a8acdf48a2cf34c85248d567a44ee45e",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.35073918104171753,
+      "source": "Gravel041"
+    },
+    "Ground090": {
+      "bands_rms": [
+        0.08514924347400665,
+        0.05209394544363022,
+        0.05039070546627045
+      ],
+      "pigment_roughness_correlation": -0.04911375790834427,
+      "roughness_median": 0.5764706134796143,
+      "roughness_sigma": 0.03937550261616707,
+      "signature": "5e64aaf6291b04c67381953a42c8b290a3db3b7d32fdfacafa943d4fe2bbe6c5",
+      "size": [
+        1024,
+        512
+      ],
+      "slope_rms": 0.10699521750211716,
+      "source": "Ground090"
+    },
+    "Ground094C": {
+      "bands_rms": [
+        0.11452645063400269,
+        0.23941358923912048,
+        0.0349244587123394
+      ],
+      "pigment_roughness_correlation": 0.9286098480224609,
+      "roughness_median": 0.1882353127002716,
+      "roughness_sigma": 0.15284331142902374,
+      "signature": "ac760be8444231c6f27fe508d7edbd9c2f02b723c403ed3d37ae8d4b44057e50",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.13241171836853027,
+      "source": "Ground094C"
+    },
+    "Ice001": {
+      "bands_rms": [
+        0.40204620361328125,
+        0.24470630288124084,
+        0.10813599079847336
+      ],
+      "pigment_roughness_correlation": 0.8478231430053711,
+      "roughness_median": 0.24313727021217346,
+      "roughness_sigma": 0.12558506429195404,
+      "signature": "ee3143507343a986ae7a6c8abb9b89387e23538afed7277a32629dbd78b50342",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.04587990418076515,
+      "source": "Ice001"
+    },
+    "Lava001": {
+      "bands_rms": [
+        0.16425196826457977,
+        0.22954849898815155,
+        0.25210168957710266
+      ],
+      "pigment_roughness_correlation": 0.740193247795105,
+      "roughness_median": 0.3960784673690796,
+      "roughness_sigma": 0.04710133746266365,
+      "signature": "ffe6e2249b79f261da07a78506c1c65d8340cac998a7d15ed21d16c0d0dee44b",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.3906192481517792,
+      "source": "Lava001"
+    },
+    "Leaf002": {
+      "bands_rms": [
+        2.371994733810425,
+        1.2218303680419922,
+        0.592207670211792
+      ],
+      "pigment_roughness_correlation": 0.11362379044294357,
+      "roughness_median": 0.49803924560546875,
+      "roughness_sigma": 0.0584716871380806,
+      "signature": "bab8c26a20bc499271bdf964432ad5670d91d8db42cba8856a7a39881bc5f27f",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.16485434770584106,
+      "source": "Leaf002"
+    },
+    "Leather001": {
+      "bands_rms": [
+        0.046109940856695175,
+        0.13909047842025757,
+        0.10161307454109192
+      ],
+      "pigment_roughness_correlation": 0.7321733832359314,
+      "roughness_median": 0.4549019932746887,
+      "roughness_sigma": 0.06032675504684448,
+      "signature": "725c07c8a722fec7bb78d3ca99036ad6e48104b264d639f6eaec0a743c8599f7",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.05462346598505974,
+      "source": "Leather001"
+    },
+    "Leather008": {
+      "bands_rms": [
+        0.06531722843647003,
+        0.2905108630657196,
+        0.3749755620956421
+      ],
+      "pigment_roughness_correlation": 0.9634481072425842,
+      "roughness_median": 0.250980406999588,
+      "roughness_sigma": 0.08863333612680435,
+      "signature": "892c8ae9580aac5b51315f43a86183aed2e25d1b0fe06d9a86e5a8c5c03d4824",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.663101315498352,
+      "source": "Leather008"
+    },
+    "Leather014": {
+      "bands_rms": [
+        0.03571963310241699,
+        0.038721270859241486,
+        0.1644521802663803
+      ],
+      "pigment_roughness_correlation": 0.6477627158164978,
+      "roughness_median": 0.5372549295425415,
+      "roughness_sigma": 0.031871918588876724,
+      "signature": "9459af7ad8bab2c4dfeba15e85281e82c12559e5903366ba965b072c6414068b",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.09017663449048996,
+      "source": "Leather014"
+    },
+    "Leather028": {
+      "bands_rms": [
+        0.05069001391530037,
+        0.03153790533542633,
+        0.14749400317668915
+      ],
+      "pigment_roughness_correlation": 0.07028143852949142,
+      "roughness_median": 0.4745098352432251,
+      "roughness_sigma": 0.11832839995622635,
+      "signature": "8b52cf530415c3c8947233c057d3a50fb10a9441905b11846892f5639ad7a6ca",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.046881601214408875,
+      "source": "Leather028"
+    },
+    "Leather032": {
+      "bands_rms": [
+        0.15359754860401154,
+        0.14142213761806488,
+        0.43107807636260986
+      ],
+      "pigment_roughness_correlation": 0.6265658140182495,
+      "roughness_median": 0.6431372761726379,
+      "roughness_sigma": 0.12666583061218262,
+      "signature": "3855edbc25ae684e109037c7685813949f398a1d31710328aa555412363f8d28",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.04644835367798805,
+      "source": "Leather032"
+    },
+    "Leather033C": {
+      "bands_rms": [
+        0.17553624510765076,
+        0.16322094202041626,
+        0.4628150165081024
+      ],
+      "pigment_roughness_correlation": 0.8887873291969299,
+      "roughness_median": 0.5058823823928833,
+      "roughness_sigma": 0.05064186081290245,
+      "signature": "48fdee58131efd9fbd2df2a5459c326bf402fb5f017578209e6b52040ed225c2",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.06877770274877548,
+      "source": "Leather033C"
+    },
+    "Leather034A": {
+      "bands_rms": [
+        0.03377777710556984,
+        0.16091907024383545,
+        0.4433531165122986
+      ],
+      "pigment_roughness_correlation": 0.6193488836288452,
+      "roughness_median": 0.4235294461250305,
+      "roughness_sigma": 0.09837283194065094,
+      "signature": "29538aab37048e2dfef5f5efb1552d2991aee9ab4d6e41e8cc66630ff9f39b73",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.2399405837059021,
+      "source": "Leather034A"
+    },
+    "Marble006": {
+      "bands_rms": [
+        0.3465515077114105,
+        0.5083625912666321,
+        0.717404842376709
+      ],
+      "pigment_roughness_correlation": 0.619140625,
+      "roughness_median": 0.09019608050584793,
+      "roughness_sigma": 0.02647848054766655,
+      "signature": "8b708977571017112a778598a3148821a72267d775a413e7248a1b3889bc0db8",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.004589878488332033,
+      "source": "Marble006"
+    },
+    "Marble019": {
+      "bands_rms": [
+        0.013583969324827194,
+        0.03556683287024498,
+        0.07673387229442596
+      ],
+      "pigment_roughness_correlation": 0.20997218787670135,
+      "roughness_median": 0.3686274588108063,
+      "roughness_sigma": 0.03825509548187256,
+      "signature": "ff30cf6baa2b699b0d75aec434e6a4cb4eafc06fd1b0b1330839823bc1e37d97",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.004552555736154318,
+      "source": "Marble019"
+    },
+    "Metal007": {
+      "bands_rms": [
+        0.0596441924571991,
+        0.04649803787469864,
+        0.05603843927383423
+      ],
+      "pigment_roughness_correlation": -0.11883579194545746,
+      "roughness_median": 0.1568627506494522,
+      "roughness_sigma": 0.03701768442988396,
+      "signature": "2b4b51c6d22fba478f530ca2fa6a0e628a184d714cf3b18f56adf1b644314d3a",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.011946311220526695,
+      "source": "Metal007"
+    },
+    "Metal009": {
+      "bands_rms": [
+        0.014119220897555351,
+        0.016848847270011902,
+        0.04139445722103119
+      ],
+      "pigment_roughness_correlation": -0.9606185555458069,
+      "roughness_median": 0.46666669845581055,
+      "roughness_sigma": 0.042764365673065186,
+      "signature": "27d67166c7b0f7e2fc0421701b99ae64d97f7024fe81c4c453a7260e768bad4f",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.0218999944627285,
+      "source": "Metal009"
+    },
+    "Metal027": {
+      "bands_rms": [
+        0.024621468037366867,
+        0.03291132673621178,
+        0.11462946981191635
+      ],
+      "pigment_roughness_correlation": 0.3675902783870697,
+      "roughness_median": 0.6470588445663452,
+      "roughness_sigma": 0.0176889356225729,
+      "signature": "705c601bacb746ab0c56e6edf067c71c096485a67aabc18492c710eaf1e12326",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.033476684242486954,
+      "source": "Metal027"
+    },
+    "Metal046A": {
+      "bands_rms": [
+        0.03336438909173012,
+        0.02754332683980465,
+        0.039161913096904755
+      ],
+      "pigment_roughness_correlation": 0.3848581910133362,
+      "roughness_median": 0.20000001788139343,
+      "roughness_sigma": 0.01982669159770012,
+      "signature": "9fecf445b88a0099e3cc22b0c2ff65cc18db5befac6691d2d399226beea00b52",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.030525509268045425,
+      "source": "Metal046A"
+    },
+    "Metal048C": {
+      "bands_rms": [
+        0.028685767203569412,
+        0.027607198804616928,
+        0.03943564370274544
+      ],
+      "pigment_roughness_correlation": -0.3269616961479187,
+      "roughness_median": 0.2705882489681244,
+      "roughness_sigma": 0.06621996313333511,
+      "signature": "445297f25f5fc5084ce22917b884157e5488259f073629cce96b867f938c58a0",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.00985014345496893,
+      "source": "Metal048C"
+    },
+    "Metal052C": {
+      "bands_rms": [
+        0.03808058053255081,
+        0.03948623687028885,
+        0.049168914556503296
+      ],
+      "pigment_roughness_correlation": -0.4072001278400421,
+      "roughness_median": 0.3450980484485626,
+      "roughness_sigma": 0.08705740422010422,
+      "signature": "34992e1984f470774de33c6984f5ad2617324fbc398857db32a7285ba9fa5e8a",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.012694344855844975,
+      "source": "Metal052C"
+    },
+    "Metal053C": {
+      "bands_rms": [
+        0.17952750623226166,
+        0.21724703907966614,
+        0.20940014719963074
+      ],
+      "pigment_roughness_correlation": -0.9280134439468384,
+      "roughness_median": 0.5607843399047852,
+      "roughness_sigma": 0.1753595918416977,
+      "signature": "d31eec9e5595dff56729b0d0aff34f8a634a71c5bf72a874a190d79b45f46a30",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.009851513430476189,
+      "source": "Metal053C"
+    },
+    "Metal059C": {
+      "bands_rms": [
+        0.08293265849351883,
+        0.11861495673656464,
+        0.1392294317483902
+      ],
+      "pigment_roughness_correlation": -0.6880635023117065,
+      "roughness_median": 0.41568630933761597,
+      "roughness_sigma": 0.1378486305475235,
+      "signature": "4ba1c87d33a155ab668b37fd5241ed5be4b1dbe0a17be3b24144a921ed313821",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.01779482513666153,
+      "source": "Metal059C"
+    },
+    "MetalPlates006": {
+      "bands_rms": [
+        0.029671546071767807,
+        0.22338669002056122,
+        0.43123137950897217
+      ],
+      "pigment_roughness_correlation": -0.7733044624328613,
+      "roughness_median": 0.2823529541492462,
+      "roughness_sigma": 0.10177569836378098,
+      "signature": "7265daea3e1c4969b43885db49c80e9336ff651d110b0986eb430b99bf8b5907",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.4946075677871704,
+      "source": "MetalPlates006"
+    },
+    "MetalPlates008": {
+      "bands_rms": [
+        0.06680968403816223,
+        0.03544164448976517,
+        0.05029010772705078
+      ],
+      "pigment_roughness_correlation": 0.06841061264276505,
+      "roughness_median": 0.2823529541492462,
+      "roughness_sigma": 0.06316449493169785,
+      "signature": "ff72f97892a83fce8b945f4eca1b4e3c1d21591666ac0ebcef48377351c0b385",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.3461931347846985,
+      "source": "MetalPlates008"
+    },
+    "MetalPlates014": {
+      "bands_rms": [
+        0.09414605051279068,
+        0.05222950503230095,
+        0.0689392164349556
+      ],
+      "pigment_roughness_correlation": 0.16553892195224762,
+      "roughness_median": 0.4784314036369324,
+      "roughness_sigma": 0.07937192916870117,
+      "signature": "f960afc41ee65f7de0486204ca20b3a65d58f59147ad5d3c363a7d04a638837d",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.12945765256881714,
+      "source": "MetalPlates014"
+    },
+    "MetalPlates015A": {
+      "bands_rms": [
+        0.15703821182250977,
+        0.24855679273605347,
+        0.1235969141125679
+      ],
+      "pigment_roughness_correlation": 0.038908325135707855,
+      "roughness_median": 0.2823529541492462,
+      "roughness_sigma": 0.010204171761870384,
+      "signature": "145274f4e189f682a3c203cc09ca283fd1ed675582e5ee218b7955abe467fe74",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.26162365078926086,
+      "source": "MetalPlates015A"
+    },
+    "MetalWalkway007": {
+      "bands_rms": [
+        0.10960335284471512,
+        0.10566079616546631,
+        0.08983534574508667
+      ],
+      "pigment_roughness_correlation": 0.14671088755130768,
+      "roughness_median": 0.3607843220233917,
+      "roughness_sigma": 0.1428791880607605,
+      "signature": "6d6714daf036dbf794b831b7a3c79edb4cf9d825b2a0aa03fe3714e32614e367",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.057308487594127655,
+      "source": "MetalWalkway007"
+    },
+    "Moss001": {
+      "bands_rms": [
+        0.05180297791957855,
+        0.19508907198905945,
+        0.365243524312973
+      ],
+      "pigment_roughness_correlation": 0.10886513441801071,
+      "roughness_median": 0.49803924560546875,
+      "roughness_sigma": 0.08610379695892334,
+      "signature": "a279b1cafaf86bcd385f74f450ad943e202dd8c2bc9feeda691c048d46feaa79",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.48494771122932434,
+      "source": "Moss001"
+    },
+    "Moss003": {
+      "bands_rms": [
+        0.13441531360149384,
+        0.16781650483608246,
+        0.3445933759212494
+      ],
+      "pigment_roughness_correlation": 0.5021103620529175,
+      "roughness_median": 0.615686297416687,
+      "roughness_sigma": 0.059817735105752945,
+      "signature": "cd54683c4d27cb15e1d9d697175f41f5d2eaac41ced5f4681530163dd5b0cb72",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.47056448459625244,
+      "source": "Moss003"
+    },
+    "Net001A": {
+      "bands_rms": [
+        0.07368820905685425,
+        0.07287007570266724,
+        0.13248325884342194
+      ],
+      "pigment_roughness_correlation": 0.12656038999557495,
+      "roughness_median": 0.7254902124404907,
+      "roughness_sigma": 0.05319222807884216,
+      "signature": "33e8f115ac5137ca9ab515ae1bd387a8a9652225579f99da1ae07902df70357a",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.21490269899368286,
+      "source": "Net001A"
+    },
+    "Net002A": {
+      "bands_rms": [
+        0.07268361747264862,
+        0.06692082434892654,
+        0.12480998784303665
+      ],
+      "pigment_roughness_correlation": -0.06964600086212158,
+      "roughness_median": 0.6470588445663452,
+      "roughness_sigma": 0.06116187945008278,
+      "signature": "70fdce8fb583037099abb527fe9632845cc6a08cc100cd2a601d8cdfa4178732",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.23041792213916779,
+      "source": "Net002A"
+    },
+    "Onyx006": {
+      "bands_rms": [
+        0.18231108784675598,
+        0.17571911215782166,
+        0.12984222173690796
+      ],
+      "pigment_roughness_correlation": -0.1897992491722107,
+      "roughness_median": 0.07450980693101883,
+      "roughness_sigma": 0.060682009905576706,
+      "signature": "0db417ebb79fb07f6e4fca910414361e1b2ea70d13ecc25f2648fac5f9d1bb52",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.004784509539604187,
+      "source": "Onyx006"
+    },
+    "Onyx013": {
+      "bands_rms": [
+        0.26837635040283203,
+        0.4109932482242584,
+        0.5232866406440735
+      ],
+      "pigment_roughness_correlation": 0.5141474604606628,
+      "roughness_median": 0.0313725508749485,
+      "roughness_sigma": 0.00648324703797698,
+      "signature": "e290d0063e912f0261c3d86c03bacd9df299e11a3699251d9aea3ade3df0798c",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.0039320108480751514,
+      "source": "Onyx013"
+    },
+    "Paint001": {
+      "bands_rms": [
+        0.0379289872944355,
+        0.014376201666891575,
+        0.009848902001976967
+      ],
+      "pigment_roughness_correlation": 0.6391626596450806,
+      "roughness_median": 0.501960813999176,
+      "roughness_sigma": 0.04366357997059822,
+      "signature": "f6fcdc69df1d486988709e8808b3cedcd6833c97e62ead3cdcf851917d958dcf",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.07054932415485382,
+      "source": "Paint001"
+    },
+    "Paint002": {
+      "bands_rms": [
+        0.031312767416238785,
+        0.013524448499083519,
+        0.009146043099462986
+      ],
+      "pigment_roughness_correlation": 0.593938946723938,
+      "roughness_median": 0.4392157196998596,
+      "roughness_sigma": 0.052623361349105835,
+      "signature": "1811b95178025a6f6fe2aacdf5954a43cdc56182a209c602be08be77435e329a",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.10829120129346848,
+      "source": "Paint002"
+    },
+    "PaintedMetal006": {
+      "bands_rms": [
+        0.2642834186553955,
+        0.15676014125347137,
+        0.1908111274242401
+      ],
+      "pigment_roughness_correlation": -0.8403472304344177,
+      "roughness_median": 0.3529411852359772,
+      "roughness_sigma": 0.21858413517475128,
+      "signature": "0b637c89be3315bdad323da2eeeac74894c9e8d1e07481d4b98c05a73267fc4a",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.1311933398246765,
+      "source": "PaintedMetal006"
+    },
+    "PaintedMetal011": {
+      "bands_rms": [
+        0.6542382836341858,
+        0.26825642585754395,
+        0.3118063807487488
+      ],
+      "pigment_roughness_correlation": -0.9061970710754395,
+      "roughness_median": 0.5411764979362488,
+      "roughness_sigma": 0.22551655769348145,
+      "signature": "744ee5d4845ef8c8e106b9fb58c301de27d997e29007fce8631d7978342f4802",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.1504642218351364,
+      "source": "PaintedMetal011"
+    },
+    "PaintedMetal012": {
+      "bands_rms": [
+        0.1871267408132553,
+        0.09854584187269211,
+        0.10876002162694931
+      ],
+      "pigment_roughness_correlation": -0.6953341960906982,
+      "roughness_median": 0.26274511218070984,
+      "roughness_sigma": 0.07425288110971451,
+      "signature": "2fc550624966fb42f775be8fa3f47b373eb3b0fe558b6077c699f23df82fd8ba",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.07863261550664902,
+      "source": "PaintedMetal012"
+    },
+    "PaintedMetal016": {
+      "bands_rms": [
+        0.4282374680042267,
+        0.8878905177116394,
+        0.4137362241744995
+      ],
+      "pigment_roughness_correlation": 0.06419641524553299,
+      "roughness_median": 0.615686297416687,
+      "roughness_sigma": 0.23427337408065796,
+      "signature": "b00f63726d0917ac42320c7197c49290a3f155fdc9559738f960d440e00e187a",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.1566123366355896,
+      "source": "PaintedMetal016"
+    },
+    "PaintedPlaster010": {
+      "bands_rms": [
+        0.1126079186797142,
+        0.1400192230939865,
+        0.1207079067826271
+      ],
+      "pigment_roughness_correlation": 0.0649448111653328,
+      "roughness_median": 0.6117647290229797,
+      "roughness_sigma": 0.08360328525304794,
+      "signature": "b48c89089f3bbf9007de3bf9050e75cc9906e1a5e04559f08fde36eff6c39b68",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.2923522889614105,
+      "source": "PaintedPlaster010"
+    },
+    "PaintedWood004": {
+      "bands_rms": [
+        0.20583857595920563,
+        0.12651696801185608,
+        0.1526748239994049
+      ],
+      "pigment_roughness_correlation": -0.9540583491325378,
+      "roughness_median": 0.545098066329956,
+      "roughness_sigma": 0.12052977830171585,
+      "signature": "3b4d2bfd515ed0e9d0e883da7949163ad8bff02d397283db43ae8b495f80f3f1",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.09813392907381058,
+      "source": "PaintedWood004"
+    },
+    "PaintedWood006C": {
+      "bands_rms": [
+        0.02341560646891594,
+        0.04238836467266083,
+        0.08310244977474213
+      ],
+      "pigment_roughness_correlation": 0.9453644156455994,
+      "roughness_median": 0.5568627715110779,
+      "roughness_sigma": 0.028456062078475952,
+      "signature": "4831fc13893ce4688403f0628f219d33698f4bb7e48c9a8b7d3779c5271d99b6",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.11085140705108643,
+      "source": "PaintedWood006C"
+    },
+    "PaintedWood007B": {
+      "bands_rms": [
+        0.3877243399620056,
+        0.2779794931411743,
+        0.27370649576187134
+      ],
+      "pigment_roughness_correlation": 0.9535791277885437,
+      "roughness_median": 0.46666669845581055,
+      "roughness_sigma": 0.04537542164325714,
+      "signature": "b7c84b7f6f4568977bcd0df5e94b72285cbf6f8309d5b10458fb19b24671aa27",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.07489050924777985,
+      "source": "PaintedWood007B"
+    },
+    "PaintedWood009B": {
+      "bands_rms": [
+        0.11714254319667816,
+        0.08509068191051483,
+        0.09422029554843903
+      ],
+      "pigment_roughness_correlation": 0.9662141799926758,
+      "roughness_median": 0.501960813999176,
+      "roughness_sigma": 0.0380731038749218,
+      "signature": "ad530f141c5c6812d2b3a439f050bc6955ff02c74267ed0c81c7fdd334152232",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.08554213494062424,
+      "source": "PaintedWood009B"
+    },
+    "Paper001": {
+      "bands_rms": [
+        0.0025503961369395256,
+        0.004754558205604553,
+        0.015564068220555782
+      ],
+      "pigment_roughness_correlation": -0.9580050706863403,
+      "roughness_median": 0.6313725709915161,
+      "roughness_sigma": 0.05306490510702133,
+      "signature": "b3f9b97c679513c0e8cbf7e6d563696401e40ff19438bae0528cd8040066d244",
+      "size": [
+        1024,
+        600
+      ],
+      "slope_rms": 0.11532566696405411,
+      "source": "Paper001"
+    },
+    "PavingStones153": {
+      "bands_rms": [
+        0.12347526848316193,
+        0.3495066165924072,
+        0.21067772805690765
+      ],
+      "pigment_roughness_correlation": -0.6328977346420288,
+      "roughness_median": 0.6274510025978088,
+      "roughness_sigma": 0.06937173008918762,
+      "signature": "036b4bb6f420ff9fd28d8028ec91f5c5d16b4e81bfdef7b6561faca8bae2eeac",
+      "size": [
+        1024,
+        512
+      ],
+      "slope_rms": 0.09310081601142883,
+      "source": "PavingStones153"
+    },
+    "Pipe004": {
+      "bands_rms": [
+        0.06763967871665955,
+        0.0809255987405777,
+        0.05266689136624336
+      ],
+      "pigment_roughness_correlation": -0.5464715361595154,
+      "roughness_median": 0.34117648005485535,
+      "roughness_sigma": 0.11228884011507034,
+      "signature": "2a16b948994b914de150675c1bd12451cf4188d69d84a2f21dcb29994c65230c",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.27524304389953613,
+      "source": "Pipe004"
+    },
+    "Planks008": {
+      "bands_rms": [
+        0.07562804967164993,
+        0.25624993443489075,
+        0.2188645303249359
+      ],
+      "pigment_roughness_correlation": -0.8848854899406433,
+      "roughness_median": 0.49803924560546875,
+      "roughness_sigma": 0.06651153415441513,
+      "signature": "0d4e28c0438828060164b8b8bf6af869b709de2fe804672a09e57b35b5c583e8",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.4077809751033783,
+      "source": "Planks008"
+    },
+    "Planks036A": {
+      "bands_rms": [
+        0.08858701586723328,
+        0.10102487355470657,
+        0.11466537415981293
+      ],
+      "pigment_roughness_correlation": 0.5545870065689087,
+      "roughness_median": 0.5058823823928833,
+      "roughness_sigma": 0.04954250529408455,
+      "signature": "107d32fc791d4ac47578b97c354477eb63df08d7accd9d5b73d2aace80bc134a",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.22217242419719696,
+      "source": "Planks036A"
+    },
+    "Planks038": {
+      "bands_rms": [
+        0.1213630810379982,
+        0.2447100728750229,
+        0.24972087144851685
+      ],
+      "pigment_roughness_correlation": 0.6061055064201355,
+      "roughness_median": 0.4705882668495178,
+      "roughness_sigma": 0.07107934355735779,
+      "signature": "604d7c68cfac20b30c5307ab9b78eb5ad460a69ce2d2aaeb08347e0f0e4edd7f",
+      "size": [
+        1024,
+        512
+      ],
+      "slope_rms": 0.2142534852027893,
+      "source": "Planks038"
+    },
+    "Planks039": {
+      "bands_rms": [
+        0.2000921070575714,
+        0.15484052896499634,
+        0.12383883446455002
+      ],
+      "pigment_roughness_correlation": -0.8332070708274841,
+      "roughness_median": 0.572549045085907,
+      "roughness_sigma": 0.05665019899606705,
+      "signature": "17d0684b99deca864fab36045caf365523a15f3afb8e1d66da92def75b982e49",
+      "size": [
+        1024,
+        512
+      ],
+      "slope_rms": 0.1587672382593155,
+      "source": "Planks039"
+    },
+    "Plaster007": {
+      "bands_rms": [
+        0.04674650356173515,
+        0.04973850026726723,
+        0.05691388621926308
+      ],
+      "pigment_roughness_correlation": -0.6490665078163147,
+      "roughness_median": 0.49803924560546875,
+      "roughness_sigma": 0.07200682908296585,
+      "signature": "a30b88e7c47e1deaa8d0214d7c850c03e03a56e2f6d4a30998dbeeda63af81a1",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.11205193400382996,
+      "source": "Plaster007"
+    },
+    "Plastic006": {
+      "bands_rms": [
+        0.2463943213224411,
+        0.25250574946403503,
+        0.493512898683548
+      ],
+      "pigment_roughness_correlation": 0.5195373892784119,
+      "roughness_median": 0.24705883860588074,
+      "roughness_sigma": 0.044141411781311035,
+      "signature": "44d2c921a8ef2022b63f40ad20fddcf0bf0022788cce53bdc43e3442addd1ec7",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.010474666021764278,
+      "source": "Plastic006"
+    },
+    "Plastic012B": {
+      "bands_rms": [
+        0.03429630026221275,
+        0.026866016909480095,
+        0.049970317631959915
+      ],
+      "pigment_roughness_correlation": 0.8710533380508423,
+      "roughness_median": 0.45098042488098145,
+      "roughness_sigma": 0.033645063638687134,
+      "signature": "69f16f3a77c291c5ed34cecd09b9bb5c4582d4dc2d2cbd93ac785cdf3b72a10c",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.06529834121465683,
+      "source": "Plastic012B"
+    },
+    "Plastic013B": {
+      "bands_rms": [
+        0.009243717417120934,
+        0.008530094288289547,
+        0.012920564040541649
+      ],
+      "pigment_roughness_correlation": 0.9049816727638245,
+      "roughness_median": 0.44705885648727417,
+      "roughness_sigma": 0.053618356585502625,
+      "signature": "fea16566d4ad56bc9fc39979d8d58e7ad8dd3db06cb94899df88c1cefe4ba29b",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.06784534454345703,
+      "source": "Plastic013B"
+    },
+    "Plastic015B": {
+      "bands_rms": [
+        0.012616388499736786,
+        0.011529835872352123,
+        0.01990654319524765
+      ],
+      "pigment_roughness_correlation": 0.8673295378684998,
+      "roughness_median": 0.3333333432674408,
+      "roughness_sigma": 0.0427488312125206,
+      "signature": "39db3a990f060ddded70597d62af85f28bd9265bb954143e91809ec92b391c52",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.02131497859954834,
+      "source": "Plastic015B"
+    },
+    "Porcelain002": {
+      "bands_rms": [
+        3.4902390325441957e-05,
+        0.000250019395025447,
+        0.0012237869668751955
+      ],
+      "pigment_roughness_correlation": 0.03255029022693634,
+      "roughness_median": 0.09803922474384308,
+      "roughness_sigma": 0.0346929170191288,
+      "signature": "2ae4cfeaac606dd79e25a4b4ba6ed692b07fba42c3a3fba221787fd6238aa30a",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.004516752902418375,
+      "source": "Porcelain002"
+    },
+    "Rock001": {
+      "bands_rms": [
+        0.06777191907167435,
+        0.12859772145748138,
+        0.23419007658958435
+      ],
+      "pigment_roughness_correlation": -0.8939003944396973,
+      "roughness_median": 0.40392160415649414,
+      "roughness_sigma": 0.16532541811466217,
+      "signature": "5bcbbb78eacb3bf8a9786633bf04c637208a870cd0131d78447fa2f10437a438",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.24142029881477356,
+      "source": "Rock001"
+    },
+    "Rock027": {
+      "bands_rms": [
+        0.15097695589065552,
+        0.1637001782655716,
+        0.1431768834590912
+      ],
+      "pigment_roughness_correlation": -0.7490158081054688,
+      "roughness_median": 0.501960813999176,
+      "roughness_sigma": 0.05668823793530464,
+      "signature": "7e33f22a70bc74544c5ac31d9a645cabd7b836ca74cc461d7833ce101274ac2f",
+      "size": [
+        1024,
+        512
+      ],
+      "slope_rms": 0.24014990031719208,
+      "source": "Rock027"
+    },
+    "Rock055": {
+      "bands_rms": [
+        0.16514438390731812,
+        0.13862010836601257,
+        0.09832099080085754
+      ],
+      "pigment_roughness_correlation": -0.26923874020576477,
+      "roughness_median": 0.5960784554481506,
+      "roughness_sigma": 0.03935649245977402,
+      "signature": "1aed8d4362ebbfe862aa9ceb63e308278e5ac08b3e6d1aa77b9961c9889a4b18",
+      "size": [
+        1024,
+        512
+      ],
+      "slope_rms": 0.09411419183015823,
+      "source": "Rock055"
+    },
+    "Rock063": {
+      "bands_rms": [
+        0.23730963468551636,
+        0.20636293292045593,
+        0.1851569563150406
+      ],
+      "pigment_roughness_correlation": -0.7189472913742065,
+      "roughness_median": 0.4274510145187378,
+      "roughness_sigma": 0.06402118504047394,
+      "signature": "aa2691eae2f541f8cfc9425a7b73b9f556501d4edf7d9b4314ab0da34bdba4e1",
+      "size": [
+        1024,
+        512
+      ],
+      "slope_rms": 0.0873095765709877,
+      "source": "Rock063"
+    },
+    "Rocks001": {
+      "bands_rms": [
+        0.19715924561023712,
+        0.36958539485931396,
+        0.32102614641189575
+      ],
+      "pigment_roughness_correlation": -0.8661734461784363,
+      "roughness_median": 0.501960813999176,
+      "roughness_sigma": 0.04942793399095535,
+      "signature": "7f98ffb484d8f9432dfbc6fa28e4022e66660fa4ccb04031c6953291cdbe5798",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.21786321699619293,
+      "source": "Rocks001"
+    },
+    "RoofingTiles013A": {
+      "bands_rms": [
+        0.09460537880659103,
+        0.05352043733000755,
+        0.045818477869033813
+      ],
+      "pigment_roughness_correlation": 0.15572257339954376,
+      "roughness_median": 0.49803924560546875,
+      "roughness_sigma": 0.06383980810642242,
+      "signature": "080fca1172b3d3bb66aa5cf62f3dda179615ffc6542d451335b532eb7e05e312",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.3503771722316742,
+      "source": "RoofingTiles013A"
+    },
+    "Rope001": {
+      "bands_rms": [
+        0.19658903777599335,
+        0.24106465280056,
+        0.12594018876552582
+      ],
+      "pigment_roughness_correlation": -0.8298208713531494,
+      "roughness_median": 0.6235294342041016,
+      "roughness_sigma": 0.15017268061637878,
+      "signature": "a3dda279c506c249014bf628cdbc396158755f10996211b723f95a4556c9db3a",
+      "size": [
+        1024,
+        512
+      ],
+      "slope_rms": 0.16153393685817719,
+      "source": "Rope001"
+    },
+    "Rope002": {
+      "bands_rms": [
+        0.30334678292274475,
+        0.3119904398918152,
+        0.2278401404619217
+      ],
+      "pigment_roughness_correlation": -0.8186103701591492,
+      "roughness_median": 0.6274510025978088,
+      "roughness_sigma": 0.1522878259420395,
+      "signature": "4440151d6a22d9ad3022de8f5c2826626abbc77df7640bc43be26682cc34ce71",
+      "size": [
+        1024,
+        512
+      ],
+      "slope_rms": 0.1384476125240326,
+      "source": "Rope002"
+    },
+    "Rubber001": {
+      "bands_rms": [
+        0.060357410460710526,
+        0.30757761001586914,
+        0.609154224395752
+      ],
+      "pigment_roughness_correlation": -0.13471686840057373,
+      "roughness_median": 0.5921568870544434,
+      "roughness_sigma": 0.049547094851732254,
+      "signature": "e69ef8296eea45f9b5263038e8068f20bfcdf5e642245b6269106cfcd0d3dd4e",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.15682458877563477,
+      "source": "Rubber001"
+    },
+    "Rubber004": {
+      "bands_rms": [
+        0.020502427592873573,
+        0.09235522150993347,
+        0.21529068052768707
+      ],
+      "pigment_roughness_correlation": -0.03592768684029579,
+      "roughness_median": 0.5882353186607361,
+      "roughness_sigma": 0.05135270953178406,
+      "signature": "f39db6d248e3ea30c87cb1b998ccda60a13b68bd52c8ea7590f52b95a1c05ac9",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.16147509217262268,
+      "source": "Rubber004"
+    },
+    "Rust001": {
+      "bands_rms": [
+        2.354452133178711,
+        1.69464111328125,
+        1.1454905271530151
+      ],
+      "pigment_roughness_correlation": 0.5831994414329529,
+      "roughness_median": 0.729411780834198,
+      "roughness_sigma": 0.06842156499624252,
+      "signature": "9a9b70b8fef3a9d42e89d2718992b54a36d2804a06d56a2d40766f4d1ef1ff71",
+      "size": [
+        1024,
+        256
+      ],
+      "slope_rms": 0.21222946047782898,
+      "source": "Rust001"
+    },
+    "Rust003": {
+      "bands_rms": [
+        0.14523810148239136,
+        0.10618029534816742,
+        0.10930708050727844
+      ],
+      "pigment_roughness_correlation": 0.6956108808517456,
+      "roughness_median": 0.9686275124549866,
+      "roughness_sigma": 0.08021455258131027,
+      "signature": "dd585db65f613d0ec6ee35f04e0d8c60cb9b016845f13710833dacbb0ce4111d",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.09216733276844025,
+      "source": "Rust003"
+    },
+    "Rust009": {
+      "bands_rms": [
+        0.10505687445402145,
+        0.08659621328115463,
+        0.09819606691598892
+      ],
+      "pigment_roughness_correlation": -0.36627936363220215,
+      "roughness_median": 0.7764706611633301,
+      "roughness_sigma": 0.05852270871400833,
+      "signature": "39130ce68856acb8a2719effd81c6a728a5347a2c9031b36d2abc0ddf6cb9c6b",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.04108179360628128,
+      "source": "Rust009"
+    },
+    "ScatteredLeaves004": {
+      "bands_rms": [
+        2.7141621112823486,
+        1.3147391080856323,
+        1.2460308074951172
+      ],
+      "pigment_roughness_correlation": 0.1417052149772644,
+      "roughness_median": 0.49803924560546875,
+      "roughness_sigma": 0.022040164098143578,
+      "signature": "bee265770ab39af364333b38a8cb890e13c72fdbb22c1a7b0502b35441a1b2f7",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.10916529595851898,
+      "source": "ScatteredLeaves004"
+    },
+    "SheetMetal002": {
+      "bands_rms": [
+        0.04497179016470909,
+        0.08294056355953217,
+        0.04630826413631439
+      ],
+      "pigment_roughness_correlation": 0.14524058997631073,
+      "roughness_median": 0.19215688109397888,
+      "roughness_sigma": 0.07010319828987122,
+      "signature": "73e92bb54daf538cf808c2b610e69486f4ee5ec963801fb4ee555c335b9f9df2",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.5532443523406982,
+      "source": "SheetMetal002"
+    },
+    "SheetMetal004": {
+      "bands_rms": [
+        0.05498760566115379,
+        0.15010011196136475,
+        0.2048848569393158
+      ],
+      "pigment_roughness_correlation": 0.07029478251934052,
+      "roughness_median": 0.22745099663734436,
+      "roughness_sigma": 0.07299632579088211,
+      "signature": "4be3a26e1f63f365d9bc0fb51011f44b85b8f142f4ae16defad1ca303c64280e",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.5076115727424622,
+      "source": "SheetMetal004"
+    },
+    "Snow003": {
+      "bands_rms": [
+        0.029483884572982788,
+        0.009412400424480438,
+        0.010864739306271076
+      ],
+      "pigment_roughness_correlation": -0.1491476446390152,
+      "roughness_median": 0.6196078658103943,
+      "roughness_sigma": 0.04810773581266403,
+      "signature": "95150593e6f94bdcae3049fdd4974ce6be3db9f8e16f73b3586a353c10a88850",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.06474660336971283,
+      "source": "Snow003"
+    },
+    "SolarPanel003": {
+      "bands_rms": [
+        0.1631718873977661,
+        0.3750792145729065,
+        0.6657062768936157
+      ],
+      "pigment_roughness_correlation": 0.4190893769264221,
+      "roughness_median": 0.1764705926179886,
+      "roughness_sigma": 0.029936231672763824,
+      "signature": "379fed673bc5d945fd6330cf2de137e0fbdb87461dcfd485449b3ee83bd30614",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.022953197360038757,
+      "source": "SolarPanel003"
+    },
+    "Styrofoam005": {
+      "bands_rms": [
+        0.002426386345177889,
+        0.013735775835812092,
+        0.02884969674050808
+      ],
+      "pigment_roughness_correlation": 0.30255913734436035,
+      "roughness_median": 0.615686297416687,
+      "roughness_sigma": 0.03504599630832672,
+      "signature": "1beed077e27667461e3495dea68a60108a191c590fab21186eeb40a044a59d96",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.14559291303157806,
+      "source": "Styrofoam005"
+    },
+    "Tatami001": {
+      "bands_rms": [
+        0.04615426063537598,
+        0.01678401045501232,
+        0.08953400701284409
+      ],
+      "pigment_roughness_correlation": -0.49129292368888855,
+      "roughness_median": 0.6941176652908325,
+      "roughness_sigma": 0.05131826177239418,
+      "signature": "0bc00e4f04d183090149fa733c8e3ffb625b9e18dec939f81f8e9e835b932f00",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.16664624214172363,
+      "source": "Tatami001"
+    },
+    "Terrazzo018": {
+      "bands_rms": [
+        0.47930994629859924,
+        0.7948153018951416,
+        0.8482146859169006
+      ],
+      "pigment_roughness_correlation": -0.35140764713287354,
+      "roughness_median": 0.32156863808631897,
+      "roughness_sigma": 0.06809233874082565,
+      "signature": "cb91c2d1bb9c70ebf54222b5a7fa57ecc20d028a376f05cbbdc8b06bf98b952d",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.009072692133486271,
+      "source": "Terrazzo018"
+    },
+    "Tiles074": {
+      "bands_rms": [
+        1.1563597917556763,
+        0.7587677240371704,
+        0.5220635533332825
+      ],
+      "pigment_roughness_correlation": 0.3612724244594574,
+      "roughness_median": 0.08235294371843338,
+      "roughness_sigma": 0.0413985513150692,
+      "signature": "6f46f1f0da2dce860f0027724a40ec9cd54574b7e2af2a424360666d4fb093c9",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.007632027380168438,
+      "source": "Tiles074"
+    },
+    "Tiles133A": {
+      "bands_rms": [
+        0.02820991352200508,
+        0.10565315932035446,
+        0.1177559643983841
+      ],
+      "pigment_roughness_correlation": -0.9317589998245239,
+      "roughness_median": 0.1725490242242813,
+      "roughness_sigma": 0.19813495874404907,
+      "signature": "c0d8fa09473adbf63c9b5e7e4f1872038e5791132848d036ce628f82f9de19cb",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.18795669078826904,
+      "source": "Tiles133A"
+    },
+    "Travertine001": {
+      "bands_rms": [
+        0.09323383122682571,
+        0.07892846316099167,
+        0.06721802800893784
+      ],
+      "pigment_roughness_correlation": 0.008500885218381882,
+      "roughness_median": 0.027450982481241226,
+      "roughness_sigma": 0.016053372994065285,
+      "signature": "17976fc6005f4341c0cf6cb0cf009b65e006f5cffd6b441e75cb80d6e3bb0150",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.004421924706548452,
+      "source": "Travertine001"
+    },
+    "TreeEnd001": {
+      "bands_rms": [
+        3.7689802646636963,
+        0.6263870596885681,
+        0.23382489383220673
+      ],
+      "pigment_roughness_correlation": -0.06005451828241348,
+      "roughness_median": 0.7019608020782471,
+      "roughness_sigma": 0.09143555164337158,
+      "signature": "e390e8e800318cb6cfb7bd33112915ae5c4d0fabe2e34c47842d10d9940277ee",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.10122931003570557,
+      "source": "TreeEnd001"
+    },
+    "Wallpaper001C": {
+      "bands_rms": [
+        0.029807299375534058,
+        0.028265926986932755,
+        0.021022271364927292
+      ],
+      "pigment_roughness_correlation": -0.7350460290908813,
+      "roughness_median": 0.6627451181411743,
+      "roughness_sigma": 0.025540072470903397,
+      "signature": "82fd0fbf774f597cbeb11fd1c97024044acc991f72b0bb5e9e475b84170de23d",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.07738280296325684,
+      "source": "Wallpaper001C"
+    },
+    "Wicker010B": {
+      "bands_rms": [
+        0.09407594799995422,
+        0.1435246616601944,
+        0.08507754653692245
+      ],
+      "pigment_roughness_correlation": -0.3835716247558594,
+      "roughness_median": 0.7686275243759155,
+      "roughness_sigma": 0.09868642687797546,
+      "signature": "e4c85ac7d7c2d0449dbde3d10d5642905129140333f808d5badb38a688cade40",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.4617472290992737,
+      "source": "Wicker010B"
+    },
+    "Wicker011A": {
+      "bands_rms": [
+        0.07350828498601913,
+        0.12230552732944489,
+        0.17418530583381653
+      ],
+      "pigment_roughness_correlation": -0.5525845885276794,
+      "roughness_median": 0.5254902243614197,
+      "roughness_sigma": 0.11101401597261429,
+      "signature": "6ab98e983cab147e15dbd6b0f7f88b734958daf5fe6379dda2de309c4fc8dd54",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.911526620388031,
+      "source": "Wicker011A"
+    },
+    "Wood005": {
+      "bands_rms": [
+        0.06932830065488815,
+        0.06170325726270676,
+        0.06675875186920166
+      ],
+      "pigment_roughness_correlation": 0.2592061460018158,
+      "roughness_median": 0.5411764979362488,
+      "roughness_sigma": 0.04072162136435509,
+      "signature": "e9faff78034c6b967fbc9d9e57a1b8798319b061a4a7fad7f3ae1119b3b5a4e0",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.0639152079820633,
+      "source": "Wood005"
+    },
+    "Wood007": {
+      "bands_rms": [
+        0.1069454550743103,
+        0.1373978853225708,
+        0.11969275027513504
+      ],
+      "pigment_roughness_correlation": -0.44418007135391235,
+      "roughness_median": 0.5411764979362488,
+      "roughness_sigma": 0.03806592524051666,
+      "signature": "02c5ebad2c40ec5d19d1716150e8cc2f005e1a6bbb651a4fedfdeada8a85f968",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.05793963000178337,
+      "source": "Wood007"
+    },
+    "Wood013": {
+      "bands_rms": [
+        0.11535698920488358,
+        0.16241125762462616,
+        0.2422611266374588
+      ],
+      "pigment_roughness_correlation": -0.5789692401885986,
+      "roughness_median": 0.4705882668495178,
+      "roughness_sigma": 0.03087545558810234,
+      "signature": "126b350d68de1a7509adbddc94a672ca125c077b7aae5ca848a9bae0820df0f8",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.034451697021722794,
+      "source": "Wood013"
+    },
+    "Wood034": {
+      "bands_rms": [
+        0.04412718489766121,
+        0.022927671670913696,
+        0.025485225021839142
+      ],
+      "pigment_roughness_correlation": 0.933996319770813,
+      "roughness_median": 0.6078431606292725,
+      "roughness_sigma": 0.021546727046370506,
+      "signature": "40767c7eca62c0060833c7fa0b60944f91955d035ad254c1d1adab8716621bd4",
+      "size": [
+        1024,
+        512
+      ],
+      "slope_rms": 0.06624652445316315,
+      "source": "Wood034"
+    },
+    "Wood047": {
+      "bands_rms": [
+        0.062967948615551,
+        0.12319470942020416,
+        0.0948898047208786
+      ],
+      "pigment_roughness_correlation": 0.7122367024421692,
+      "roughness_median": 0.501960813999176,
+      "roughness_sigma": 0.026168717071413994,
+      "signature": "c32676009bbbb0c9e1a9cd05dc9b8c81d4d7bf2842b8525b984a77ef0e58545f",
+      "size": [
+        1024,
+        512
+      ],
+      "slope_rms": 0.0886356458067894,
+      "source": "Wood047"
+    },
+    "Wood071": {
+      "bands_rms": [
+        0.19129841029644012,
+        0.19357207417488098,
+        0.22626890242099762
+      ],
+      "pigment_roughness_correlation": 0.7232778668403625,
+      "roughness_median": 0.3333333432674408,
+      "roughness_sigma": 0.036124952137470245,
+      "signature": "4df93b25bd94c06712d852a93a59be5859b31596f7e88eaf59af5f315619dde9",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.00535040395334363,
+      "source": "Wood071"
+    },
+    "Wood096": {
+      "bands_rms": [
+        0.057718053460121155,
+        0.07427297532558441,
+        0.04999750107526779
+      ],
+      "pigment_roughness_correlation": 0.4300374984741211,
+      "roughness_median": 0.6745098233222961,
+      "roughness_sigma": 0.03192765638232231,
+      "signature": "67ae2266926a26825f6230b1b772ae487c207ac98ac71740b7eae0af8de80871",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.017815984785556793,
+      "source": "Wood096"
+    },
+    "WoodFloor043": {
+      "bands_rms": [
+        0.11157732456922531,
+        0.20639784634113312,
+        0.24605686962604523
+      ],
+      "pigment_roughness_correlation": -0.3938845694065094,
+      "roughness_median": 0.27843138575553894,
+      "roughness_sigma": 0.03828279674053192,
+      "signature": "b54a6a54941f7d1960ab5c2edcba81975c0ba593698640c79db2163afb201da2",
+      "size": [
+        1024,
+        512
+      ],
+      "slope_rms": 0.06445396691560745,
+      "source": "WoodFloor043"
+    },
+    "WoodFloor070": {
+      "bands_rms": [
+        0.06819521635770798,
+        0.20023545622825623,
+        0.1503259688615799
+      ],
+      "pigment_roughness_correlation": -0.4275328814983368,
+      "roughness_median": 0.32156863808631897,
+      "roughness_sigma": 0.02094375342130661,
+      "signature": "ab80e1be6f1c9811c96c7d8d1468f6f23cf172635c747ecbec8a231e82ce52d7",
+      "size": [
+        1024,
+        1024
+      ],
+      "slope_rms": 0.005844310391694307,
+      "source": "WoodFloor070"
+    },
+    "WoodSiding009": {
+      "bands_rms": [
+        0.025104841217398643,
+        0.06882931292057037,
+        0.05664689838886261
+      ],
+      "pigment_roughness_correlation": -0.06562958657741547,
+      "roughness_median": 0.7176470756530762,
+      "roughness_sigma": 0.03394315019249916,
+      "signature": "b97d0b58638763c438c081e4bd21cdaebec8a50945a6180da7f930b4b285a0cd",
+      "size": [
+        1024,
+        512
+      ],
+      "slope_rms": 0.17971321940422058,
+      "source": "WoodSiding009"
+    }
+  },
+  "schema": "cc0-exemplar-index-v1"
+}

@@ -1,0 +1,7285 @@
+{
+ "version": 2,
+ "items": [
+  {
+   "id": "warp",
+   "name": "平纹经纬",
+   "group": "纤维与基材",
+   "tags": [
+    "帆布",
+    "棉布",
+    "衬里"
+   ],
+   "rule": "经纬轴对齐裁片，避免撞上已有织纹",
+   "mode": "面内",
+   "relief": 0.78,
+   "section": "经典"
+  },
+  {
+   "id": "twill",
+   "name": "斜纹交织",
+   "group": "纤维与基材",
+   "tags": [
+    "斜纹布",
+    "牛仔",
+    "工装"
+   ],
+   "rule": "顺布料实际斜纹方向",
+   "mode": "面内",
+   "relief": 0.6,
+   "section": "经典"
+  },
+  {
+   "id": "braid",
+   "name": "人字编带",
+   "group": "纤维与基材",
+   "tags": [
+    "织带",
+    "绑带",
+    "尼龙",
+    "编织"
+   ],
+   "rule": "沿织带长度布置，转弯随路径",
+   "mode": "面内",
+   "relief": 0.5,
+   "section": "经典"
+  },
+  {
+   "id": "slub",
+   "name": "纱结与抽丝",
+   "group": "纤维与基材",
+   "tags": [
+    "粗麻",
+    "帆布",
+    "纤维",
+    "磨毛"
+   ],
+   "rule": "低占比浅色纱线与长短不一的结",
+   "mode": "面内",
+   "relief": 0.5,
+   "section": "经典"
+  },
+  {
+   "id": "nap",
+   "name": "短绒倒伏",
+   "group": "纤维与基材",
+   "tags": [
+    "绒布",
+    "毛毡",
+    "麂皮"
+   ],
+   "rule": "局部梳理方向和光泽独立",
+   "mode": "面内",
+   "relief": 0.26,
+   "section": "经典"
+  },
+  {
+   "id": "leather",
+   "name": "皮革粒面",
+   "group": "纤维与基材",
+   "tags": [
+    "皮面",
+    "压纹",
+    "皮革"
+   ],
+   "rule": "凹沟处保留染色，避免过厚",
+   "mode": "面内",
+   "relief": 0.5,
+   "section": "经典"
+  },
+  {
+   "id": "wood",
+   "name": "长向木纤维",
+   "group": "纤维与基材",
+   "tags": [
+    "木柄",
+    "木材",
+    "木纹",
+    "木板"
+   ],
+   "rule": "长轴随构件，端面另作",
+   "mode": "面内",
+   "relief": 0.5,
+   "section": "经典"
+  },
+  {
+   "id": "endgrain",
+   "name": "木材端纹",
+   "group": "纤维与基材",
+   "tags": [
+    "端面",
+    "年轮",
+    "木材"
+   ],
+   "rule": "对齐端纹中心",
+   "mode": "局部",
+   "relief": 0.5,
+   "section": "经典"
+  },
+  {
+   "id": "vein",
+   "name": "石材细脉",
+   "group": "纤维与基材",
+   "tags": [
+    "石材",
+    "陶瓷",
+    "矿石",
+    "玉石"
+   ],
+   "rule": "按纹脉稀疏度控制大小",
+   "mode": "面内",
+   "relief": 0.5,
+   "section": "经典"
+  },
+  {
+   "id": "pore",
+   "name": "细孔和气泡",
+   "group": "纤维与基材",
+   "tags": [
+    "混凝土",
+    "石材",
+    "泡棉",
+    "塑料"
+   ],
+   "rule": "小孔改变微法线，底色克制",
+   "mode": "面内",
+   "relief": -0.63,
+   "section": "经典"
+  },
+  {
+   "id": "brush",
+   "name": "金属拉丝",
+   "group": "加工与结构",
+   "tags": [
+    "钢材",
+    "铝合金",
+    "拉丝",
+    "金属"
+   ],
+   "rule": "成束加工纹沿切削轴",
+   "mode": "面内",
+   "relief": 0.34,
+   "section": "经典"
+  },
+  {
+   "id": "turn",
+   "name": "同心车纹",
+   "group": "加工与结构",
+   "tags": [
+    "黄铜",
+    "车削",
+    "旋钮",
+    "端面"
+   ],
+   "rule": "圆心与零件轴对齐",
+   "mode": "局部",
+   "relief": 0.5,
+   "section": "经典"
+  },
+  {
+   "id": "peen",
+   "name": "锤纹起伏",
+   "group": "加工与结构",
+   "tags": [
+    "锻造",
+    "钢材",
+    "锤纹"
+   ],
+   "rule": "低频压坑叠加小面积擦亮",
+   "mode": "面内",
+   "relief": 0.5,
+   "section": "经典"
+  },
+  {
+   "id": "knurl",
+   "name": "菱形滚花",
+   "group": "加工与结构",
+   "tags": [
+    "握持",
+    "滚花",
+    "金属"
+   ],
+   "rule": "圆柱展开后按周长配齿",
+   "mode": "面内",
+   "relief": 1.1,
+   "section": "经典"
+  },
+  {
+   "id": "mesh",
+   "name": "冲孔网眼",
+   "group": "加工与结构",
+   "tags": [
+    "格栅",
+    "孔板",
+    "网布"
+   ],
+   "rule": "透孔轮廓明显时改用网格",
+   "mode": "面内",
+   "relief": 0.5,
+   "section": "经典"
+  },
+  {
+   "id": "seam",
+   "name": "压线与针孔",
+   "group": "加工与结构",
+   "tags": [
+    "缝线",
+    "布料",
+    "皮革",
+    "包边"
+   ],
+   "rule": "线迹长度匹配实物，已有几何时只补针孔",
+   "mode": "沿边",
+   "relief": 0.5,
+   "section": "经典"
+  },
+  {
+   "id": "pairseam",
+   "name": "双道明线",
+   "group": "加工与结构",
+   "tags": [
+    "双排缝线",
+    "织带",
+    "帆布"
+   ],
+   "rule": "两道平行落针沿边缝合",
+   "mode": "沿边",
+   "relief": 0.5,
+   "section": "经典"
+  },
+  {
+   "id": "zip",
+   "name": "两列交错齿",
+   "group": "加工与结构",
+   "tags": [
+    "拉链",
+    "门襟",
+    "五金"
+   ],
+   "rule": "沿闭合路径布置，近景采用几何",
+   "mode": "沿边",
+   "relief": 1.3,
+   "section": "经典"
+  },
+  {
+   "id": "weld",
+   "name": "焊缝鱼鳞",
+   "group": "加工与结构",
+   "tags": [
+    "焊接",
+    "金属",
+    "管线"
+   ],
+   "rule": "沿焊道重复，控制热变色宽度",
+   "mode": "沿边",
+   "relief": 0.5,
+   "section": "经典"
+  },
+  {
+   "id": "bolt",
+   "name": "开槽紧固件",
+   "group": "加工与结构",
+   "tags": [
+    "螺钉",
+    "紧固件",
+    "螺栓"
+   ],
+   "rule": "远景压印用，近景以几何为主",
+   "mode": "局部",
+   "relief": 0.5,
+   "section": "经典"
+  },
+  {
+   "id": "scratch",
+   "name": "断续划痕",
+   "group": "痕迹与磨损",
+   "tags": [
+    "浅划",
+    "划伤",
+    "金属",
+    "塑料"
+   ],
+   "rule": "少数主划与断续浅线",
+   "mode": "面内",
+   "relief": -0.63,
+   "section": "经典"
+  },
+  {
+   "id": "arc",
+   "name": "旋转擦痕",
+   "group": "痕迹与磨损",
+   "tags": [
+    "旋转",
+    "旋钮",
+    "锁扣"
+   ],
+   "rule": "围绕真实轴心，限定转角",
+   "mode": "局部",
+   "relief": 0.5,
+   "section": "经典"
+  },
+  {
+   "id": "rub",
+   "name": "成束擦亮",
+   "group": "痕迹与磨损",
+   "tags": [
+    "手握",
+    "摩擦",
+    "抛光",
+    "磨亮"
+   ],
+   "rule": "摩擦轨迹内压低粗糙度",
+   "mode": "局部",
+   "relief": 0.5,
+   "section": "经典"
+  },
+  {
+   "id": "fray",
+   "name": "断边起毛",
+   "group": "痕迹与磨损",
+   "tags": [
+    "帆布",
+    "织带",
+    "绒毛",
+    "磨毛"
+   ],
+   "rule": "在真实缝边或暴露边界打断纤维",
+   "mode": "沿边",
+   "relief": 0.5,
+   "section": "经典"
+  },
+  {
+   "id": "chip",
+   "name": "掉漆破口",
+   "group": "痕迹与磨损",
+   "tags": [
+    "掉漆",
+    "剥落",
+    "涂层"
+   ],
+   "rule": "确认基材后再改变金属度",
+   "mode": "面内",
+   "relief": -0.78,
+   "section": "经典"
+  },
+  {
+   "id": "pit",
+   "name": "微点蚀",
+   "group": "痕迹与磨损",
+   "tags": [
+    "点蚀",
+    "金属",
+    "氧化"
+   ],
+   "rule": "凹坑成簇，保留完整金属区",
+   "mode": "面内",
+   "relief": -0.94,
+   "section": "经典"
+  },
+  {
+   "id": "crackle",
+   "name": "不规则龟裂",
+   "group": "痕迹与磨损",
+   "tags": [
+    "裂纹",
+    "釉面",
+    "皮革"
+   ],
+   "rule": "裂缝深度与材料厚度匹配",
+   "mode": "面内",
+   "relief": 0.5,
+   "section": "经典"
+  },
+  {
+   "id": "print",
+   "name": "褪色印刷",
+   "group": "痕迹与磨损",
+   "tags": [
+    "印刷",
+    "油漆",
+    "图案"
+   ],
+   "rule": "用实际图案作裁切，禁止自行添加标识",
+   "mode": "面内",
+   "relief": 0,
+   "section": "经典"
+  },
+  {
+   "id": "polish",
+   "name": "局部磨浅",
+   "group": "痕迹与磨损",
+   "tags": [
+    "褪色",
+    "磨浅",
+    "边缘"
+   ],
+   "rule": "软过渡留出主要磨浅区域",
+   "mode": "局部",
+   "relief": 0,
+   "section": "经典"
+  },
+  {
+   "id": "powder",
+   "name": "干尘团簇",
+   "group": "沉积与附着",
+   "tags": [
+    "粉尘",
+    "积灰",
+    "台阶",
+    "沉积"
+   ],
+   "rule": "受落向与可达性限制",
+   "mode": "面内",
+   "relief": 0.5,
+   "section": "经典"
+  },
+  {
+   "id": "shelf",
+   "name": "槽沿积灰",
+   "group": "沉积与附着",
+   "tags": [
+    "台阶",
+    "缝边",
+    "肩部",
+    "沟槽"
+   ],
+   "rule": "由朝向和遮挡决定位置",
+   "mode": "沿边",
+   "relief": 0.1,
+   "section": "经典"
+  },
+  {
+   "id": "streak",
+   "name": "流痕水线",
+   "group": "沉积与附着",
+   "tags": [
+    "水痕",
+    "雨水",
+    "锈水"
+   ],
+   "rule": "按重力方向和遮挡路径排布",
+   "mode": "面内",
+   "relief": 0.5,
+   "section": "经典"
+  },
+  {
+   "id": "tide",
+   "name": "干涸边缘",
+   "group": "沉积与附着",
+   "tags": [
+    "水迹",
+    "晕圈",
+    "干涸"
+   ],
+   "rule": "淡核心与局部浓集的边缘",
+   "mode": "局部",
+   "relief": 0.5,
+   "section": "经典"
+  },
+  {
+   "id": "wick",
+   "name": "毛细浸润",
+   "group": "沉积与附着",
+   "tags": [
+    "纤维",
+    "渗色",
+    "吸色",
+    "污渍"
+   ],
+   "rule": "沿纤维不均匀扩散，保持透底",
+   "mode": "局部",
+   "relief": 0.5,
+   "section": "经典"
+  },
+  {
+   "id": "splash",
+   "name": "飞溅斑点",
+   "group": "沉积与附着",
+   "tags": [
+    "飞溅",
+    "斑点",
+    "附着物"
+   ],
+   "rule": "需原画或用户支持，次斑随主斑衰减",
+   "mode": "局部",
+   "relief": 0.5,
+   "section": "经典"
+  },
+  {
+   "id": "oxide",
+   "name": "氧化斑群",
+   "group": "沉积与附着",
+   "tags": [
+    "锈蚀",
+    "氧化",
+    "铜锈",
+    "钢锈"
+   ],
+   "rule": "覆盖层与裸金属分开",
+   "mode": "面内",
+   "relief": 0.5,
+   "section": "经典"
+  },
+  {
+   "id": "smear",
+   "name": "擦拭残留",
+   "group": "沉积与附着",
+   "tags": [
+    "擦拭",
+    "油污",
+    "手印"
+   ],
+   "rule": "有方向的断续擦拭，留干净路径",
+   "mode": "面内",
+   "relief": 0.12,
+   "section": "经典"
+  },
+  {
+   "id": "finger",
+   "name": "局部指纹",
+   "group": "沉积与附着",
+   "tags": [
+    "手指",
+    "印痕",
+    "玻璃"
+   ],
+   "rule": "只在有接触依据且可分辨处",
+   "mode": "局部",
+   "relief": 0.08,
+   "section": "经典"
+  },
+  {
+   "id": "ink",
+   "name": "颜料笔触",
+   "group": "沉积与附着",
+   "tags": [
+    "彩绘",
+    "手绘",
+    "颜料",
+    "刷痕"
+   ],
+   "rule": "主笔迹与部分透底",
+   "mode": "局部",
+   "relief": 0.08,
+   "section": "经典"
+  },
+  {
+   "id": "stripe",
+   "name": "斜向警示带",
+   "group": "沉积与附着",
+   "tags": [
+    "警示条",
+    "条纹",
+    "贴花"
+   ],
+   "rule": "先确认方向数量，裁切到真实图形",
+   "mode": "面内",
+   "relief": 0.5,
+   "section": "经典"
+  },
+  {
+   "id": "fx-drops-1",
+   "name": "单滴毛边",
+   "group": "血渍 · 落滴",
+   "tags": [
+    "滴落",
+    "血滴",
+    "血渍",
+    "血迹",
+    "blood"
+   ],
+   "mode": "局部",
+   "relief": 0.44,
+   "rule": "主滴颜色最浓，边缘与卫星点保留材质透色",
+   "blood": true,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-drops-2",
+   "name": "多滴相接",
+   "group": "血渍 · 落滴",
+   "tags": [
+    "滴落",
+    "血滴",
+    "血渍",
+    "血迹",
+    "blood"
+   ],
+   "mode": "局部",
+   "relief": 0.44,
+   "rule": "主滴颜色最浓，边缘与卫星点保留材质透色",
+   "blood": true,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-drops-3",
+   "name": "斜落拖尾",
+   "group": "血渍 · 落滴",
+   "tags": [
+    "滴落",
+    "血滴",
+    "血渍",
+    "血迹",
+    "blood"
+   ],
+   "mode": "局部",
+   "relief": 0.44,
+   "rule": "主滴颜色最浓，边缘与卫星点保留材质透色",
+   "blood": true,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-drops-4",
+   "name": "干滴深环",
+   "group": "血渍 · 落滴",
+   "tags": [
+    "滴落",
+    "血滴",
+    "血渍",
+    "血迹",
+    "blood"
+   ],
+   "mode": "局部",
+   "relief": 0.44,
+   "rule": "主滴颜色最浓，边缘与卫星点保留材质透色",
+   "blood": true,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-flow-1",
+   "name": "单线凝滴",
+   "group": "血渍 · 流挂",
+   "tags": [
+    "流挂",
+    "重力",
+    "血渍",
+    "血迹",
+    "blood"
+   ],
+   "mode": "局部",
+   "relief": 0.49,
+   "rule": "按重力和毛细通道确定流向，末端局部堆积",
+   "blood": true,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-flow-2",
+   "name": "分汊流痕",
+   "group": "血渍 · 流挂",
+   "tags": [
+    "流挂",
+    "重力",
+    "血渍",
+    "血迹",
+    "blood"
+   ],
+   "mode": "局部",
+   "relief": 0.49,
+   "rule": "按重力和毛细通道确定流向，末端局部堆积",
+   "blood": true,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-flow-3",
+   "name": "多股不等长流挂",
+   "group": "血渍 · 流挂",
+   "tags": [
+    "流挂",
+    "重力",
+    "血渍",
+    "血迹",
+    "blood"
+   ],
+   "mode": "局部",
+   "relief": 0.49,
+   "rule": "按重力和毛细通道确定流向，末端局部堆积",
+   "blood": true,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-flow-4",
+   "name": "包边下渗",
+   "group": "血渍 · 流挂",
+   "tags": [
+    "流挂",
+    "重力",
+    "血渍",
+    "血迹",
+    "blood"
+   ],
+   "mode": "局部",
+   "relief": 0.49,
+   "rule": "按重力和毛细通道确定流向，末端局部堆积",
+   "blood": true,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-wipe-1",
+   "name": "横向擦开",
+   "group": "血渍 · 擦印",
+   "tags": [
+    "擦拭",
+    "迁色",
+    "血渍",
+    "血迹",
+    "blood"
+   ],
+   "mode": "局部",
+   "relief": 0.21,
+   "rule": "浓的一端与擦净路径分离，沿受力方向断续",
+   "blood": true,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-wipe-2",
+   "name": "弧形抹痕",
+   "group": "血渍 · 擦印",
+   "tags": [
+    "擦拭",
+    "迁色",
+    "血渍",
+    "血迹",
+    "blood"
+   ],
+   "mode": "局部",
+   "relief": 0.21,
+   "rule": "浓的一端与擦净路径分离，沿受力方向断续",
+   "blood": true,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-wipe-3",
+   "name": "指腹拖擦",
+   "group": "血渍 · 擦印",
+   "tags": [
+    "擦拭",
+    "迁色",
+    "血渍",
+    "血迹",
+    "blood"
+   ],
+   "mode": "局部",
+   "relief": 0.21,
+   "rule": "浓的一端与擦净路径分离，沿受力方向断续",
+   "blood": true,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-wipe-4",
+   "name": "折返擦拭",
+   "group": "血渍 · 擦印",
+   "tags": [
+    "擦拭",
+    "迁色",
+    "血渍",
+    "血迹",
+    "blood"
+   ],
+   "mode": "局部",
+   "relief": 0.21,
+   "rule": "浓的一端与擦净路径分离，沿受力方向断续",
+   "blood": true,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-soak-1",
+   "name": "织物浸润",
+   "group": "血渍 · 吸附",
+   "tags": [
+    "吸附",
+    "渗色",
+    "布面",
+    "血渍",
+    "血迹",
+    "blood"
+   ],
+   "mode": "局部",
+   "relief": 0.14,
+   "rule": "让底纹穿过渗入区，微法线只留给表面残留",
+   "blood": true,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-soak-2",
+   "name": "线迹洇色",
+   "group": "血渍 · 吸附",
+   "tags": [
+    "吸附",
+    "渗色",
+    "布面",
+    "血渍",
+    "血迹",
+    "blood"
+   ],
+   "mode": "局部",
+   "relief": 0.14,
+   "rule": "让底纹穿过渗入区，微法线只留给表面残留",
+   "blood": true,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-soak-3",
+   "name": "交织渗染",
+   "group": "血渍 · 吸附",
+   "tags": [
+    "吸附",
+    "渗色",
+    "布面",
+    "血渍",
+    "血迹",
+    "blood"
+   ],
+   "mode": "局部",
+   "relief": 0.14,
+   "rule": "让底纹穿过渗入区，微法线只留给表面残留",
+   "blood": true,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-soak-4",
+   "name": "折角吸色",
+   "group": "血渍 · 吸附",
+   "tags": [
+    "吸附",
+    "渗色",
+    "布面",
+    "血渍",
+    "血迹",
+    "blood"
+   ],
+   "mode": "局部",
+   "relief": 0.14,
+   "rule": "让底纹穿过渗入区，微法线只留给表面残留",
+   "blood": true,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-mist-1",
+   "name": "扇面细溅",
+   "group": "血渍 · 飞溅",
+   "tags": [
+    "飞溅",
+    "斑点",
+    "血渍",
+    "血迹",
+    "blood"
+   ],
+   "mode": "局部",
+   "relief": 0.34,
+   "rule": "区分落点大小和密度，主次有别",
+   "blood": true,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-mist-2",
+   "name": "甩落点链",
+   "group": "血渍 · 飞溅",
+   "tags": [
+    "飞溅",
+    "斑点",
+    "血渍",
+    "血迹",
+    "blood"
+   ],
+   "mode": "局部",
+   "relief": 0.34,
+   "rule": "区分落点大小和密度，主次有别",
+   "blood": true,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-mist-3",
+   "name": "局部雾点",
+   "group": "血渍 · 飞溅",
+   "tags": [
+    "飞溅",
+    "斑点",
+    "血渍",
+    "血迹",
+    "blood"
+   ],
+   "mode": "局部",
+   "relief": 0.34,
+   "rule": "区分落点大小和密度，主次有别",
+   "blood": true,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-mist-4",
+   "name": "侧向飞点",
+   "group": "血渍 · 飞溅",
+   "tags": [
+    "飞溅",
+    "斑点",
+    "血渍",
+    "血迹",
+    "blood"
+   ],
+   "mode": "局部",
+   "relief": 0.34,
+   "rule": "区分落点大小和密度，主次有别",
+   "blood": true,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-clot-1",
+   "name": "龟裂结痂",
+   "group": "血渍 · 干结",
+   "tags": [
+    "干涸",
+    "结痂",
+    "血渍",
+    "血迹",
+    "blood"
+   ],
+   "mode": "局部",
+   "relief": 0.82,
+   "rule": "干斑分深芯、浅渗、收缩边和零散残屑",
+   "blood": true,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-clot-2",
+   "name": "剥落残斑",
+   "group": "血渍 · 干结",
+   "tags": [
+    "干涸",
+    "结痂",
+    "血渍",
+    "血迹",
+    "blood"
+   ],
+   "mode": "局部",
+   "relief": 0.82,
+   "rule": "干斑分深芯、浅渗、收缩边和零散残屑",
+   "blood": true,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-clot-3",
+   "name": "多层干斑",
+   "group": "血渍 · 干结",
+   "tags": [
+    "干涸",
+    "结痂",
+    "血渍",
+    "血迹",
+    "blood"
+   ],
+   "mode": "局部",
+   "relief": 0.82,
+   "rule": "干斑分深芯、浅渗、收缩边和零散残屑",
+   "blood": true,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-clot-4",
+   "name": "磨去中心",
+   "group": "血渍 · 干结",
+   "tags": [
+    "干涸",
+    "结痂",
+    "血渍",
+    "血迹",
+    "blood"
+   ],
+   "mode": "局部",
+   "relief": 0.82,
+   "rule": "干斑分深芯、浅渗、收缩边和零散残屑",
+   "blood": true,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-oil-1",
+   "name": "油污擦痕",
+   "group": "油脂与水迹",
+   "tags": [
+    "油迹",
+    "机油"
+   ],
+   "mode": "局部",
+   "relief": 0.09,
+   "rule": "薄膜以粗糙度为主，顺接触位置控制",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-oil-2",
+   "name": "指尖油膜",
+   "group": "油脂与水迹",
+   "tags": [
+    "油迹",
+    "机油"
+   ],
+   "mode": "局部",
+   "relief": 0.09,
+   "rule": "薄膜以粗糙度为主，顺接触位置控制",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-oil-3",
+   "name": "润滑环",
+   "group": "油脂与水迹",
+   "tags": [
+    "油迹",
+    "机油"
+   ],
+   "mode": "局部",
+   "relief": 0.09,
+   "rule": "薄膜以粗糙度为主，顺接触位置控制",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-oil-4",
+   "name": "油污甩线",
+   "group": "油脂与水迹",
+   "tags": [
+    "油迹",
+    "机油"
+   ],
+   "mode": "局部",
+   "relief": 0.09,
+   "rule": "薄膜以粗糙度为主，顺接触位置控制",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-water-1",
+   "name": "杯底水圈",
+   "group": "油脂与水迹",
+   "tags": [
+    "水渍",
+    "潮湿",
+    "水垢"
+   ],
+   "mode": "局部",
+   "relief": 0.28,
+   "rule": "水垢与水膜应有不同的光泽",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-water-2",
+   "name": "错位双圈",
+   "group": "油脂与水迹",
+   "tags": [
+    "水渍",
+    "潮湿",
+    "水垢"
+   ],
+   "mode": "局部",
+   "relief": 0.28,
+   "rule": "水垢与水膜应有不同的光泽",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-water-3",
+   "name": "水垢边界",
+   "group": "油脂与水迹",
+   "tags": [
+    "水渍",
+    "潮湿",
+    "水垢"
+   ],
+   "mode": "局部",
+   "relief": 0.28,
+   "rule": "水垢与水膜应有不同的光泽",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-water-4",
+   "name": "连珠水滴",
+   "group": "油脂与水迹",
+   "tags": [
+    "水渍",
+    "潮湿",
+    "水垢"
+   ],
+   "mode": "局部",
+   "relief": 0.28,
+   "rule": "水垢与水膜应有不同的光泽",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-run-1",
+   "name": "雨淋竖痕",
+   "group": "油脂与水迹",
+   "tags": [
+    "雨水",
+    "水道",
+    "冲刷"
+   ],
+   "mode": "沿边",
+   "relief": 0.23,
+   "rule": "对齐重力方向，源头落在真正的开口",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-run-2",
+   "name": "缝口滴漏",
+   "group": "油脂与水迹",
+   "tags": [
+    "雨水",
+    "水道",
+    "冲刷"
+   ],
+   "mode": "沿边",
+   "relief": 0.23,
+   "rule": "对齐重力方向，源头落在真正的开口",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-run-3",
+   "name": "玻璃流道",
+   "group": "油脂与水迹",
+   "tags": [
+    "雨水",
+    "水道",
+    "冲刷"
+   ],
+   "mode": "沿边",
+   "relief": 0.23,
+   "rule": "对齐重力方向，源头落在真正的开口",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-run-4",
+   "name": "扇形冲刷",
+   "group": "油脂与水迹",
+   "tags": [
+    "雨水",
+    "水道",
+    "冲刷"
+   ],
+   "mode": "沿边",
+   "relief": 0.23,
+   "rule": "对齐重力方向，源头落在真正的开口",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-mud-1",
+   "name": "下沿泥斑",
+   "group": "沉积与侵蚀",
+   "tags": [
+    "泥浆",
+    "泥块"
+   ],
+   "mode": "局部",
+   "relief": 1,
+   "rule": "厚处需调整介质，边缘保留破碎感",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-mud-2",
+   "name": "溅泥团块",
+   "group": "沉积与侵蚀",
+   "tags": [
+    "泥浆",
+    "泥块"
+   ],
+   "mode": "局部",
+   "relief": 1,
+   "rule": "厚处需调整介质，边缘保留破碎感",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-mud-3",
+   "name": "嵌泥裂缝",
+   "group": "沉积与侵蚀",
+   "tags": [
+    "泥浆",
+    "泥块"
+   ],
+   "mode": "局部",
+   "relief": 1,
+   "rule": "厚处需调整介质，边缘保留破碎感",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-mud-4",
+   "name": "泥浆龟裂",
+   "group": "沉积与侵蚀",
+   "tags": [
+    "泥浆",
+    "泥块"
+   ],
+   "mode": "局部",
+   "relief": 1,
+   "rule": "厚处需调整介质，边缘保留破碎感",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-rust-1",
+   "name": "锈蚀簇",
+   "group": "沉积与侵蚀",
+   "tags": [
+    "锈蚀",
+    "氧化"
+   ],
+   "mode": "局部",
+   "relief": 0.82,
+   "rule": "从涂层破口和积水起始，保留完好的底层",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-rust-2",
+   "name": "钉头锈晕",
+   "group": "沉积与侵蚀",
+   "tags": [
+    "锈蚀",
+    "氧化"
+   ],
+   "mode": "局部",
+   "relief": 0.82,
+   "rule": "从涂层破口和积水起始，保留完好的底层",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-rust-3",
+   "name": "锈水拖线",
+   "group": "沉积与侵蚀",
+   "tags": [
+    "锈蚀",
+    "氧化"
+   ],
+   "mode": "局部",
+   "relief": 0.82,
+   "rule": "从涂层破口和积水起始，保留完好的底层",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-rust-4",
+   "name": "边缘锈皮",
+   "group": "沉积与侵蚀",
+   "tags": [
+    "锈蚀",
+    "氧化"
+   ],
+   "mode": "局部",
+   "relief": 0.82,
+   "rule": "从涂层破口和积水起始，保留完好的底层",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-salt-1",
+   "name": "盐析晶点",
+   "group": "沉积与侵蚀",
+   "tags": [
+    "泛白",
+    "盐析",
+    "风化"
+   ],
+   "mode": "局部",
+   "relief": 0.63,
+   "rule": "成因决定沉积边界，检查颗粒尺寸",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-salt-2",
+   "name": "多重潮线",
+   "group": "沉积与侵蚀",
+   "tags": [
+    "泛白",
+    "盐析",
+    "风化"
+   ],
+   "mode": "局部",
+   "relief": 0.63,
+   "rule": "成因决定沉积边界，检查颗粒尺寸",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-salt-3",
+   "name": "粉化浮边",
+   "group": "沉积与侵蚀",
+   "tags": [
+    "泛白",
+    "盐析",
+    "风化"
+   ],
+   "mode": "局部",
+   "relief": 0.63,
+   "rule": "成因决定沉积边界，检查颗粒尺寸",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-salt-4",
+   "name": "斑驳结霜",
+   "group": "沉积与侵蚀",
+   "tags": [
+    "泛白",
+    "盐析",
+    "风化"
+   ],
+   "mode": "局部",
+   "relief": 0.63,
+   "rule": "成因决定沉积边界，检查颗粒尺寸",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-dust-1",
+   "name": "斜向风积",
+   "group": "沉积与侵蚀",
+   "tags": [
+    "积灰",
+    "落尘"
+   ],
+   "mode": "沿边",
+   "relief": 0.13,
+   "rule": "与可达性和擦扫遮罩相交，密闭区不自动积尘",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-dust-2",
+   "name": "角落压尘",
+   "group": "沉积与侵蚀",
+   "tags": [
+    "积灰",
+    "落尘"
+   ],
+   "mode": "沿边",
+   "relief": 0.13,
+   "rule": "与可达性和擦扫遮罩相交，密闭区不自动积尘",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-dust-3",
+   "name": "掸扫残留",
+   "group": "沉积与侵蚀",
+   "tags": [
+    "积灰",
+    "落尘"
+   ],
+   "mode": "沿边",
+   "relief": 0.13,
+   "rule": "与可达性和擦扫遮罩相交，密闭区不自动积尘",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-dust-4",
+   "name": "凹槽粉尘",
+   "group": "沉积与侵蚀",
+   "tags": [
+    "积灰",
+    "落尘"
+   ],
+   "mode": "沿边",
+   "relief": 0.13,
+   "rule": "与可达性和擦扫遮罩相交，密闭区不自动积尘",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-burn-1",
+   "name": "烟熏羽流",
+   "group": "沉积与侵蚀",
+   "tags": [
+    "烧灼",
+    "烟熏"
+   ],
+   "mode": "局部",
+   "relief": 0.35,
+   "rule": "仅按原画热损伤范围加色，焦痕不能作阴影",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-burn-2",
+   "name": "炭化裂边",
+   "group": "沉积与侵蚀",
+   "tags": [
+    "烧灼",
+    "烟熏"
+   ],
+   "mode": "局部",
+   "relief": 0.35,
+   "rule": "仅按原画热损伤范围加色，焦痕不能作阴影",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-burn-3",
+   "name": "火星散点",
+   "group": "沉积与侵蚀",
+   "tags": [
+    "烧灼",
+    "烟熏"
+   ],
+   "mode": "局部",
+   "relief": 0.35,
+   "rule": "仅按原画热损伤范围加色，焦痕不能作阴影",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-burn-4",
+   "name": "灼环",
+   "group": "沉积与侵蚀",
+   "tags": [
+    "烧灼",
+    "烟熏"
+   ],
+   "mode": "局部",
+   "relief": 0.35,
+   "rule": "仅按原画热损伤范围加色，焦痕不能作阴影",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-scuff-1",
+   "name": "鞋跟弧擦",
+   "group": "使用痕迹",
+   "tags": [
+    "擦伤",
+    "摩擦"
+   ],
+   "mode": "局部",
+   "relief": -0.45,
+   "rule": "方向跟随运动轨迹，局部压亮或磨粗",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-scuff-2",
+   "name": "交叉擦花",
+   "group": "使用痕迹",
+   "tags": [
+    "擦伤",
+    "摩擦"
+   ],
+   "mode": "局部",
+   "relief": -0.45,
+   "rule": "方向跟随运动轨迹，局部压亮或磨粗",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-scuff-3",
+   "name": "宽窄擦带",
+   "group": "使用痕迹",
+   "tags": [
+    "擦伤",
+    "摩擦"
+   ],
+   "mode": "局部",
+   "relief": -0.45,
+   "rule": "方向跟随运动轨迹，局部压亮或磨粗",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-scuff-4",
+   "name": "折线擦痕",
+   "group": "使用痕迹",
+   "tags": [
+    "擦伤",
+    "摩擦"
+   ],
+   "mode": "局部",
+   "relief": -0.45,
+   "rule": "方向跟随运动轨迹，局部压亮或磨粗",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-score-1",
+   "name": "扇状刀痕",
+   "group": "使用痕迹",
+   "tags": [
+    "深划",
+    "刮痕",
+    "刻痕"
+   ],
+   "mode": "局部",
+   "relief": -0.84,
+   "rule": "沟芯与翻起边缘分开，控制最大深度",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-score-2",
+   "name": "并列细划",
+   "group": "使用痕迹",
+   "tags": [
+    "深划",
+    "刮痕",
+    "刻痕"
+   ],
+   "mode": "局部",
+   "relief": -0.84,
+   "rule": "沟芯与翻起边缘分开，控制最大深度",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-score-3",
+   "name": "碎裂划线",
+   "group": "使用痕迹",
+   "tags": [
+    "深划",
+    "刮痕",
+    "刻痕"
+   ],
+   "mode": "局部",
+   "relief": -0.84,
+   "rule": "沟芯与翻起边缘分开，控制最大深度",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-score-4",
+   "name": "单道深槽",
+   "group": "使用痕迹",
+   "tags": [
+    "深划",
+    "刮痕",
+    "刻痕"
+   ],
+   "mode": "局部",
+   "relief": -0.84,
+   "rule": "沟芯与翻起边缘分开，控制最大深度",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-wear-1",
+   "name": "包角掉色",
+   "group": "使用痕迹",
+   "tags": [
+    "磨边",
+    "掉漆"
+   ],
+   "mode": "沿边",
+   "relief": -0.38,
+   "rule": "对齐真实凸缘，再判断是否磨穿",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-wear-2",
+   "name": "斑点磕边",
+   "group": "使用痕迹",
+   "tags": [
+    "磨边",
+    "掉漆"
+   ],
+   "mode": "沿边",
+   "relief": -0.38,
+   "rule": "对齐真实凸缘，再判断是否磨穿",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-wear-3",
+   "name": "断续磨边",
+   "group": "使用痕迹",
+   "tags": [
+    "磨边",
+    "掉漆"
+   ],
+   "mode": "沿边",
+   "relief": -0.38,
+   "rule": "对齐真实凸缘，再判断是否磨穿",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-wear-4",
+   "name": "双唇擦亮",
+   "group": "使用痕迹",
+   "tags": [
+    "磨边",
+    "掉漆"
+   ],
+   "mode": "沿边",
+   "relief": -0.38,
+   "rule": "对齐真实凸缘，再判断是否磨穿",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-chip-1",
+   "name": "层片剥漆",
+   "group": "使用痕迹",
+   "tags": [
+    "剥落",
+    "漆膜",
+    "起泡"
+   ],
+   "mode": "局部",
+   "relief": -0.76,
+   "rule": "确认涂层和基底的材质后调整金属度",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-chip-2",
+   "name": "鳞状破损",
+   "group": "使用痕迹",
+   "tags": [
+    "剥落",
+    "漆膜",
+    "起泡"
+   ],
+   "mode": "局部",
+   "relief": -0.76,
+   "rule": "确认涂层和基底的材质后调整金属度",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-chip-3",
+   "name": "崩口碎块",
+   "group": "使用痕迹",
+   "tags": [
+    "剥落",
+    "漆膜",
+    "起泡"
+   ],
+   "mode": "局部",
+   "relief": -0.76,
+   "rule": "确认涂层和基底的材质后调整金属度",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-chip-4",
+   "name": "外圈起泡",
+   "group": "使用痕迹",
+   "tags": [
+    "剥落",
+    "漆膜",
+    "起泡"
+   ],
+   "mode": "局部",
+   "relief": -0.76,
+   "rule": "确认涂层和基底的材质后调整金属度",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-impact-1",
+   "name": "放射裂纹",
+   "group": "使用痕迹",
+   "tags": [
+    "磕碰",
+    "凹坑"
+   ],
+   "mode": "局部",
+   "relief": -1,
+   "rule": "中心压痕与向外衰减的碎裂分开表现",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-impact-2",
+   "name": "网裂中心",
+   "group": "使用痕迹",
+   "tags": [
+    "磕碰",
+    "凹坑"
+   ],
+   "mode": "局部",
+   "relief": -1,
+   "rule": "中心压痕与向外衰减的碎裂分开表现",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-impact-3",
+   "name": "星状磕痕",
+   "group": "使用痕迹",
+   "tags": [
+    "磕碰",
+    "凹坑"
+   ],
+   "mode": "局部",
+   "relief": -1,
+   "rule": "中心压痕与向外衰减的碎裂分开表现",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-impact-4",
+   "name": "凹坑碎屑",
+   "group": "使用痕迹",
+   "tags": [
+    "磕碰",
+    "凹坑"
+   ],
+   "mode": "局部",
+   "relief": -1,
+   "rule": "中心压痕与向外衰减的碎裂分开表现",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-fold-1",
+   "name": "牵拉扇褶",
+   "group": "软体压痕",
+   "tags": [
+    "褶皱",
+    "牵拉"
+   ],
+   "mode": "局部",
+   "relief": 0.83,
+   "rule": "沿受力布置次级压褶，轮廓由几何表达",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-fold-2",
+   "name": "束口褶线",
+   "group": "软体压痕",
+   "tags": [
+    "褶皱",
+    "牵拉"
+   ],
+   "mode": "局部",
+   "relief": 0.83,
+   "rule": "沿受力布置次级压褶，轮廓由几何表达",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-fold-3",
+   "name": "交叉压褶",
+   "group": "软体压痕",
+   "tags": [
+    "褶皱",
+    "牵拉"
+   ],
+   "mode": "局部",
+   "relief": 0.83,
+   "rule": "沿受力布置次级压褶，轮廓由几何表达",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-fold-4",
+   "name": "叠压波折",
+   "group": "软体压痕",
+   "tags": [
+    "褶皱",
+    "牵拉"
+   ],
+   "mode": "局部",
+   "relief": 0.83,
+   "rule": "沿受力布置次级压褶，轮廓由几何表达",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-ink-1",
+   "name": "缺墨滚涂",
+   "group": "涂绘与印记",
+   "tags": [
+    "笔触",
+    "油墨"
+   ],
+   "mode": "局部",
+   "relief": 0.17,
+   "rule": "按笔势显示底材，避开受保护标识",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-ink-2",
+   "name": "干刷飞白",
+   "group": "涂绘与印记",
+   "tags": [
+    "笔触",
+    "油墨"
+   ],
+   "mode": "局部",
+   "relief": 0.17,
+   "rule": "按笔势显示底材，避开受保护标识",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-ink-3",
+   "name": "尖锋收笔",
+   "group": "涂绘与印记",
+   "tags": [
+    "笔触",
+    "油墨"
+   ],
+   "mode": "局部",
+   "relief": 0.17,
+   "rule": "按笔势显示底材，避开受保护标识",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-ink-4",
+   "name": "交叉笔触",
+   "group": "涂绘与印记",
+   "tags": [
+    "笔触",
+    "油墨"
+   ],
+   "mode": "局部",
+   "relief": 0.17,
+   "rule": "按笔势显示底材，避开受保护标识",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-paint-1",
+   "name": "厚涂堆脊",
+   "group": "涂绘与印记",
+   "tags": [
+    "涂装",
+    "喷涂"
+   ],
+   "mode": "沿边",
+   "relief": 0.56,
+   "rule": "按遮蔽边界与涂层厚度处理",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-paint-2",
+   "name": "喷涂溢边",
+   "group": "涂绘与印记",
+   "tags": [
+    "涂装",
+    "喷涂"
+   ],
+   "mode": "沿边",
+   "relief": 0.56,
+   "rule": "按遮蔽边界与涂层厚度处理",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-paint-3",
+   "name": "漆层流坠",
+   "group": "涂绘与印记",
+   "tags": [
+    "涂装",
+    "喷涂"
+   ],
+   "mode": "沿边",
+   "relief": 0.56,
+   "rule": "按遮蔽边界与涂层厚度处理",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-paint-4",
+   "name": "遮蔽撕边",
+   "group": "涂绘与印记",
+   "tags": [
+    "涂装",
+    "喷涂"
+   ],
+   "mode": "沿边",
+   "relief": 0.56,
+   "rule": "按遮蔽边界与涂层厚度处理",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-print-1",
+   "name": "双色网点",
+   "group": "涂绘与印记",
+   "tags": [
+    "网点",
+    "褪色"
+   ],
+   "mode": "面内",
+   "relief": 0.12,
+   "rule": "限制在已有印刷区，近看再分辨网点",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-print-2",
+   "name": "线状网屏",
+   "group": "涂绘与印记",
+   "tags": [
+    "网点",
+    "褪色"
+   ],
+   "mode": "面内",
+   "relief": 0.12,
+   "rule": "限制在已有印刷区，近看再分辨网点",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-print-3",
+   "name": "错版半调",
+   "group": "涂绘与印记",
+   "tags": [
+    "网点",
+    "褪色"
+   ],
+   "mode": "面内",
+   "relief": 0.12,
+   "rule": "限制在已有印刷区，近看再分辨网点",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-print-4",
+   "name": "碎边印泥",
+   "group": "涂绘与印记",
+   "tags": [
+    "网点",
+    "褪色"
+   ],
+   "mode": "面内",
+   "relief": 0.12,
+   "rule": "限制在已有印刷区，近看再分辨网点",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-glue-1",
+   "name": "方贴胶痕",
+   "group": "涂绘与印记",
+   "tags": [
+    "残胶",
+    "胶带"
+   ],
+   "mode": "局部",
+   "relief": 0.32,
+   "rule": "先确定贴附范围，底色保留局部残胶",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-glue-2",
+   "name": "圆签残胶",
+   "group": "涂绘与印记",
+   "tags": [
+    "残胶",
+    "胶带"
+   ],
+   "mode": "局部",
+   "relief": 0.32,
+   "rule": "先确定贴附范围，底色保留局部残胶",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-glue-3",
+   "name": "封条撕痕",
+   "group": "涂绘与印记",
+   "tags": [
+    "残胶",
+    "胶带"
+   ],
+   "mode": "局部",
+   "relief": 0.32,
+   "rule": "先确定贴附范围，底色保留局部残胶",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-glue-4",
+   "name": "胶珠挤出",
+   "group": "涂绘与印记",
+   "tags": [
+    "残胶",
+    "胶带"
+   ],
+   "mode": "局部",
+   "relief": 0.32,
+   "rule": "先确定贴附范围，底色保留局部残胶",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-sand-1",
+   "name": "碎砂散布",
+   "group": "颗粒与残留",
+   "tags": [
+    "尘沙",
+    "颗粒"
+   ],
+   "mode": "局部",
+   "relief": 0.63,
+   "rule": "用接触路径区分散落与压实",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-sand-2",
+   "name": "冲积细沙",
+   "group": "颗粒与残留",
+   "tags": [
+    "尘沙",
+    "颗粒"
+   ],
+   "mode": "局部",
+   "relief": 0.63,
+   "rule": "用接触路径区分散落与压实",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-sand-3",
+   "name": "足迹压砂",
+   "group": "颗粒与残留",
+   "tags": [
+    "尘沙",
+    "颗粒"
+   ],
+   "mode": "局部",
+   "relief": 0.63,
+   "rule": "用接触路径区分散落与压实",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-sand-4",
+   "name": "扫帚细路",
+   "group": "颗粒与残留",
+   "tags": [
+    "尘沙",
+    "颗粒"
+   ],
+   "mode": "局部",
+   "relief": 0.63,
+   "rule": "用接触路径区分散落与压实",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-flake-1",
+   "name": "粉屑团块",
+   "group": "颗粒与残留",
+   "tags": [
+    "残屑",
+    "碎片"
+   ],
+   "mode": "面内",
+   "relief": 0.78,
+   "rule": "零散成组，保留大片空白",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-flake-2",
+   "name": "金属碎屑",
+   "group": "颗粒与残留",
+   "tags": [
+    "残屑",
+    "碎片"
+   ],
+   "mode": "面内",
+   "relief": 0.78,
+   "rule": "零散成组，保留大片空白",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-flake-3",
+   "name": "碎箔散点",
+   "group": "颗粒与残留",
+   "tags": [
+    "残屑",
+    "碎片"
+   ],
+   "mode": "面内",
+   "relief": 0.78,
+   "rule": "零散成组，保留大片空白",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-flake-4",
+   "name": "毛絮缠结",
+   "group": "颗粒与残留",
+   "tags": [
+    "残屑",
+    "碎片"
+   ],
+   "mode": "面内",
+   "relief": 0.78,
+   "rule": "零散成组，保留大片空白",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-moss-1",
+   "name": "苔斑绒边",
+   "group": "颗粒与残留",
+   "tags": [
+    "霉菌",
+    "苔藓"
+   ],
+   "mode": "局部",
+   "relief": 0.84,
+   "rule": "依据水分与材质判断位置，保持物体原有轮廓",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-moss-2",
+   "name": "裂缝青苔",
+   "group": "颗粒与残留",
+   "tags": [
+    "霉菌",
+    "苔藓"
+   ],
+   "mode": "局部",
+   "relief": 0.84,
+   "rule": "依据水分与材质判断位置，保持物体原有轮廓",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-moss-3",
+   "name": "岩面地衣",
+   "group": "颗粒与残留",
+   "tags": [
+    "霉菌",
+    "苔藓"
+   ],
+   "mode": "局部",
+   "relief": 0.84,
+   "rule": "依据水分与材质判断位置，保持物体原有轮廓",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-moss-4",
+   "name": "沿边霉菌",
+   "group": "颗粒与残留",
+   "tags": [
+    "霉菌",
+    "苔藓"
+   ],
+   "mode": "局部",
+   "relief": 0.84,
+   "rule": "依据水分与材质判断位置，保持物体原有轮廓",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-press-1",
+   "name": "扣件挤压",
+   "group": "软体压痕",
+   "tags": [
+    "压陷",
+    "勒痕"
+   ],
+   "mode": "沿边",
+   "relief": -0.74,
+   "rule": "由真实接触范围限定，不复制 AO 灰度",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-press-2",
+   "name": "弹带勒痕",
+   "group": "软体压痕",
+   "tags": [
+    "压陷",
+    "勒痕"
+   ],
+   "mode": "沿边",
+   "relief": -0.74,
+   "rule": "由真实接触范围限定，不复制 AO 灰度",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-press-3",
+   "name": "缝孔压陷",
+   "group": "软体压痕",
+   "tags": [
+    "压陷",
+    "勒痕"
+   ],
+   "mode": "沿边",
+   "relief": -0.74,
+   "rule": "由真实接触范围限定，不复制 AO 灰度",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fx-press-4",
+   "name": "环形压痕",
+   "group": "软体压痕",
+   "tags": [
+    "压陷",
+    "勒痕"
+   ],
+   "mode": "沿边",
+   "relief": -0.74,
+   "rule": "由真实接触范围限定，不复制 AO 灰度",
+   "blood": false,
+   "section": "痕迹"
+  },
+  {
+   "id": "fib-oxford",
+   "name": "牛津方平纹",
+   "group": "机织组织",
+   "mode": "面内",
+   "tags": [
+    "衬衣",
+    "双股",
+    "经纬"
+   ],
+   "rule": "每两根合股，交点保留细缝。",
+   "relief": 0.42,
+   "section": "织物"
+  },
+  {
+   "id": "fib-rep",
+   "name": "横棱府绸",
+   "group": "机织组织",
+   "mode": "面内",
+   "tags": [
+    "棉织",
+    "横向罗纹",
+    "细经粗纬"
+   ],
+   "rule": "顺布边排细经纱，横棱按纬向校准。",
+   "relief": 0.42,
+   "section": "织物"
+  },
+  {
+   "id": "fib-satin",
+   "name": "五枚经缎",
+   "group": "机织组织",
+   "mode": "面内",
+   "tags": [
+    "缎面",
+    "浮长",
+    "丝绸"
+   ],
+   "rule": "浮线沿经向延伸，降低法线强度。",
+   "relief": 0.42,
+   "section": "织物"
+  },
+  {
+   "id": "fib-broken",
+   "name": "破斜纹",
+   "group": "机织组织",
+   "mode": "面内",
+   "tags": [
+    "牛仔",
+    "错位斜纹",
+    "粗纺"
+   ],
+   "rule": "斜纹每四列断开，沿裁片统一错位方向。",
+   "relief": 0.42,
+   "section": "织物"
+  },
+  {
+   "id": "fib-point",
+   "name": "菱形斜纹",
+   "group": "机织组织",
+   "mode": "面内",
+   "tags": [
+    "菱格",
+    "提花",
+    "织锦"
+   ],
+   "rule": "让斜线在菱角回折，四角保持相同相位。",
+   "relief": 0.42,
+   "section": "织物"
+  },
+  {
+   "id": "fib-leno",
+   "name": "绞纱纱罗",
+   "group": "机织组织",
+   "mode": "面内",
+   "tags": [
+    "纱窗",
+    "透孔",
+    "纱巾"
+   ],
+   "rule": "绞经绕过纬纱，透明度另按孔隙制作。",
+   "relief": 0.5,
+   "section": "织物"
+  },
+  {
+   "id": "fib-pique",
+   "name": "珠地网眼",
+   "group": "机织组织",
+   "mode": "面内",
+   "tags": [
+    "运动衫",
+    "凸粒",
+    "网眼布"
+   ],
+   "rule": "小孔按行交错，小于一个纹素时减弱孔边。",
+   "relief": 0.55,
+   "section": "织物"
+  },
+  {
+   "id": "fib-waffle",
+   "name": "蜂巢华夫格",
+   "group": "机织组织",
+   "mode": "面内",
+   "tags": [
+    "浴巾",
+    "凹格",
+    "蜂巢织物"
+   ],
+   "rule": "保留方格凹心，外框沿布边走向排列。",
+   "relief": 0.68,
+   "section": "织物"
+  },
+  {
+   "id": "fib-seersucker",
+   "name": "泡泡纱条",
+   "group": "机织组织",
+   "mode": "面内",
+   "tags": [
+    "皱布",
+    "夏装",
+    "褶泡"
+   ],
+   "rule": "平条与起皱条交替，皱幅随经纱张力变化。",
+   "relief": 0.74,
+   "section": "织物"
+  },
+  {
+   "id": "fib-ripstop",
+   "name": "防撕裂加筋格",
+   "group": "机织组织",
+   "mode": "面内",
+   "tags": [
+    "帐篷",
+    "尼龙",
+    "加固线"
+   ],
+   "rule": "粗筋成对铺设，格内底纱减弱。",
+   "relief": 0.34,
+   "section": "织物"
+  },
+  {
+   "id": "fib-jersey",
+   "name": "平针正面",
+   "group": "针织线圈",
+   "mode": "面内",
+   "tags": [
+    "针织衫",
+    "线圈",
+    "正针"
+   ],
+   "rule": "针脚尖端同向，按成衣下摆校准。",
+   "relief": 0.66,
+   "section": "织物"
+  },
+  {
+   "id": "fib-purl",
+   "name": "反针横结",
+   "group": "针织线圈",
+   "mode": "面内",
+   "tags": [
+    "毛线",
+    "反面",
+    "珠针"
+   ],
+   "rule": "横向弧结相扣，避免当作独立珠粒。",
+   "relief": 0.66,
+   "section": "织物"
+  },
+  {
+   "id": "fib-rib",
+   "name": "双罗纹袖口",
+   "group": "针织线圈",
+   "mode": "面内",
+   "tags": [
+    "领口",
+    "弹力",
+    "罗纹"
+   ],
+   "rule": "两列正针形成凸棱，伸缩方向横跨棱线。",
+   "relief": 0.7,
+   "section": "织物"
+  },
+  {
+   "id": "fib-moss",
+   "name": "桂花针",
+   "group": "针织线圈",
+   "mode": "面内",
+   "tags": [
+    "米粒针",
+    "正反交替",
+    "毛衣"
+   ],
+   "rule": "正反针错开一列，保留颗粒间小凹口。",
+   "relief": 0.8,
+   "section": "织物"
+  },
+  {
+   "id": "fib-cable-knit",
+   "name": "交叉麻花针",
+   "group": "针织线圈",
+   "mode": "面内",
+   "tags": [
+    "绞花",
+    "毛衣",
+    "粗针"
+   ],
+   "rule": "交叉处按上下股遮挡，外侧留反针底。",
+   "relief": 1,
+   "section": "织物"
+  },
+  {
+   "id": "fib-netknit",
+   "name": "漏针花孔",
+   "group": "针织线圈",
+   "mode": "面内",
+   "tags": [
+    "镂空",
+    "针织披肩",
+    "网针"
+   ],
+   "rule": "用左右并针围住叶片形花孔。",
+   "relief": 0.7,
+   "section": "织物"
+  },
+  {
+   "id": "fib-brioche",
+   "name": "元宝针",
+   "group": "针织线圈",
+   "mode": "面内",
+   "tags": [
+    "双面针",
+    "厚针围巾",
+    "蓬松"
+   ],
+   "rule": "拉长的针圈内保留细股，列间错半针。",
+   "relief": 0.88,
+   "section": "织物"
+  },
+  {
+   "id": "fib-crochet",
+   "name": "钩针扇贝花",
+   "group": "针织线圈",
+   "mode": "面内",
+   "tags": [
+    "钩花",
+    "罩衫",
+    "花簇"
+   ],
+   "rule": "扇根收束，扇弧与上一行花簇相接。",
+   "relief": 0.78,
+   "section": "织物"
+  },
+  {
+   "id": "fib-bobble",
+   "name": "爆米花针",
+   "group": "针织线圈",
+   "mode": "面内",
+   "tags": [
+    "立体球",
+    "毛线球",
+    "绒结"
+   ],
+   "rule": "球结错行分布，球面保留并股纹。",
+   "relief": 1.1,
+   "section": "织物"
+  },
+  {
+   "id": "fib-chevron-knit",
+   "name": "波浪镂空针",
+   "group": "针织线圈",
+   "mode": "面内",
+   "tags": [
+    "波形下摆",
+    "花边针",
+    "织片"
+   ],
+   "rule": "波峰加针，在波谷集中减针。",
+   "relief": 0.73,
+   "section": "织物"
+  },
+  {
+   "id": "fib-terry",
+   "name": "毛巾卷圈",
+   "group": "绒面与散纤",
+   "mode": "面内",
+   "tags": [
+    "毛圈布",
+    "浴巾",
+    "绒圈"
+   ],
+   "rule": "线圈随绒向略偏斜，圈心留空。",
+   "relief": 0.68,
+   "section": "织物"
+  },
+  {
+   "id": "fib-corduroy",
+   "name": "灯芯绒沟",
+   "group": "绒面与散纤",
+   "mode": "面内",
+   "tags": [
+    "条绒",
+    "植绒",
+    "裤料"
+   ],
+   "rule": "绒条连续，沟底短毛密度低。",
+   "relief": 0.78,
+   "section": "织物"
+  },
+  {
+   "id": "fib-felt",
+   "name": "毡化纤维",
+   "group": "绒面与散纤",
+   "mode": "面内",
+   "tags": [
+    "羊毛毡",
+    "毡帽",
+    "压绒"
+   ],
+   "rule": "多方向纤维交错，避免形成规则经纬。",
+   "relief": 0.27,
+   "section": "织物"
+  },
+  {
+   "id": "fib-boucle",
+   "name": "圈圈纱结",
+   "group": "绒面与散纤",
+   "mode": "面内",
+   "tags": [
+    "泰迪绒",
+    "花式纱",
+    "外套"
+   ],
+   "rule": "不规则绒团以卷曲细股相连。",
+   "relief": 0.62,
+   "section": "织物"
+  },
+  {
+   "id": "fib-flock",
+   "name": "短绒倒伏斑",
+   "group": "绒面与散纤",
+   "mode": "面内",
+   "tags": [
+    "植绒",
+    "沙发",
+    "倒毛"
+   ],
+   "rule": "顺手扫过的方向分组改变粗糙度。",
+   "relief": 0.25,
+   "section": "织物"
+  },
+  {
+   "id": "fib-shetland",
+   "name": "长毛束尖",
+   "group": "绒面与散纤",
+   "mode": "面内",
+   "tags": [
+    "长绒",
+    "仿毛皮",
+    "毛束"
+   ],
+   "rule": "沿重力方向梳毛，束尖收细。",
+   "relief": 0.64,
+   "section": "织物"
+  },
+  {
+   "id": "fib-tweed",
+   "name": "粗花呢彩结",
+   "group": "绒面与散纤",
+   "mode": "面内",
+   "tags": [
+    "呢料",
+    "粗纺",
+    "彩点"
+   ],
+   "rule": "彩纱短节叠在混纺底上，结点稀疏。",
+   "relief": 0.34,
+   "section": "织物"
+  },
+  {
+   "id": "fib-wisp",
+   "name": "拉丝绒梢",
+   "group": "绒面与散纤",
+   "mode": "面内",
+   "tags": [
+    "刷毛",
+    "毛毯",
+    "毛羽"
+   ],
+   "rule": "弯曲毛束保留长短变化，避免画死高光。",
+   "relief": 0.36,
+   "section": "织物"
+  },
+  {
+   "id": "fib-tuft",
+   "name": "簇绒割圈",
+   "group": "绒面与散纤",
+   "mode": "面内",
+   "tags": [
+    "地毯",
+    "地垫",
+    "割绒"
+   ],
+   "rule": "束根排成行，顶部向外散开。",
+   "relief": 0.74,
+   "section": "织物"
+  },
+  {
+   "id": "fib-pilling",
+   "name": "起球绒粒",
+   "group": "绒面与散纤",
+   "mode": "面内",
+   "tags": [
+    "毛球",
+    "摩擦起球",
+    "滚毛"
+   ],
+   "rule": "只在接触摩擦区叠加，保留大小不同的毛球。",
+   "relief": 0.58,
+   "section": "织物"
+  },
+  {
+   "id": "fib-gator",
+   "name": "鳄腹方鳞",
+   "group": "皮革压纹",
+   "mode": "面内",
+   "tags": [
+    "鳄鱼皮",
+    "箱包",
+    "压花"
+   ],
+   "rule": "腹鳞宽扁，鳞列在弯折区收窄。",
+   "relief": 0.73,
+   "section": "织物"
+  },
+  {
+   "id": "fib-python",
+   "name": "蟒皮覆鳞",
+   "group": "皮革压纹",
+   "mode": "面内",
+   "tags": [
+    "蛇纹",
+    "鳞片",
+    "蛇皮"
+   ],
+   "rule": "鳞尖沿皮张纵向，鳞根相互遮叠。",
+   "relief": 0.64,
+   "section": "织物"
+  },
+  {
+   "id": "fib-quill",
+   "name": "鸵鸟毛孔",
+   "group": "皮革压纹",
+   "mode": "面内",
+   "tags": [
+    "毛根凸点",
+    "鸵鸟皮",
+    "皮包"
+   ],
+   "rule": "保留毛根突起与偏心小孔。",
+   "relief": 0.65,
+   "section": "织物"
+  },
+  {
+   "id": "fib-ray",
+   "name": "珍珠鱼皮",
+   "group": "皮革压纹",
+   "mode": "面内",
+   "tags": [
+    "魟鱼皮",
+    "珠粒皮",
+    "鲨革"
+   ],
+   "rule": "中脊附近的珠粒较大，两侧收细。",
+   "relief": 0.62,
+   "section": "织物"
+  },
+  {
+   "id": "fib-saffiano",
+   "name": "十字压花革",
+   "group": "皮革压纹",
+   "mode": "面内",
+   "tags": [
+    "交叉纹",
+    "包袋",
+    "压印"
+   ],
+   "rule": "两组斜压线相交，交叉点轻微错开。",
+   "relief": 0.37,
+   "section": "织物"
+  },
+  {
+   "id": "fib-epi",
+   "name": "水波压纹革",
+   "group": "皮革压纹",
+   "mode": "面内",
+   "tags": [
+    "波纹皮",
+    "箱包",
+    "压纹"
+   ],
+   "rule": "长波水平连续，短压线在波谷断开。",
+   "relief": 0.42,
+   "section": "织物"
+  },
+  {
+   "id": "fib-nappa",
+   "name": "细褶软羊皮",
+   "group": "皮革压纹",
+   "mode": "面内",
+   "tags": [
+    "纳帕革",
+    "软革",
+    "皱褶"
+   ],
+   "rule": "仅保留浅细褶，减少大面积深沟。",
+   "relief": -0.32,
+   "section": "织物"
+  },
+  {
+   "id": "fib-crease",
+   "name": "折弯皮褶",
+   "group": "皮革压纹",
+   "mode": "面内",
+   "tags": [
+    "鞋面",
+    "褶线",
+    "反复弯折"
+   ],
+   "rule": "褶弧横跨鞋面弯折区，两端淡出。",
+   "relief": -0.47,
+   "section": "织物"
+  },
+  {
+   "id": "fib-brogue",
+   "name": "燕尾雕孔",
+   "group": "皮革压纹",
+   "mode": "面内",
+   "tags": [
+    "布洛克",
+    "皮鞋",
+    "鞋面孔"
+   ],
+   "rule": "成对小孔夹在主孔之间，沿拼接走向铺排。",
+   "relief": -0.85,
+   "section": "织物"
+  },
+  {
+   "id": "fib-tooling",
+   "name": "花瓣压皮",
+   "group": "皮革压纹",
+   "mode": "面内",
+   "tags": [
+    "皮雕",
+    "压花",
+    "皮具"
+   ],
+   "rule": "花瓣轮廓压入皮面，花心单独收口。",
+   "relief": -0.69,
+   "section": "织物"
+  },
+  {
+   "id": "fib-chester",
+   "name": "菱格拉扣",
+   "group": "绗缝软包",
+   "mode": "面内",
+   "tags": [
+    "沙发",
+    "拉点",
+    "菱形软包"
+   ],
+   "rule": "扣点处褶线收拢，格心保持饱满。",
+   "relief": -0.94,
+   "section": "织物"
+  },
+  {
+   "id": "fib-puff",
+   "name": "方格棉包",
+   "group": "绗缝软包",
+   "mode": "面内",
+   "tags": [
+    "棉被",
+    "棉服",
+    "鼓包"
+   ],
+   "rule": "四周收紧，中间填充量最高。",
+   "relief": 1.07,
+   "section": "织物"
+  },
+  {
+   "id": "fib-channel",
+   "name": "羽绒分仓",
+   "group": "绗缝软包",
+   "mode": "面内",
+   "tags": [
+    "羽绒服",
+    "横向绗线",
+    "充绒"
+   ],
+   "rule": "分仓沿横向走线，两侧留浅皱。",
+   "relief": 0.93,
+   "section": "织物"
+  },
+  {
+   "id": "fib-hex-quilt",
+   "name": "六角绗缝",
+   "group": "绗缝软包",
+   "mode": "面内",
+   "tags": [
+    "蜂窝",
+    "内衬",
+    "绗线"
+   ],
+   "rule": "相邻六边共用一条缝线。",
+   "relief": -0.65,
+   "section": "织物"
+  },
+  {
+   "id": "fib-onion",
+   "name": "葫芦绗线",
+   "group": "绗缝软包",
+   "mode": "面内",
+   "tags": [
+    "军装",
+    "内胆",
+    "曲线绗缝"
+   ],
+   "rule": "连续弧线在细腰处接近。",
+   "relief": -0.7,
+   "section": "织物"
+  },
+  {
+   "id": "fib-shell",
+   "name": "扇弧绗线",
+   "group": "绗缝软包",
+   "mode": "面内",
+   "tags": [
+    "鱼鳞绗缝",
+    "羽绒被",
+    "贝壳"
+   ],
+   "rule": "半圆弧顶错开半个仓宽。",
+   "relief": -0.77,
+   "section": "织物"
+  },
+  {
+   "id": "fib-pinch",
+   "name": "捏褶拉花",
+   "group": "绗缝软包",
+   "mode": "面内",
+   "tags": [
+    "枕套",
+    "抽点",
+    "玫瑰褶"
+   ],
+   "rule": "褶线围绕拉点轻微旋拧。",
+   "relief": -0.88,
+   "section": "织物"
+  },
+  {
+   "id": "fib-log-quilt",
+   "name": "回框拼布",
+   "group": "绗缝软包",
+   "mode": "面内",
+   "tags": [
+    "拼布",
+    "回字形",
+    "木屋格"
+   ],
+   "rule": "方框按拼条宽度递进，缝角对齐。",
+   "relief": -0.5,
+   "section": "织物"
+  },
+  {
+   "id": "fib-wedding",
+   "name": "连环绗圈",
+   "group": "绗缝软包",
+   "mode": "面内",
+   "tags": [
+    "拼被",
+    "连环图案",
+    "双环"
+   ],
+   "rule": "弧段相交位置保持单层压线。",
+   "relief": -0.62,
+   "section": "织物"
+  },
+  {
+   "id": "fib-smock",
+   "name": "抽褶蜂巢",
+   "group": "绗缝软包",
+   "mode": "面内",
+   "tags": [
+    "童装",
+    "手工抽褶",
+    "胸褶"
+   ],
+   "rule": "上下两行束点交替，褶量在中间释放。",
+   "relief": 0.97,
+   "section": "织物"
+  },
+  {
+   "id": "fib-saddle",
+   "name": "斜马鞍针",
+   "group": "手缝与锁边",
+   "mode": "沿边",
+   "tags": [
+    "皮件",
+    "斜缝",
+    "双针"
+   ],
+   "rule": "针孔顺斜线两端落针。",
+   "relief": 0.73,
+   "section": "织物"
+  },
+  {
+   "id": "fib-cross",
+   "name": "十字缝",
+   "group": "手缝与锁边",
+   "mode": "沿边",
+   "tags": [
+    "棒球",
+    "皮革",
+    "交叉针"
+   ],
+   "rule": "两条线交叠处保留上下层次。",
+   "relief": 0.73,
+   "section": "织物"
+  },
+  {
+   "id": "fib-zig",
+   "name": "曲折缝",
+   "group": "手缝与锁边",
+   "mode": "沿边",
+   "tags": [
+    "锯齿线",
+    "弹力缝",
+    "之字针"
+   ],
+   "rule": "两边针孔交替，拉伸方向沿线。",
+   "relief": 0.73,
+   "section": "织物"
+  },
+  {
+   "id": "fib-blanket",
+   "name": "毯边锁针",
+   "group": "手缝与锁边",
+   "mode": "沿边",
+   "tags": [
+    "包边",
+    "毛毯",
+    "毯子针"
+   ],
+   "rule": "横线贴边，针脚向布内延伸。",
+   "relief": 0.73,
+   "section": "织物"
+  },
+  {
+   "id": "fib-chain",
+   "name": "链式绣线",
+   "group": "手缝与锁边",
+   "mode": "沿边",
+   "tags": [
+    "锁链针",
+    "辫子绣",
+    "环针"
+   ],
+   "rule": "针圈前端套住下一圈根部。",
+   "relief": 0.73,
+   "section": "织物"
+  },
+  {
+   "id": "fib-feather",
+   "name": "羽毛缝",
+   "group": "手缝与锁边",
+   "mode": "沿边",
+   "tags": [
+    "枝叶绣",
+    "羽毛针",
+    "叶形"
+   ],
+   "rule": "左右斜针交替汇入中线。",
+   "relief": 0.73,
+   "section": "织物"
+  },
+  {
+   "id": "fib-flatlock",
+   "name": "绷缝包线",
+   "group": "手缝与锁边",
+   "mode": "沿边",
+   "tags": [
+    "运动服",
+    "四针",
+    "平锁"
+   ],
+   "rule": "直线限制两侧，底线跨接。",
+   "relief": 0.73,
+   "section": "织物"
+  },
+  {
+   "id": "fib-fly",
+   "name": "飞鸟针",
+   "group": "手缝与锁边",
+   "mode": "沿边",
+   "tags": [
+    "缀花",
+    "飞针",
+    "Y形"
+   ],
+   "rule": "叉针下方留一截固定线。",
+   "relief": 0.73,
+   "section": "织物"
+  },
+  {
+   "id": "fib-knot",
+   "name": "法式结粒",
+   "group": "手缝与锁边",
+   "mode": "沿边",
+   "tags": [
+    "小结",
+    "粒绣",
+    "结粒针"
+   ],
+   "rule": "结粒沿线分开，中心保留旋入点。",
+   "relief": 0.73,
+   "section": "织物"
+  },
+  {
+   "id": "fib-couch",
+   "name": "盘金钉线",
+   "group": "手缝与锁边",
+   "mode": "沿边",
+   "tags": [
+    "绳绣",
+    "钉线绣",
+    "盘绣"
+   ],
+   "rule": "短线横压绳股，按弯曲处加密。",
+   "relief": 0.73,
+   "section": "织物"
+  },
+  {
+   "id": "fib-hawser",
+   "name": "三股捻绳",
+   "group": "绳结与编带",
+   "mode": "沿边",
+   "tags": [
+    "麻绳",
+    "缆绳",
+    "搓绳"
+   ],
+   "rule": "沿绳轴排捻向，外轮廓随绳股起伏。",
+   "relief": 0.73,
+   "section": "织物"
+  },
+  {
+   "id": "fib-braid3",
+   "name": "三股发辫",
+   "group": "绳结与编带",
+   "mode": "沿边",
+   "tags": [
+    "辫绳",
+    "发束",
+    "麻花辫"
+   ],
+   "rule": "左右两股交替压过中间股。",
+   "relief": 0.73,
+   "section": "织物"
+  },
+  {
+   "id": "fib-square-knot",
+   "name": "平结串",
+   "group": "绳结与编带",
+   "mode": "沿边",
+   "tags": [
+    "编绳",
+    "手环",
+    "平结"
+   ],
+   "rule": "外环包住中心双股，连接处留缝。",
+   "relief": 0.73,
+   "section": "织物"
+  },
+  {
+   "id": "fib-snake-knot",
+   "name": "蛇结",
+   "group": "绳结与编带",
+   "mode": "沿边",
+   "tags": [
+    "挂绳",
+    "结绳",
+    "蛇腹"
+   ],
+   "rule": "横向结头错位压住外圈。",
+   "relief": 0.73,
+   "section": "织物"
+  },
+  {
+   "id": "fib-fishtail",
+   "name": "鱼尾编",
+   "group": "绳结与编带",
+   "mode": "沿边",
+   "tags": [
+    "扁绳",
+    "鱼骨编",
+    "伞绳"
+   ],
+   "rule": "绳股斜向中缝，左右错半股。",
+   "relief": 0.73,
+   "section": "织物"
+  },
+  {
+   "id": "fib-cord-wrap",
+   "name": "缠把绳",
+   "group": "绳结与编带",
+   "mode": "沿边",
+   "tags": [
+    "绑扎",
+    "缠绕",
+    "握把"
+   ],
+   "rule": "缠线在两侧转向，末端单独处理。",
+   "relief": 0.73,
+   "section": "织物"
+  },
+  {
+   "id": "fib-cargo",
+   "name": "货网绳结",
+   "group": "绳结与编带",
+   "mode": "面内",
+   "tags": [
+    "渔网",
+    "网兜",
+    "菱形网"
+   ],
+   "rule": "交点固定结头，孔区另接透明度。",
+   "relief": 0.9,
+   "section": "织物"
+  },
+  {
+   "id": "fib-cane",
+   "name": "八角藤编",
+   "group": "绳结与编带",
+   "mode": "面内",
+   "tags": [
+    "椅面",
+    "藤席",
+    "藤网"
+   ],
+   "rule": "成对经纬限制八角孔，斜藤跨过窄缝。",
+   "relief": 0.66,
+   "section": "织物"
+  },
+  {
+   "id": "fib-plait",
+   "name": "竹篾席纹",
+   "group": "绳结与编带",
+   "mode": "面内",
+   "tags": [
+    "篮编",
+    "草席",
+    "扁篾"
+   ],
+   "rule": "扁条交替，保留篾片纵向细纤维。",
+   "relief": 0.73,
+   "section": "织物"
+  },
+  {
+   "id": "fib-macrame",
+   "name": "菱形花结网",
+   "group": "绳结与编带",
+   "mode": "面内",
+   "tags": [
+    "挂毯",
+    "编结",
+    "流苏网"
+   ],
+   "rule": "以并股斜线围成大菱形，中心挂小结。",
+   "relief": 0.8,
+   "section": "织物"
+  },
+  {
+   "id": "fib-picot",
+   "name": "齿圈花边",
+   "group": "蕾丝与饰边",
+   "mode": "沿边",
+   "tags": [
+    "牙边",
+    "蕾丝",
+    "袖口"
+   ],
+   "rule": "小圈根部与贴边带相接。",
+   "relief": 0.73,
+   "section": "织物"
+  },
+  {
+   "id": "fib-fringe",
+   "name": "穗束流苏",
+   "group": "蕾丝与饰边",
+   "mode": "沿边",
+   "tags": [
+    "披肩",
+    "穗子",
+    "窗帘"
+   ],
+   "rule": "束头靠近缝边，末端沿重力散开。",
+   "relief": 0.73,
+   "section": "织物"
+  },
+  {
+   "id": "fib-pompom",
+   "name": "绒球花边",
+   "group": "蕾丝与饰边",
+   "mode": "沿边",
+   "tags": [
+    "小毛球",
+    "窗帘",
+    "滚边"
+   ],
+   "rule": "短绳下接绒球，球底保留毛边。",
+   "relief": 0.73,
+   "section": "织物"
+  },
+  {
+   "id": "fib-ruffle",
+   "name": "荷叶边",
+   "group": "蕾丝与饰边",
+   "mode": "沿边",
+   "tags": [
+    "裙边",
+    "褶边",
+    "波浪边"
+   ],
+   "rule": "固定边收紧，外缘放宽并形成波浪。",
+   "relief": 0.73,
+   "section": "织物"
+  },
+  {
+   "id": "fib-pearls",
+   "name": "串珠镶边",
+   "group": "蕾丝与饰边",
+   "mode": "沿边",
+   "tags": [
+    "珠链",
+    "珍珠",
+    "珠饰"
+   ],
+   "rule": "大小珠交替，珠间保留穿线。",
+   "relief": 0.73,
+   "section": "织物"
+  },
+  {
+   "id": "fib-greek",
+   "name": "回纹织带",
+   "group": "蕾丝与饰边",
+   "mode": "沿边",
+   "tags": [
+    "回字边",
+    "提花带",
+    "织唛"
+   ],
+   "rule": "回折直角与边沿平行。",
+   "relief": 0.73,
+   "section": "织物"
+  },
+  {
+   "id": "fib-lace",
+   "name": "扇叶蕾丝",
+   "group": "蕾丝与饰边",
+   "mode": "沿边",
+   "tags": [
+    "花边",
+    "蕾丝裙",
+    "披肩"
+   ],
+   "rule": "花扇根部对齐布边，外弧配小孔。",
+   "relief": 0.73,
+   "section": "织物"
+  },
+  {
+   "id": "fib-ricrac",
+   "name": "波形花带",
+   "group": "蕾丝与饰边",
+   "mode": "沿边",
+   "tags": [
+    "蛇形带",
+    "波浪饰带",
+    "曲边"
+   ],
+   "rule": "弯道压低织条宽度的变化。",
+   "relief": 0.73,
+   "section": "织物"
+  },
+  {
+   "id": "fib-bunting",
+   "name": "三角牙边",
+   "group": "蕾丝与饰边",
+   "mode": "沿边",
+   "tags": [
+    "旗边",
+    "牙子",
+    "锯齿边"
+   ],
+   "rule": "三角尖朝向外缘，根部连成整条。",
+   "relief": 0.73,
+   "section": "织物"
+  },
+  {
+   "id": "fib-leaf-border",
+   "name": "藤叶绣边",
+   "group": "蕾丝与饰边",
+   "mode": "沿边",
+   "tags": [
+    "花边",
+    "叶片",
+    "绣带"
+   ],
+   "rule": "叶尖朝向走线前方，两侧交错。",
+   "relief": 0.73,
+   "section": "织物"
+  },
+  {
+   "id": "fib-gingham",
+   "name": "野餐方格",
+   "group": "服装格纹",
+   "mode": "面内",
+   "tags": [
+    "维希格",
+    "衬衫",
+    "桌布"
+   ],
+   "rule": "经纬染色相交处加深。",
+   "relief": 0,
+   "section": "织物"
+  },
+  {
+   "id": "fib-tartan",
+   "name": "苏格兰格",
+   "group": "服装格纹",
+   "mode": "面内",
+   "tags": [
+    "格裙",
+    "羊毛",
+    "格子呢"
+   ],
+   "rule": "主格宽带与细格线分开调色。",
+   "relief": 0,
+   "section": "织物"
+  },
+  {
+   "id": "fib-hound",
+   "name": "犬牙格",
+   "group": "服装格纹",
+   "mode": "面内",
+   "tags": [
+    "千鸟格",
+    "大衣",
+    "经典格"
+   ],
+   "rule": "锯齿端保持阶梯轮廓。",
+   "relief": 0,
+   "section": "织物"
+  },
+  {
+   "id": "fib-argyle",
+   "name": "菱格袜纹",
+   "group": "服装格纹",
+   "mode": "面内",
+   "tags": [
+    "阿盖尔",
+    "针织背心",
+    "菱纹"
+   ],
+   "rule": "实菱形上叠细斜线，交点落在菱心。",
+   "relief": 0,
+   "section": "织物"
+  },
+  {
+   "id": "fib-glen",
+   "name": "威尔士亲王格",
+   "group": "服装格纹",
+   "mode": "面内",
+   "tags": [
+    "格伦格",
+    "西服",
+    "小格"
+   ],
+   "rule": "紧密小格与疏条组成宽窄分区。",
+   "relief": 0,
+   "section": "织物"
+  },
+  {
+   "id": "fib-window",
+   "name": "窗框格",
+   "group": "服装格纹",
+   "mode": "面内",
+   "tags": [
+    "窗格纹",
+    "正装",
+    "边框"
+   ],
+   "rule": "疏格细线内留较大净面。",
+   "relief": 0,
+   "section": "织物"
+  },
+  {
+   "id": "fib-chalk",
+   "name": "粉笔条",
+   "group": "服装格纹",
+   "mode": "面内",
+   "tags": [
+    "条纹西装",
+    "粉笔纹",
+    "西裤"
+   ],
+   "rule": "线条轻微断续，沿裤管顺直。",
+   "relief": 0,
+   "section": "织物"
+  },
+  {
+   "id": "fib-awning",
+   "name": "遮阳篷条",
+   "group": "服装格纹",
+   "mode": "面内",
+   "tags": [
+    "帆布",
+    "宽窄条",
+    "海滩椅"
+   ],
+   "rule": "宽色条一侧配两根窄线。",
+   "relief": 0,
+   "section": "织物"
+  },
+  {
+   "id": "fib-ikat",
+   "name": "经向絣纹",
+   "group": "服装格纹",
+   "mode": "面内",
+   "tags": [
+    "伊卡特",
+    "扎经染",
+    "晕边"
+   ],
+   "rule": "染纱错位沿经向拉出毛边。",
+   "relief": 0,
+   "section": "织物"
+  },
+  {
+   "id": "fib-space-dye",
+   "name": "竹节段染",
+   "group": "服装格纹",
+   "mode": "面内",
+   "tags": [
+    "空间染",
+    "段染线",
+    "彩纱"
+   ],
+   "rule": "色段错开，接头沿纬向过渡。",
+   "relief": 0,
+   "section": "织物"
+  },
+  {
+   "id": "fib-polka",
+   "name": "错行波点",
+   "group": "印染花型",
+   "mode": "面内",
+   "tags": [
+    "圆点",
+    "复古印花",
+    "连衣裙"
+   ],
+   "rule": "相邻行错开半格，保持圆点比例。",
+   "relief": 0,
+   "section": "织物"
+  },
+  {
+   "id": "fib-sprig",
+   "name": "枝芽碎花",
+   "group": "印染花型",
+   "mode": "面内",
+   "tags": [
+    "碎花",
+    "裙料",
+    "枝叶"
+   ],
+   "rule": "花枝左右交替，印在布料底纹上。",
+   "relief": 0,
+   "section": "织物"
+  },
+  {
+   "id": "fib-leopard",
+   "name": "豹斑印花",
+   "group": "印染花型",
+   "mode": "面内",
+   "tags": [
+    "豹纹",
+    "兽纹",
+    "斑环"
+   ],
+   "rule": "斑环留开口，内部保留少量染色。",
+   "relief": 0,
+   "section": "织物"
+  },
+  {
+   "id": "fib-zebra",
+   "name": "斑马纹",
+   "group": "印染花型",
+   "mode": "面内",
+   "tags": [
+    "黑白兽纹",
+    "条斑",
+    "野性"
+   ],
+   "rule": "条纹随局部弧度转向并分叉。",
+   "relief": 0,
+   "section": "织物"
+  },
+  {
+   "id": "fib-shibori",
+   "name": "扎染雪花",
+   "group": "印染花型",
+   "mode": "面内",
+   "tags": [
+    "扎结染",
+    "印染",
+    "冰花"
+   ],
+   "rule": "结扎中心放射，保留天然洇边。",
+   "relief": 0,
+   "section": "织物"
+  },
+  {
+   "id": "fib-paisley",
+   "name": "腰果花",
+   "group": "印染花型",
+   "mode": "面内",
+   "tags": [
+    "佩斯利",
+    "水滴纹",
+    "方巾"
+   ],
+   "rule": "弯尾顺着布面，内外两层保留间距。",
+   "relief": 0,
+   "section": "织物"
+  },
+  {
+   "id": "fib-fans",
+   "name": "青海波印花",
+   "group": "印染花型",
+   "mode": "面内",
+   "tags": [
+    "水波纹",
+    "和服",
+    "扇纹"
+   ],
+   "rule": "扇弧逐行交错，内圈依次缩小。",
+   "relief": 0,
+   "section": "织物"
+  },
+  {
+   "id": "fib-star",
+   "name": "四芒星散花",
+   "group": "印染花型",
+   "mode": "面内",
+   "tags": [
+    "星光",
+    "夜空",
+    "闪星"
+   ],
+   "rule": "大星错位，小点填充空隙。",
+   "relief": 0,
+   "section": "织物"
+  },
+  {
+   "id": "fib-hearts",
+   "name": "桃心印花",
+   "group": "印染花型",
+   "mode": "面内",
+   "tags": [
+    "爱心",
+    "童装",
+    "睡衣"
+   ],
+   "rule": "心尖向下，凹口和两瓣保持分明。",
+   "relief": 0,
+   "section": "织物"
+  },
+  {
+   "id": "fib-block",
+   "name": "木版菱花",
+   "group": "印染花型",
+   "mode": "面内",
+   "tags": [
+    "木刻",
+    "版印",
+    "印花布"
+   ],
+   "rule": "轮廓保留手刻缺口，格心叠小花。",
+   "relief": 0,
+   "section": "织物"
+  },
+  {
+   "id": "fib-rosette",
+   "name": "绣花章",
+   "group": "刺绣与贴饰",
+   "mode": "局部",
+   "tags": [
+    "胸花",
+    "花朵",
+    "刺绣"
+   ],
+   "rule": "花瓣缎面针沿径向排开。",
+   "relief": 0.78,
+   "section": "织物"
+  },
+  {
+   "id": "fib-shield",
+   "name": "盾形布章",
+   "group": "刺绣与贴饰",
+   "mode": "局部",
+   "tags": [
+    "臂章",
+    "盾牌",
+    "徽章"
+   ],
+   "rule": "双道绣线勾边，中心可叠独立标记。",
+   "relief": 0.78,
+   "section": "织物"
+  },
+  {
+   "id": "fib-sun",
+   "name": "太阳放射绣",
+   "group": "刺绣与贴饰",
+   "mode": "局部",
+   "tags": [
+    "放射纹",
+    "射线",
+    "太阳花"
+   ],
+   "rule": "长短针交错，中心一圈压边。",
+   "relief": 0.78,
+   "section": "织物"
+  },
+  {
+   "id": "fib-laurel",
+   "name": "月桂叶环",
+   "group": "刺绣与贴饰",
+   "mode": "局部",
+   "tags": [
+    "枝叶",
+    "花环",
+    "叶冠"
+   ],
+   "rule": "叶尖沿花环外展，顶部留口。",
+   "relief": 0.78,
+   "section": "织物"
+  },
+  {
+   "id": "fib-bow",
+   "name": "蝴蝶结贴花",
+   "group": "刺绣与贴饰",
+   "mode": "局部",
+   "tags": [
+    "缎带",
+    "领花",
+    "饰结"
+   ],
+   "rule": "结心遮住两翼根部，带尾分开。",
+   "relief": 0.78,
+   "section": "织物"
+  },
+  {
+   "id": "fib-leaf",
+   "name": "羽状叶绣",
+   "group": "刺绣与贴饰",
+   "mode": "局部",
+   "tags": [
+    "单叶",
+    "叶脉",
+    "平绣"
+   ],
+   "rule": "叶脉两侧针向对称，边缘收尖。",
+   "relief": 0.78,
+   "section": "织物"
+  },
+  {
+   "id": "fib-seal",
+   "name": "圆形绣标",
+   "group": "刺绣与贴饰",
+   "mode": "局部",
+   "tags": [
+    "圆章",
+    "包边",
+    "校服"
+   ],
+   "rule": "内圈虚线与外圈密锁边分开。",
+   "relief": 0.78,
+   "section": "织物"
+  },
+  {
+   "id": "fib-star-patch",
+   "name": "五角星贴布",
+   "group": "刺绣与贴饰",
+   "mode": "局部",
+   "tags": [
+    "星章",
+    "布贴",
+    "星形"
+   ],
+   "rule": "缝线沿五个角转折，内芯留织纹。",
+   "relief": 0.78,
+   "section": "织物"
+  },
+  {
+   "id": "fib-knot-flower",
+   "name": "四环盘扣花",
+   "group": "刺绣与贴饰",
+   "mode": "局部",
+   "tags": [
+    "盘花",
+    "如意结",
+    "绳扣"
+   ],
+   "rule": "四个绳圈交叠，结心收紧。",
+   "relief": 0.78,
+   "section": "织物"
+  },
+  {
+   "id": "fib-darn",
+   "name": "织补针脚",
+   "group": "刺绣与贴饰",
+   "mode": "局部",
+   "tags": [
+    "补丁",
+    "织补",
+    "补洞"
+   ],
+   "rule": "补线两端不齐，交叉线跨过破口。",
+   "relief": 0.78,
+   "section": "织物"
+  },
+  {
+   "id": "fib-button",
+   "name": "四孔衣扣",
+   "group": "服装结构",
+   "mode": "局部",
+   "tags": [
+    "纽扣",
+    "衬衣扣",
+    "扣眼"
+   ],
+   "rule": "靠近镜头时给扣缘补实际厚度。",
+   "relief": 1.1,
+   "section": "织物"
+  },
+  {
+   "id": "fib-eyelet",
+   "name": "包线气眼",
+   "group": "服装结构",
+   "mode": "局部",
+   "tags": [
+    "鸡眼",
+    "穿绳孔",
+    "金属环"
+   ],
+   "rule": "外圈有缠线，孔心另开透明。",
+   "relief": 0.78,
+   "section": "织物"
+  },
+  {
+   "id": "fib-buttonhole",
+   "name": "圆头扣眼",
+   "group": "服装结构",
+   "mode": "局部",
+   "tags": [
+    "锁眼",
+    "西装",
+    "凤眼"
+   ],
+   "rule": "圆头朝向受力端，另一端打枣固定。",
+   "relief": 0.78,
+   "section": "织物"
+  },
+  {
+   "id": "fib-bar",
+   "name": "加固套结",
+   "group": "服装结构",
+   "mode": "局部",
+   "tags": [
+    "打枣",
+    "袋口",
+    "加固线"
+   ],
+   "rule": "短密缝横压受力处，末端圆收。",
+   "relief": 0.78,
+   "section": "织物"
+  },
+  {
+   "id": "fib-pocket",
+   "name": "尖底袋明线",
+   "group": "服装结构",
+   "mode": "局部",
+   "tags": [
+    "衬衫",
+    "胸袋",
+    "贴袋"
+   ],
+   "rule": "袋口双折线，袋底沿尖角走针。",
+   "relief": 0.78,
+   "section": "织物"
+  },
+  {
+   "id": "fib-corset",
+   "name": "交叉穿带",
+   "group": "服装结构",
+   "mode": "局部",
+   "tags": [
+    "鞋带",
+    "束腰",
+    "背带"
+   ],
+   "rule": "穿孔沿两侧排列，鞋带交替压过。",
+   "relief": 0.78,
+   "section": "织物"
+  },
+  {
+   "id": "fib-patch-x",
+   "name": "方框交叉固缝",
+   "group": "服装结构",
+   "mode": "局部",
+   "tags": [
+    "背带",
+    "加固",
+    "框叉缝"
+   ],
+   "rule": "叉线端点落在加固框的四个角。",
+   "relief": 0.78,
+   "section": "织物"
+  },
+  {
+   "id": "fib-knife",
+   "name": "顺向百褶",
+   "group": "服装结构",
+   "mode": "面内",
+   "tags": [
+    "褶裙",
+    "刀褶",
+    "百褶裙"
+   ],
+   "rule": "连续倒向同一边，下摆略放宽。",
+   "relief": 0.91,
+   "section": "织物"
+  },
+  {
+   "id": "fib-boxpleat",
+   "name": "工字褶",
+   "group": "服装结构",
+   "mode": "面内",
+   "tags": [
+    "箱褶",
+    "制服",
+    "反褶"
+   ],
+   "rule": "两条折边对称，褶底比面料窄。",
+   "relief": 0.93,
+   "section": "织物"
+  },
+  {
+   "id": "fib-gather",
+   "name": "松紧带抽皱",
+   "group": "服装结构",
+   "mode": "面内",
+   "tags": [
+    "腰头",
+    "皱褶",
+    "蓬裙"
+   ],
+   "rule": "腰部褶间距密，离开固定线后逐渐舒展。",
+   "relief": 0.87,
+   "section": "织物"
+  },
+  {
+   "id": "mec-face-mill",
+   "name": "平行面铣弧",
+   "group": "铣削刀路",
+   "mode": "面内",
+   "tags": [
+    "面铣刀",
+    "进给",
+    "铝板"
+   ],
+   "rule": "弧心沿刀具进给方向平移，弱化接刀处",
+   "relief": -0.34,
+   "section": "工业"
+  },
+  {
+   "id": "mec-pocket",
+   "name": "型腔等距刀路",
+   "group": "铣削刀路",
+   "mode": "面内",
+   "tags": [
+    "数控",
+    "铣槽",
+    "内角"
+   ],
+   "rule": "拐角留出刀具半径，避开侧壁",
+   "relief": -0.48,
+   "section": "工业"
+  },
+  {
+   "id": "mec-ball-end",
+   "name": "球刀残留脊",
+   "group": "铣削刀路",
+   "mode": "面内",
+   "tags": [
+    "球头铣刀",
+    "曲面加工",
+    "波峰"
+   ],
+   "rule": "沿走刀方向排布细脊，按步距调密度",
+   "relief": 0.38,
+   "section": "工业"
+  },
+  {
+   "id": "mec-slot-feed",
+   "name": "往复槽铣纹",
+   "group": "铣削刀路",
+   "mode": "面内",
+   "tags": [
+    "往返铣削",
+    "进刀",
+    "退刀"
+   ],
+   "rule": "让相邻刀带的进给方向相反",
+   "relief": -0.45,
+   "section": "工业"
+  },
+  {
+   "id": "mec-boring",
+   "name": "螺旋镗纹",
+   "group": "铣削刀路",
+   "mode": "局部",
+   "tags": [
+    "镗孔",
+    "螺旋进给",
+    "端面"
+   ],
+   "rule": "对准圆孔轴心，控制螺距以保留中孔",
+   "relief": -0.32,
+   "section": "工业"
+  },
+  {
+   "id": "mec-saw-band",
+   "name": "带锯断面纹",
+   "group": "铣削刀路",
+   "mode": "面内",
+   "tags": [
+    "锯切",
+    "锯齿",
+    "断料"
+   ],
+   "rule": "顺锯带行程拉长细纹，缩小表面起伏",
+   "relief": -0.43,
+   "section": "工业"
+  },
+  {
+   "id": "mec-perlage",
+   "name": "鱼鳞圆磨纹",
+   "group": "研磨与压纹",
+   "mode": "面内",
+   "tags": [
+    "机芯",
+    "珍珠纹",
+    "圆刷"
+   ],
+   "rule": "按圆刷直径叠压，保持同排覆盖顺序",
+   "relief": 0.22,
+   "section": "工业"
+  },
+  {
+   "id": "mec-hone",
+   "name": "珩磨交叉纹",
+   "group": "研磨与压纹",
+   "mode": "面内",
+   "tags": [
+    "汽缸",
+    "缸套",
+    "油膜"
+   ],
+   "rule": "随缸孔展开排布，两道磨痕保留断续",
+   "relief": -0.26,
+   "section": "工业"
+  },
+  {
+   "id": "mec-scrape",
+   "name": "铲刮月牙斑",
+   "group": "研磨与压纹",
+   "mode": "面内",
+   "tags": [
+    "刮研",
+    "导轨",
+    "蓄油"
+   ],
+   "rule": "在导轨接触面错列浅凹，保持平顶连片",
+   "relief": -0.47,
+   "section": "工业"
+  },
+  {
+   "id": "mec-guilloche",
+   "name": "机刻玑镂花",
+   "group": "研磨与压纹",
+   "mode": "局部",
+   "tags": [
+    "波玑纹",
+    "表盘",
+    "交叠花线"
+   ],
+   "rule": "围绕表盘轴心定相，保留中心标识区",
+   "relief": -0.29,
+   "section": "工业"
+  },
+  {
+   "id": "mec-flute",
+   "name": "放射拉槽",
+   "group": "研磨与压纹",
+   "mode": "局部",
+   "tags": [
+    "太阳纹",
+    "刻槽",
+    "旋钮"
+   ],
+   "rule": "按轴心放射，槽口由内向外渐宽",
+   "relief": -0.5,
+   "section": "工业"
+  },
+  {
+   "id": "mec-waffle",
+   "name": "方锥冲压纹",
+   "group": "研磨与压纹",
+   "mode": "面内",
+   "tags": [
+    "压花",
+    "金字塔",
+    "机壳"
+   ],
+   "rule": "保持方锥四面斜率一致，限制顶面亮斑",
+   "relief": 0.86,
+   "section": "工业"
+  },
+  {
+   "id": "mec-splines",
+   "name": "平顶直齿滚花",
+   "group": "握持滚花",
+   "mode": "面内",
+   "tags": [
+    "直纹",
+    "键齿",
+    "把手"
+   ],
+   "rule": "沿握柄轴线校准沟槽，留平齿顶",
+   "relief": 0.77,
+   "section": "工业"
+  },
+  {
+   "id": "mec-rope-knurl",
+   "name": "绳边斜齿",
+   "group": "握持滚花",
+   "mode": "沿边",
+   "tags": [
+    "斜滚花",
+    "旋盖",
+    "边圈"
+   ],
+   "rule": "围绕盖缘排齿，上下各留一道止口",
+   "relief": 0.81,
+   "section": "工业"
+  },
+  {
+   "id": "mec-pyramid-cut",
+   "name": "截顶菱齿",
+   "group": "握持滚花",
+   "mode": "面内",
+   "tags": [
+    "网纹滚花",
+    "菱面",
+    "防滑柄"
+   ],
+   "rule": "限制滚花顶宽，避免深谷连成黑块",
+   "relief": 0.81,
+   "section": "工业"
+  },
+  {
+   "id": "mec-barley",
+   "name": "麦粒握纹",
+   "group": "握持滚花",
+   "mode": "面内",
+   "tags": [
+    "菱形压纹",
+    "麦穗",
+    "手柄"
+   ],
+   "rule": "麦粒轴向跟随握持区，错开相邻排",
+   "relief": 0.68,
+   "section": "工业"
+  },
+  {
+   "id": "mec-grip-notch",
+   "name": "指槽断齿",
+   "group": "握持滚花",
+   "mode": "面内",
+   "tags": [
+    "错齿",
+    "护套",
+    "抓握"
+   ],
+   "rule": "横向止滑齿错位排列，给指槽留空隙",
+   "relief": 0.77,
+   "section": "工业"
+  },
+  {
+   "id": "mec-thumb-pad",
+   "name": "拇指弧槽",
+   "group": "握持滚花",
+   "mode": "局部",
+   "tags": [
+    "拇指托",
+    "按钮",
+    "压槽"
+   ],
+   "rule": "弧槽限在接触垫内，不跨出按键边界",
+   "relief": -0.69,
+   "section": "工业"
+  },
+  {
+   "id": "mec-rice-plate",
+   "name": "柳叶单筋板",
+   "group": "防滑花板",
+   "mode": "面内",
+   "tags": [
+    "花纹钢板",
+    "单条筋",
+    "船舶"
+   ],
+   "rule": "顺板材压延方向排叶，保留筋尖渐收",
+   "relief": 0.96,
+   "section": "工业"
+  },
+  {
+   "id": "mec-twin-plate",
+   "name": "双筋交替板",
+   "group": "防滑花板",
+   "mode": "面内",
+   "tags": [
+    "铝板",
+    "双条筋",
+    "脚踏"
+   ],
+   "rule": "双筋成对压制，邻组方向交替",
+   "relief": 0.92,
+   "section": "工业"
+  },
+  {
+   "id": "mec-five-plate",
+   "name": "五条筋花板",
+   "group": "防滑花板",
+   "mode": "面内",
+   "tags": [
+    "五筋铝板",
+    "楼梯",
+    "踏步"
+   ],
+   "rule": "整组按板宽排布，外侧短筋留边",
+   "relief": 0.89,
+   "section": "工业"
+  },
+  {
+   "id": "mec-lozenge",
+   "name": "菱框凸点板",
+   "group": "防滑花板",
+   "mode": "面内",
+   "tags": [
+    "凸菱",
+    "花钢板",
+    "防滑台"
+   ],
+   "rule": "保持菱框相连，实心凸点置于框心",
+   "relief": 1,
+   "section": "工业"
+  },
+  {
+   "id": "mec-button-plate",
+   "name": "圆台防滑板",
+   "group": "防滑花板",
+   "mode": "面内",
+   "tags": [
+    "凸台",
+    "压模",
+    "地板"
+   ],
+   "rule": "凸台边缘做圆角过渡，注意相邻间距",
+   "relief": 0.89,
+   "section": "工业"
+  },
+  {
+   "id": "mec-grater",
+   "name": "翻边齿孔板",
+   "group": "防滑花板",
+   "mode": "面内",
+   "tags": [
+    "冲齿",
+    "钢踏步",
+    "排水"
+   ],
+   "rule": "齿峰朝外，通孔另用透明或实体处理",
+   "relief": 1.1,
+   "section": "工业"
+  },
+  {
+   "id": "mec-tractor",
+   "name": "拖拉机人字胎",
+   "group": "橡胶胎纹",
+   "mode": "面内",
+   "tags": [
+    "农机",
+    "越野",
+    "牵引"
+   ],
+   "rule": "对齐轮胎中心线，核对胎肩排泥方向",
+   "relief": 1.3,
+   "section": "工业"
+  },
+  {
+   "id": "mec-road-tire",
+   "name": "公路胎排水纹",
+   "group": "橡胶胎纹",
+   "mode": "面内",
+   "tags": [
+    "汽车",
+    "纵沟",
+    "细割纹"
+   ],
+   "rule": "纵沟沿滚动方向，肩部横槽通向外侧",
+   "relief": -0.93,
+   "section": "工业"
+  },
+  {
+   "id": "mec-mud-block",
+   "name": "越野块状胎",
+   "group": "橡胶胎纹",
+   "mode": "面内",
+   "tags": [
+    "胎块",
+    "泥地",
+    "厚胶"
+   ],
+   "rule": "在胎块之间留出泥槽，减少细纹深度",
+   "relief": 1.23,
+   "section": "工业"
+  },
+  {
+   "id": "mec-sipes",
+   "name": "雪地折线割纹",
+   "group": "橡胶胎纹",
+   "mode": "面内",
+   "tags": [
+    "冬季胎",
+    "刀槽",
+    "排雪"
+   ],
+   "rule": "浅折线分布在胎块内，主排雪沟保持更深",
+   "relief": -0.8,
+   "section": "工业"
+  },
+  {
+   "id": "mec-boot-lug",
+   "name": "鞋底多向齿",
+   "group": "橡胶胎纹",
+   "mode": "面内",
+   "tags": [
+    "登山靴",
+    "鞋底胶",
+    "十字块"
+   ],
+   "rule": "按受力区域裁切，前掌与后跟单独定向",
+   "relief": 1.07,
+   "section": "工业"
+  },
+  {
+   "id": "mec-drain-mat",
+   "name": "疏水胶垫",
+   "group": "橡胶胎纹",
+   "mode": "面内",
+   "tags": [
+    "排水垫",
+    "橡胶圈",
+    "孔垫"
+   ],
+   "rule": "环肋间的连筋压低，保留圆心排水孔",
+   "relief": 0.94,
+   "section": "工业"
+  },
+  {
+   "id": "mec-oblong",
+   "name": "错排腰形孔",
+   "group": "冲孔筛板",
+   "mode": "面内",
+   "tags": [
+    "冲孔",
+    "长圆孔",
+    "筛板"
+   ],
+   "rule": "顺物料流向布长孔，核对端头半径",
+   "relief": -1,
+   "section": "工业"
+  },
+  {
+   "id": "mec-square-die",
+   "name": "圆角方筛孔",
+   "group": "冲孔筛板",
+   "mode": "面内",
+   "tags": [
+    "滤网",
+    "冲模",
+    "方孔"
+   ],
+   "rule": "按筛孔宽度定桥宽，角部留冲模圆角",
+   "relief": -1,
+   "section": "工业"
+  },
+  {
+   "id": "mec-hex-punch",
+   "name": "蜂窝冲孔",
+   "group": "冲孔筛板",
+   "mode": "面内",
+   "tags": [
+    "冲网",
+    "六方孔",
+    "蜂巢"
+   ],
+   "rule": "按对边距离匹配孔距，避免细桥断裂",
+   "relief": -1,
+   "section": "工业"
+  },
+  {
+   "id": "mec-keyhole",
+   "name": "葫芦挂孔",
+   "group": "冲孔筛板",
+   "mode": "面内",
+   "tags": [
+    "钥匙孔",
+    "背挂板",
+    "挂钩"
+   ],
+   "rule": "大孔朝向装入端，窄颈按固定方向校准",
+   "relief": -1,
+   "section": "工业"
+  },
+  {
+   "id": "mec-tri-punch",
+   "name": "对顶三角孔",
+   "group": "冲孔筛板",
+   "mode": "面内",
+   "tags": [
+    "三角穿孔",
+    "音箱",
+    "冲压"
+   ],
+   "rule": "三角尖端避开板边，保留连续横梁",
+   "relief": -1,
+   "section": "工业"
+  },
+  {
+   "id": "mec-satellite",
+   "name": "梅花复合孔",
+   "group": "冲孔筛板",
+   "mode": "面内",
+   "tags": [
+    "大小孔",
+    "透声板",
+    "音响"
+   ],
+   "rule": "将小孔排在主孔之间，保持孔桥连贯",
+   "relief": -0.93,
+   "section": "工业"
+  },
+  {
+   "id": "mec-louvre",
+   "name": "百叶折片",
+   "group": "通风格栅",
+   "mode": "面内",
+   "tags": [
+    "风口",
+    "百叶窗",
+    "冲压舌"
+   ],
+   "rule": "叶片朝排风侧渐高，侧边保留支撑",
+   "relief": 0.97,
+   "section": "工业"
+  },
+  {
+   "id": "mec-fish-gill",
+   "name": "鳃式散热口",
+   "group": "通风格栅",
+   "mode": "局部",
+   "tags": [
+    "进气孔",
+    "弧叶",
+    "机盖"
+   ],
+   "rule": "各排开口逐渐收窄，弧口沿气流排列",
+   "relief": -0.9,
+   "section": "工业"
+  },
+  {
+   "id": "mec-fan-guard",
+   "name": "同心风扇护网",
+   "group": "通风格栅",
+   "mode": "局部",
+   "tags": [
+    "风机",
+    "圆栅",
+    "风罩"
+   ],
+   "rule": "在轮毂外布同心钢丝，校正四条支撑",
+   "relief": 0.97,
+   "section": "工业"
+  },
+  {
+   "id": "mec-vane",
+   "name": "旋流风道",
+   "group": "通风格栅",
+   "mode": "局部",
+   "tags": [
+    "叶轮",
+    "径向风口",
+    "旋片"
+   ],
+   "rule": "以轮毂为中心排弯叶，按旋向镜像",
+   "relief": -0.96,
+   "section": "工业"
+  },
+  {
+   "id": "mec-fin",
+   "name": "散热片断桥",
+   "group": "通风格栅",
+   "mode": "面内",
+   "tags": [
+    "冷排",
+    "翅片",
+    "散热器"
+   ],
+   "rule": "翅片顺风道，分段接缝交替错开",
+   "relief": 1.12,
+   "section": "工业"
+  },
+  {
+   "id": "mec-speaker",
+   "name": "圆形音孔阵",
+   "group": "通风格栅",
+   "mode": "局部",
+   "tags": [
+    "扬声器",
+    "面罩",
+    "听筒"
+   ],
+   "rule": "孔心收在圆边之内，缩小边缘孔径",
+   "relief": -0.88,
+   "section": "工业"
+  },
+  {
+   "id": "mec-expand",
+   "name": "拉伸钢板网",
+   "group": "金属网片",
+   "mode": "面内",
+   "tags": [
+    "菱形网",
+    "扩张网",
+    "拉网"
+   ],
+   "rule": "网孔长轴跟随拉伸工序，节点保留重叠",
+   "relief": 0.96,
+   "section": "工业"
+  },
+  {
+   "id": "mec-wire",
+   "name": "编织丝网",
+   "group": "金属网片",
+   "mode": "面内",
+   "tags": [
+    "钢丝网",
+    "编织",
+    "过滤"
+   ],
+   "rule": "经纬交替压叠，不把交点画成焊疤",
+   "relief": 0.78,
+   "section": "工业"
+  },
+  {
+   "id": "mec-weld-mesh",
+   "name": "焊点钢筋网",
+   "group": "金属网片",
+   "mode": "面内",
+   "tags": [
+    "点焊",
+    "钢筋栅",
+    "围栏"
+   ],
+   "rule": "杆件相交处单独保留焊核圆斑",
+   "relief": 1,
+   "section": "工业"
+  },
+  {
+   "id": "mec-crimp",
+   "name": "轧花波纹网",
+   "group": "金属网片",
+   "mode": "面内",
+   "tags": [
+    "轧波",
+    "金属筛",
+    "粗丝"
+   ],
+   "rule": "交点处波峰相扣，波距服从杆间距",
+   "relief": 0.94,
+   "section": "工业"
+  },
+  {
+   "id": "mec-chain-link",
+   "name": "勾花围网",
+   "group": "金属网片",
+   "mode": "面内",
+   "tags": [
+    "铁丝网",
+    "勾丝",
+    "护栏"
+   ],
+   "rule": "菱格交点保留绞丝弯钩，注意挂网方向",
+   "relief": 0.88,
+   "section": "工业"
+  },
+  {
+   "id": "mec-bar-grate",
+   "name": "承重扁钢栅",
+   "group": "金属网片",
+   "mode": "面内",
+   "tags": [
+    "格栅板",
+    "地沟盖",
+    "横杆"
+   ],
+   "rule": "主肋沿承重跨度排布，横撑低于主肋",
+   "relief": 1.17,
+   "section": "工业"
+  },
+  {
+   "id": "mec-chamfer",
+   "name": "切角舱盖",
+   "group": "钣金面板",
+   "mode": "局部",
+   "tags": [
+    "机甲",
+    "检修盖",
+    "斜角"
+   ],
+   "rule": "四角倒切，固定孔留在板框内侧",
+   "relief": -0.79,
+   "section": "工业"
+  },
+  {
+   "id": "mec-access",
+   "name": "内嵌拉手盖",
+   "group": "钣金面板",
+   "mode": "局部",
+   "tags": [
+    "拉环",
+    "凹把手",
+    "检修门"
+   ],
+   "rule": "把手靠开合边，给手指留出凹位",
+   "relief": -0.89,
+   "section": "工业"
+  },
+  {
+   "id": "mec-cross-rib",
+   "name": "十字斜撑压筋",
+   "group": "钣金面板",
+   "mode": "局部",
+   "tags": [
+    "油桶",
+    "冲压",
+    "加强筋"
+   ],
+   "rule": "四条筋终止于圆角框，中心留平区",
+   "relief": 1,
+   "section": "工业"
+  },
+  {
+   "id": "mec-corrugate",
+   "name": "梯形压型板",
+   "group": "钣金面板",
+   "mode": "面内",
+   "tags": [
+    "彩钢板",
+    "瓦楞",
+    "波峰板"
+   ],
+   "rule": "排水坡向顺长肋，低谷加浅加强筋",
+   "relief": 1.06,
+   "section": "工业"
+  },
+  {
+   "id": "mec-panel-grid",
+   "name": "拼接壁板",
+   "group": "钣金面板",
+   "mode": "面内",
+   "tags": [
+    "舱壁",
+    "分缝",
+    "检修板"
+   ],
+   "rule": "各板接缝对齐，短槽只放在转角",
+   "relief": -0.77,
+   "section": "工业"
+  },
+  {
+   "id": "mec-capsule-hatch",
+   "name": "椭圆检修口",
+   "group": "钣金面板",
+   "mode": "局部",
+   "tags": [
+    "法兰盖",
+    "舱口",
+    "圆头门"
+   ],
+   "rule": "两端半圆连续，螺栓沿密封边排列",
+   "relief": -0.82,
+   "section": "工业"
+  },
+  {
+   "id": "mec-rivet",
+   "name": "双排错铆",
+   "group": "装配接缝",
+   "mode": "沿边",
+   "tags": [
+    "铆钉",
+    "机翼",
+    "蒙皮"
+   ],
+   "rule": "沿搭接边错开钉距，避免铆钉越界",
+   "relief": 0.76,
+   "section": "工业"
+  },
+  {
+   "id": "mec-piano",
+   "name": "长排铰链",
+   "group": "装配接缝",
+   "mode": "沿边",
+   "tags": [
+    "合页",
+    "钢琴铰链",
+    "转轴"
+   ],
+   "rule": "铰筒对齐转轴，分清两侧叶片",
+   "relief": 1.17,
+   "section": "工业"
+  },
+  {
+   "id": "mec-fold",
+   "name": "咬合折边",
+   "group": "装配接缝",
+   "mode": "沿边",
+   "tags": [
+    "板缝",
+    "翻边",
+    "锁边"
+   ],
+   "rule": "沿薄板边界延展，压合处降低厚度",
+   "relief": 0.85,
+   "section": "工业"
+  },
+  {
+   "id": "mec-dovetail",
+   "name": "燕尾拼缝",
+   "group": "装配接缝",
+   "mode": "沿边",
+   "tags": [
+    "榫槽",
+    "锁扣",
+    "阶梯缝"
+   ],
+   "rule": "燕尾榫宽端指向被连接件",
+   "relief": -0.77,
+   "section": "工业"
+  },
+  {
+   "id": "mec-staple",
+   "name": "骑缝搭扣",
+   "group": "装配接缝",
+   "mode": "沿边",
+   "tags": [
+    "卡扣",
+    "钢夹",
+    "固定片"
+   ],
+   "rule": "跨缝压住两块面板，保留夹片空心区",
+   "relief": 0.88,
+   "section": "工业"
+  },
+  {
+   "id": "mec-gasket",
+   "name": "密封压条",
+   "group": "装配接缝",
+   "mode": "沿边",
+   "tags": [
+    "橡胶条",
+    "密封圈",
+    "胶边"
+   ],
+   "rule": "沿门框布置并保证压条连续",
+   "relief": 0.78,
+   "section": "工业"
+  },
+  {
+   "id": "mec-spot-weld",
+   "name": "电阻点焊",
+   "group": "焊接与铆接",
+   "mode": "沿边",
+   "tags": [
+    "焊核",
+    "压痕",
+    "点焊枪"
+   ],
+   "rule": "焊点沿搭接区压入，边缘不过度锐化",
+   "relief": -0.56,
+   "section": "工业"
+  },
+  {
+   "id": "mec-stitch-weld",
+   "name": "断续角焊",
+   "group": "焊接与铆接",
+   "mode": "沿边",
+   "tags": [
+    "间断焊",
+    "小焊段",
+    "角缝"
+   ],
+   "rule": "保留焊段间距，收弧处略微变浅",
+   "relief": 0.82,
+   "section": "工业"
+  },
+  {
+   "id": "mec-weave-weld",
+   "name": "摆动焊道",
+   "group": "焊接与铆接",
+   "mode": "沿边",
+   "tags": [
+    "之字焊",
+    "焊波",
+    "堆焊"
+   ],
+   "rule": "横摆轨迹围绕接缝，防止焊趾过宽",
+   "relief": 0.91,
+   "section": "工业"
+  },
+  {
+   "id": "mec-plug-weld",
+   "name": "塞焊填孔",
+   "group": "焊接与铆接",
+   "mode": "沿边",
+   "tags": [
+    "圆焊缝",
+    "塞孔焊",
+    "焊疤"
+   ],
+   "rule": "孔内留填充波纹，焊趾止于外缘",
+   "relief": 0.66,
+   "section": "工业"
+  },
+  {
+   "id": "mec-blind-rivet",
+   "name": "抽芯铆钉",
+   "group": "焊接与铆接",
+   "mode": "局部",
+   "tags": [
+    "拉铆钉",
+    "钉帽",
+    "断芯"
+   ],
+   "rule": "让断芯孔对准铆帽中心，控制翻边高度",
+   "relief": 0.88,
+   "section": "工业"
+  },
+  {
+   "id": "mec-braze",
+   "name": "钎焊漫边",
+   "group": "焊接与铆接",
+   "mode": "沿边",
+   "tags": [
+    "锡焊",
+    "焊锡",
+    "焊脚"
+   ],
+   "rule": "焊料贴合接触线，沿边缘形成不规则弯月面",
+   "relief": 0.67,
+   "section": "工业"
+  },
+  {
+   "id": "mec-cross-drive",
+   "name": "十字沉头槽",
+   "group": "紧固件槽口",
+   "mode": "局部",
+   "tags": [
+    "螺丝",
+    "十字批头",
+    "沉孔"
+   ],
+   "rule": "槽臂止于沉头内，交点保留锥形扩口",
+   "relief": -0.94,
+   "section": "工业"
+  },
+  {
+   "id": "mec-six-lobe",
+   "name": "内梅花防拆槽",
+   "group": "紧固件槽口",
+   "mode": "局部",
+   "tags": [
+    "星形螺丝",
+    "六瓣",
+    "防盗"
+   ],
+   "rule": "中心防拆柱不随凹槽下陷",
+   "relief": -1,
+   "section": "工业"
+  },
+  {
+   "id": "mec-allen",
+   "name": "内六角深孔",
+   "group": "紧固件槽口",
+   "mode": "局部",
+   "tags": [
+    "六方套筒",
+    "圆柱头",
+    "螺栓"
+   ],
+   "rule": "六方面与螺帽同心，外圈保留倒角",
+   "relief": -1,
+   "section": "工业"
+  },
+  {
+   "id": "mec-wing",
+   "name": "三翼槽",
+   "group": "紧固件槽口",
+   "mode": "局部",
+   "tags": [
+    "三叉",
+    "防拆螺丝",
+    "机壳"
+   ],
+   "rule": "三条槽臂偏置，注意装配面旋向",
+   "relief": -0.95,
+   "section": "工业"
+  },
+  {
+   "id": "mec-spanner",
+   "name": "双孔端面槽",
+   "group": "紧固件槽口",
+   "mode": "局部",
+   "tags": [
+    "蛇眼",
+    "防盗螺钉",
+    "双针"
+   ],
+   "rule": "双孔等距分布在轴心两侧",
+   "relief": -0.91,
+   "section": "工业"
+  },
+  {
+   "id": "mec-square-drive",
+   "name": "方孔塞头",
+   "group": "紧固件槽口",
+   "mode": "局部",
+   "tags": [
+    "方榫",
+    "油塞",
+    "堵头"
+   ],
+   "rule": "方孔居中，六角外轮廓沿轴端对齐",
+   "relief": -0.88,
+   "section": "工业"
+  },
+  {
+   "id": "mec-flange",
+   "name": "等距法兰孔",
+   "group": "轴端零件",
+   "mode": "局部",
+   "tags": [
+    "管接盘",
+    "螺栓孔",
+    "法兰"
+   ],
+   "rule": "孔心置于同一节圆，避开内外密封圈",
+   "relief": -1,
+   "section": "工业"
+  },
+  {
+   "id": "mec-gear",
+   "name": "开键槽齿轮",
+   "group": "轴端零件",
+   "mode": "局部",
+   "tags": [
+    "齿圈",
+    "键槽",
+    "传动"
+   ],
+   "rule": "校正齿数与轴径，轮廓近景用实体齿",
+   "relief": 1.21,
+   "section": "工业"
+  },
+  {
+   "id": "mec-lock-washer",
+   "name": "内齿止动垫圈",
+   "group": "轴端零件",
+   "mode": "局部",
+   "tags": [
+    "防松",
+    "垫片",
+    "内爪"
+   ],
+   "rule": "内爪朝轴心，外圈保持平整",
+   "relief": 0.91,
+   "section": "工业"
+  },
+  {
+   "id": "mec-circlip",
+   "name": "外卡簧",
+   "group": "轴端零件",
+   "mode": "局部",
+   "tags": [
+    "挡圈",
+    "轴卡",
+    "弹性垫片"
+   ],
+   "rule": "开口朝可拆装方向，保留钳孔间隙",
+   "relief": 0.89,
+   "section": "工业"
+  },
+  {
+   "id": "mec-bearing",
+   "name": "滚珠轴承端面",
+   "group": "轴端零件",
+   "mode": "局部",
+   "tags": [
+    "钢珠",
+    "滚道",
+    "轴承"
+   ],
+   "rule": "钢珠中心位于两道滚道之间",
+   "relief": 1,
+   "section": "工业"
+  },
+  {
+   "id": "mec-castle",
+   "name": "开槽六角螺母",
+   "group": "轴端零件",
+   "mode": "局部",
+   "tags": [
+    "锁紧螺母",
+    "城堡螺帽",
+    "销槽"
+   ],
+   "rule": "销槽指向轴心，六角平面对准扳手位",
+   "relief": 1,
+   "section": "工业"
+  },
+  {
+   "id": "mec-hose",
+   "name": "波纹护管",
+   "group": "管线与卡箍",
+   "mode": "沿边",
+   "tags": [
+    "软管",
+    "波纹套",
+    "线缆"
+   ],
+   "rule": "波纹横跨管径，管壁沿边缘圆滑收束",
+   "relief": 1,
+   "section": "工业"
+  },
+  {
+   "id": "mec-clamp",
+   "name": "抱箍锁紧片",
+   "group": "管线与卡箍",
+   "mode": "沿边",
+   "tags": [
+    "卡箍",
+    "水管",
+    "固定夹"
+   ],
+   "rule": "喉箍垂直管线，压低箍带交接处",
+   "relief": 0.94,
+   "section": "工业"
+  },
+  {
+   "id": "mec-cable",
+   "name": "排线束带",
+   "group": "管线与卡箍",
+   "mode": "沿边",
+   "tags": [
+    "排线",
+    "扎带",
+    "扎线"
+   ],
+   "rule": "平行导线沿轴铺开，绑带压住整束",
+   "relief": 0.78,
+   "section": "工业"
+  },
+  {
+   "id": "mec-threads",
+   "name": "外螺纹接头",
+   "group": "管线与卡箍",
+   "mode": "沿边",
+   "tags": [
+    "螺距",
+    "管接头",
+    "丝扣"
+   ],
+   "rule": "螺纹留退刀槽，避免延伸至扳手位",
+   "relief": 0.93,
+   "section": "工业"
+  },
+  {
+   "id": "mec-elbow",
+   "name": "直角弯管",
+   "group": "管线与卡箍",
+   "mode": "局部",
+   "tags": [
+    "管线",
+    "弯头",
+    "连接管"
+   ],
+   "rule": "弯管内外弧同心，端头套环贴合直管",
+   "relief": 0.92,
+   "section": "工业"
+  },
+  {
+   "id": "mec-tee",
+   "name": "三通管件",
+   "group": "管线与卡箍",
+   "mode": "局部",
+   "tags": [
+    "管道",
+    "分流",
+    "三通"
+   ],
+   "rule": "分支与主管连通，端口套环等宽",
+   "relief": 1,
+   "section": "工业"
+  },
+  {
+   "id": "mec-trace",
+   "name": "转折走线",
+   "group": "电路连接",
+   "mode": "面内",
+   "tags": [
+    "印制板",
+    "铜线",
+    "电路板"
+   ],
+   "rule": "斜接铜线平行转角，保留线间距",
+   "relief": 0.38,
+   "section": "工业"
+  },
+  {
+   "id": "mec-via",
+   "name": "过孔焊盘",
+   "group": "电路连接",
+   "mode": "面内",
+   "tags": [
+    "通孔",
+    "铜环",
+    "电路板"
+   ],
+   "rule": "铜环环绕通孔，走线在孔心前结束",
+   "relief": 0.49,
+   "section": "工业"
+  },
+  {
+   "id": "mec-contacts",
+   "name": "金手指触片",
+   "group": "电路连接",
+   "mode": "沿边",
+   "tags": [
+    "插槽",
+    "触点",
+    "镀金"
+   ],
+   "rule": "沿插入方向留圆角导入端",
+   "relief": 0.37,
+   "section": "工业"
+  },
+  {
+   "id": "mec-chip",
+   "name": "方形芯片引脚",
+   "group": "电路连接",
+   "mode": "局部",
+   "tags": [
+    "集成电路",
+    "芯片",
+    "封装"
+   ],
+   "rule": "引脚分列四边，圆点标明首脚位置",
+   "relief": 0.76,
+   "section": "工业"
+  },
+  {
+   "id": "mec-coil",
+   "name": "方形平面线圈",
+   "group": "电路连接",
+   "mode": "局部",
+   "tags": [
+    "电感",
+    "蚀刻",
+    "线圈"
+   ],
+   "rule": "线圈保持连续，内外端点留焊盘",
+   "relief": 0.53,
+   "section": "工业"
+  },
+  {
+   "id": "mec-socket",
+   "name": "双排针座",
+   "group": "电路连接",
+   "mode": "沿边",
+   "tags": [
+    "插针",
+    "排母",
+    "接插件"
+   ],
+   "rule": "针脚对齐插座，孔距与外框同步",
+   "relief": 0.65,
+   "section": "工业"
+  },
+  {
+   "id": "mec-ruler",
+   "name": "分度直尺",
+   "group": "量具刻度",
+   "mode": "沿边",
+   "tags": [
+    "毫米尺",
+    "刻线",
+    "标尺"
+   ],
+   "rule": "以长刻线为起点匹配物体尺寸",
+   "relief": -0.4,
+   "section": "工业"
+  },
+  {
+   "id": "mec-dial",
+   "name": "仪表扇形刻度",
+   "group": "量具刻度",
+   "mode": "局部",
+   "tags": [
+    "指针表",
+    "速度计",
+    "分度"
+   ],
+   "rule": "扇形缺口朝下，轴心对应指针",
+   "relief": 0,
+   "section": "工业"
+  },
+  {
+   "id": "mec-encoder",
+   "name": "码盘开窗",
+   "group": "量具刻度",
+   "mode": "局部",
+   "tags": [
+    "编码器",
+    "光栅",
+    "码盘"
+   ],
+   "rule": "扇形窗口使用整数分区，内圈保留索引",
+   "relief": -1,
+   "section": "工业"
+  },
+  {
+   "id": "mec-target",
+   "name": "同心对位靶",
+   "group": "量具刻度",
+   "mode": "局部",
+   "tags": [
+    "对心",
+    "校准",
+    "靶标"
+   ],
+   "rule": "交点与安装中心重合，外圈分段留白",
+   "relief": 0,
+   "section": "工业"
+  },
+  {
+   "id": "mec-level",
+   "name": "液位分段窗",
+   "group": "量具刻度",
+   "mode": "局部",
+   "tags": [
+    "仪器",
+    "油量",
+    "液位计"
+   ],
+   "rule": "刻度沿观察窗排布，确认上下方向",
+   "relief": 0,
+   "section": "工业"
+  },
+  {
+   "id": "mec-meter",
+   "name": "阶梯电平条",
+   "group": "量具刻度",
+   "mode": "局部",
+   "tags": [
+    "音量",
+    "信号",
+    "仪器"
+   ],
+   "rule": "列高沿读数增大，栏间保持等距",
+   "relief": 0,
+   "section": "工业"
+  },
+  {
+   "id": "mec-forward",
+   "name": "直行箭头",
+   "group": "导向符号",
+   "mode": "局部",
+   "tags": [
+    "通行",
+    "地面",
+    "导向"
+   ],
+   "rule": "箭头指向通行方向",
+   "relief": 0,
+   "section": "工业"
+  },
+  {
+   "id": "mec-turn-arrow",
+   "name": "折向箭头",
+   "group": "导向符号",
+   "mode": "局部",
+   "tags": [
+    "转弯",
+    "流向",
+    "右转"
+   ],
+   "rule": "折点对齐实际转向位置",
+   "relief": 0,
+   "section": "工业"
+  },
+  {
+   "id": "mec-split",
+   "name": "分流箭头",
+   "group": "导向符号",
+   "mode": "局部",
+   "tags": [
+    "分叉",
+    "分向",
+    "指路"
+   ],
+   "rule": "两侧箭头对应实际分支",
+   "relief": 0,
+   "section": "工业"
+  },
+  {
+   "id": "mec-return",
+   "name": "回转箭头",
+   "group": "导向符号",
+   "mode": "局部",
+   "tags": [
+    "返程",
+    "掉头",
+    "回路"
+   ],
+   "rule": "回转口保持开敞",
+   "relief": 0,
+   "section": "工业"
+  },
+  {
+   "id": "mec-expand-arrows",
+   "name": "双向伸缩",
+   "group": "导向符号",
+   "mode": "局部",
+   "tags": [
+    "距离",
+    "伸展",
+    "宽度"
+   ],
+   "rule": "双箭头沿可移动轴线放置",
+   "relief": 0,
+   "section": "工业"
+  },
+  {
+   "id": "mec-spin",
+   "name": "旋转方向",
+   "group": "导向符号",
+   "mode": "局部",
+   "tags": [
+    "旋拧",
+    "旋向",
+    "回转"
+   ],
+   "rule": "确认观察面后再定旋向",
+   "relief": 0,
+   "section": "工业"
+  },
+  {
+   "id": "mec-chevron",
+   "name": "连续导向尖纹",
+   "group": "警示边带",
+   "mode": "沿边",
+   "tags": [
+    "物流",
+    "传送带",
+    "箭纹"
+   ],
+   "rule": "尖端按输送方向布置",
+   "relief": 0,
+   "section": "工业"
+  },
+  {
+   "id": "mec-check",
+   "name": "方格终点带",
+   "group": "警示边带",
+   "mode": "沿边",
+   "tags": [
+    "棋盘赛道",
+    "方格旗",
+    "终点"
+   ],
+   "rule": "方格按赛道宽度等比分配",
+   "relief": 0,
+   "section": "工业"
+  },
+  {
+   "id": "mec-dash",
+   "name": "双线虚实带",
+   "group": "警示边带",
+   "mode": "沿边",
+   "tags": [
+    "停车线",
+    "车道",
+    "虚线"
+   ],
+   "rule": "实线侧与虚线侧需按场景定向",
+   "relief": 0,
+   "section": "工业"
+  },
+  {
+   "id": "mec-saw",
+   "name": "三角警戒齿",
+   "group": "警示边带",
+   "mode": "沿边",
+   "tags": [
+    "锯齿",
+    "边界",
+    "尖角"
+   ],
+   "rule": "三角尖端统一指向边界一侧",
+   "relief": 0,
+   "section": "工业"
+  },
+  {
+   "id": "mec-reflector",
+   "name": "反光块边带",
+   "group": "警示边带",
+   "mode": "沿边",
+   "tags": [
+    "车身",
+    "反光条",
+    "断块"
+   ],
+   "rule": "反光色块独立调节粗糙度",
+   "relief": 0,
+   "section": "工业"
+  },
+  {
+   "id": "mec-warning",
+   "name": "三角警叹号",
+   "group": "警示边带",
+   "mode": "局部",
+   "tags": [
+    "警示",
+    "感叹号",
+    "注意"
+   ],
+   "rule": "置于平整可读区域，避免遮挡",
+   "relief": 0,
+   "section": "工业"
+  },
+  {
+   "id": "mec-power",
+   "name": "电源开关",
+   "group": "控制面板",
+   "mode": "局部",
+   "tags": [
+    "开机",
+    "启动",
+    "按钮"
+   ],
+   "rule": "圆弧上方开口与竖线居中",
+   "relief": 0,
+   "section": "工业"
+  },
+  {
+   "id": "mec-earth",
+   "name": "接地标识",
+   "group": "控制面板",
+   "mode": "局部",
+   "tags": [
+    "地线",
+    "接线",
+    "端子"
+   ],
+   "rule": "对齐端子，保留横线长短层级",
+   "relief": 0,
+   "section": "工业"
+  },
+  {
+   "id": "mec-plus-minus",
+   "name": "正负极",
+   "group": "控制面板",
+   "mode": "局部",
+   "tags": [
+    "电池",
+    "极性",
+    "电极"
+   ],
+   "rule": "按接线位置调整正负顺序",
+   "relief": 0,
+   "section": "工业"
+  },
+  {
+   "id": "mec-flash",
+   "name": "闪电折标",
+   "group": "控制面板",
+   "mode": "局部",
+   "tags": [
+    "电气",
+    "电压",
+    "电力"
+   ],
+   "rule": "保留闪电尖角和周围留白",
+   "relief": 0,
+   "section": "工业"
+  },
+  {
+   "id": "mec-pause-play",
+   "name": "播放暂停",
+   "group": "控制面板",
+   "mode": "局部",
+   "tags": [
+    "媒体",
+    "按键",
+    "播放器"
+   ],
+   "rule": "播放三角朝右，暂停双线平行",
+   "relief": 0,
+   "section": "工业"
+  },
+  {
+   "id": "mec-eject",
+   "name": "弹出按键",
+   "group": "控制面板",
+   "mode": "局部",
+   "tags": [
+    "退盘",
+    "弹出",
+    "控制键"
+   ],
+   "rule": "保持三角底边与下横线平行",
+   "relief": 0,
+   "section": "工业"
+  },
+  {
+   "id": "mec-up",
+   "name": "向上搬运标",
+   "group": "包装定位",
+   "mode": "局部",
+   "tags": [
+    "包装箱",
+    "朝上",
+    "运输"
+   ],
+   "rule": "成对箭头朝向包装顶部",
+   "relief": 0,
+   "section": "工业"
+  },
+  {
+   "id": "mec-glass",
+   "name": "易碎杯标",
+   "group": "包装定位",
+   "mode": "局部",
+   "tags": [
+    "玻璃杯",
+    "易碎品",
+    "包装"
+   ],
+   "rule": "杯脚朝下，杯身内保留折痕",
+   "relief": 0,
+   "section": "工业"
+  },
+  {
+   "id": "mec-umbrella",
+   "name": "防潮伞标",
+   "group": "包装定位",
+   "mode": "局部",
+   "tags": [
+    "怕雨",
+    "货箱",
+    "雨伞"
+   ],
+   "rule": "伞面上方留雨滴间距",
+   "relief": 0,
+   "section": "工业"
+  },
+  {
+   "id": "mec-crop",
+   "name": "裁切角标",
+   "group": "包装定位",
+   "mode": "局部",
+   "tags": [
+    "对位",
+    "印刷",
+    "裁切线"
+   ],
+   "rule": "直角内侧对齐裁切边界",
+   "relief": 0,
+   "section": "工业"
+  },
+  {
+   "id": "mec-register",
+   "name": "四色套准位",
+   "group": "包装定位",
+   "mode": "局部",
+   "tags": [
+    "套色",
+    "印刷",
+    "对位圆"
+   ],
+   "rule": "每个色版分别检查象限与轮廓重合",
+   "relief": 0,
+   "section": "工业"
+  },
+  {
+   "id": "mec-barcode",
+   "name": "包装条纹码",
+   "group": "包装定位",
+   "mode": "局部",
+   "tags": [
+    "条码",
+    "标签",
+    "物流"
+   ],
+   "rule": "仅作非扫描示意，真实编码需单独生成",
+   "relief": 0,
+   "section": "工业"
+  },
+  {
+   "id": "nat-cathedral",
+   "name": "山形木纹",
+   "tags": [
+    "弦切",
+    "木板",
+    "山纹"
+   ],
+   "group": "木材切面",
+   "mode": "面内",
+   "rule": "拱尖顺着木板长边排布。",
+   "relief": 0.26,
+   "section": "自然"
+  },
+  {
+   "id": "nat-knot",
+   "name": "节疤绕纹",
+   "tags": [
+    "木结",
+    "枝节",
+    "松木"
+   ],
+   "group": "木材切面",
+   "mode": "局部",
+   "rule": "将纹理中心落在枝条穿出处。",
+   "relief": -0.36,
+   "section": "自然"
+  },
+  {
+   "id": "nat-birdseye",
+   "name": "鸟眼枫斑",
+   "tags": [
+    "鸟眼枫",
+    "木瘤",
+    "芽痕"
+   ],
+   "group": "木材切面",
+   "mode": "面内",
+   "rule": "分散小眼，避开规则板缝。",
+   "relief": 0.18,
+   "section": "自然"
+  },
+  {
+   "id": "nat-oak-ray",
+   "name": "橡木银纹",
+   "tags": [
+    "髓射线",
+    "径切",
+    "白橡"
+   ],
+   "group": "木材切面",
+   "mode": "面内",
+   "rule": "亮片横穿纵向导管，保留木底。",
+   "relief": 0,
+   "section": "自然"
+  },
+  {
+   "id": "nat-ribbon",
+   "name": "交错带纹",
+   "tags": [
+    "沙比利",
+    "桃花心",
+    "交错纹"
+   ],
+   "group": "木材切面",
+   "mode": "面内",
+   "rule": "深浅交替带跟随木材纵轴。",
+   "relief": 0,
+   "section": "自然"
+  },
+  {
+   "id": "nat-fiddle",
+   "name": "琴背波纹",
+   "tags": [
+    "虎纹枫",
+    "卷曲木",
+    "吉他"
+   ],
+   "group": "木材切面",
+   "mode": "面内",
+   "rule": "让横波穿过连续的细纵丝。",
+   "relief": 0.16,
+   "section": "自然"
+  },
+  {
+   "id": "nat-medulla",
+   "name": "木芯放射线",
+   "tags": [
+    "原木",
+    "横断面",
+    "木髓"
+   ],
+   "group": "木材切面",
+   "mode": "局部",
+   "rule": "以髓心为极点，控制裂线数量。",
+   "relief": -0.28,
+   "section": "自然"
+  },
+  {
+   "id": "nat-ring-pore",
+   "name": "环孔材导管",
+   "tags": [
+    "榆木",
+    "橡木",
+    "早材"
+   ],
+   "group": "木材切面",
+   "mode": "面内",
+   "rule": "粗孔沿早材带密集分布。",
+   "relief": -0.56,
+   "section": "自然"
+  },
+  {
+   "id": "nat-burl",
+   "name": "树瘤旋涡",
+   "tags": [
+    "瘿木",
+    "根雕",
+    "旋花"
+   ],
+   "group": "木材切面",
+   "mode": "面内",
+   "rule": "保留不规则旋涡的尺度变化。",
+   "relief": 0.12,
+   "section": "自然"
+  },
+  {
+   "id": "nat-spalt",
+   "name": "腐朽界线",
+   "tags": [
+    "菌纹",
+    "腐木",
+    "黑线木"
+   ],
+   "group": "木材切面",
+   "mode": "面内",
+   "rule": "黑色菌界只染色，保留底层纤维。",
+   "relief": 0,
+   "section": "自然"
+  },
+  {
+   "id": "nat-pine-bark",
+   "name": "松皮纵裂",
+   "tags": [
+    "树干",
+    "纵沟",
+    "老树皮"
+   ],
+   "group": "树皮与茎秆",
+   "mode": "面内",
+   "rule": "主裂顺干生长，横裂较浅。",
+   "relief": -0.88,
+   "section": "自然"
+  },
+  {
+   "id": "nat-birch",
+   "name": "桦皮横斑",
+   "tags": [
+    "白桦",
+    "皮孔",
+    "树皮"
+   ],
+   "group": "树皮与茎秆",
+   "mode": "面内",
+   "rule": "横斑沿树围展开，疏密分区。",
+   "relief": -0.27,
+   "section": "自然"
+  },
+  {
+   "id": "nat-plane",
+   "name": "悬铃木剥斑",
+   "tags": [
+    "法桐",
+    "脱皮",
+    "树干"
+   ],
+   "group": "树皮与茎秆",
+   "mode": "面内",
+   "rule": "将脱落斑与新生表皮分层。",
+   "relief": -0.28,
+   "section": "自然"
+  },
+  {
+   "id": "nat-cork",
+   "name": "软木颗粒",
+   "tags": [
+    "栓皮",
+    "软木塞",
+    "木屑"
+   ],
+   "group": "树皮与茎秆",
+   "mode": "面内",
+   "rule": "颗粒间夹暗隙，压制面减弱起伏。",
+   "relief": 0.41,
+   "section": "自然"
+  },
+  {
+   "id": "nat-palm",
+   "name": "棕榈叶基",
+   "tags": [
+    "椰树",
+    "鳞状树干",
+    "棕树"
+   ],
+   "group": "树皮与茎秆",
+   "mode": "面内",
+   "rule": "叶基尖端顺着脱落方向排列。",
+   "relief": 0.93,
+   "section": "自然"
+  },
+  {
+   "id": "nat-bamboo",
+   "name": "竹节环脊",
+   "tags": [
+    "竹竿",
+    "节间",
+    "竹丝"
+   ],
+   "group": "树皮与茎秆",
+   "mode": "沿边",
+   "rule": "对齐真实竹节，节点两边保留纵丝。",
+   "relief": 0.74,
+   "section": "自然"
+  },
+  {
+   "id": "nat-areole",
+   "name": "仙人掌刺座",
+   "tags": [
+    "肉质茎",
+    "棱脊",
+    "仙人球"
+   ],
+   "group": "树皮与茎秆",
+   "mode": "面内",
+   "rule": "刺座沿肋峰分布，长刺另做几何。",
+   "relief": 0.72,
+   "section": "自然"
+  },
+  {
+   "id": "nat-reed",
+   "name": "芦苇鞘痕",
+   "tags": [
+    "茎节",
+    "草秆",
+    "禾草"
+   ],
+   "group": "树皮与茎秆",
+   "mode": "面内",
+   "rule": "斜向叶鞘在茎节附近收拢。",
+   "relief": -0.32,
+   "section": "自然"
+  },
+  {
+   "id": "nat-root",
+   "name": "气根分叉",
+   "tags": [
+    "树根",
+    "攀援",
+    "藤根"
+   ],
+   "group": "树皮与茎秆",
+   "mode": "局部",
+   "rule": "根系由上向下分叉，主根略粗。",
+   "relief": 0.96,
+   "section": "自然"
+  },
+  {
+   "id": "nat-resin",
+   "name": "树脂挂滴",
+   "tags": [
+    "琥珀",
+    "松脂",
+    "树液"
+   ],
+   "group": "树皮与茎秆",
+   "mode": "局部",
+   "rule": "沿重力方向拉长，滴端保留鼓包。",
+   "relief": 0.91,
+   "section": "自然"
+  },
+  {
+   "id": "nat-strata",
+   "name": "砂岩层理",
+   "tags": [
+    "砂岩",
+    "沉积岩",
+    "岩壁"
+   ],
+   "group": "岩层与石材",
+   "mode": "面内",
+   "rule": "层带跟随沉积面起伏。",
+   "relief": 0.41,
+   "section": "自然"
+  },
+  {
+   "id": "nat-fold",
+   "name": "片麻岩褶皱",
+   "tags": [
+    "变质岩",
+    "褶曲",
+    "石带"
+   ],
+   "group": "岩层与石材",
+   "mode": "面内",
+   "rule": "压褶处保留细密暗带。",
+   "relief": 0.3,
+   "section": "自然"
+  },
+  {
+   "id": "nat-slate",
+   "name": "板岩劈理",
+   "tags": [
+    "页岩",
+    "薄片",
+    "岩板"
+   ],
+   "group": "岩层与石材",
+   "mode": "面内",
+   "rule": "片缝顺着石板的剥离方向。",
+   "relief": -0.68,
+   "section": "自然"
+  },
+  {
+   "id": "nat-travertine",
+   "name": "洞石带孔",
+   "tags": [
+    "石灰华",
+    "石灰岩",
+    "孔洞"
+   ],
+   "group": "岩层与石材",
+   "mode": "面内",
+   "rule": "凹孔在沉积带内成簇。",
+   "relief": -0.94,
+   "section": "自然"
+  },
+  {
+   "id": "nat-granite",
+   "name": "花岗岩晶斑",
+   "tags": [
+    "长石",
+    "黑云母",
+    "麻石"
+   ],
+   "group": "岩层与石材",
+   "mode": "面内",
+   "rule": "颗粒多级混合，磨面压低起伏。",
+   "relief": 0.21,
+   "section": "自然"
+  },
+  {
+   "id": "nat-breccia",
+   "name": "角砾胶结",
+   "tags": [
+    "碎石",
+    "角砾岩",
+    "岩屑"
+   ],
+   "group": "岩层与石材",
+   "mode": "面内",
+   "rule": "棱角碎块之间露出胶结物。",
+   "relief": 0.43,
+   "section": "自然"
+  },
+  {
+   "id": "nat-vesicle",
+   "name": "火山气孔",
+   "tags": [
+    "浮石",
+    "熔岩",
+    "多孔玄武岩"
+   ],
+   "group": "岩层与石材",
+   "mode": "面内",
+   "rule": "大孔之间穿插细小气泡。",
+   "relief": -1.13,
+   "section": "自然"
+  },
+  {
+   "id": "nat-karst",
+   "name": "溶蚀沟槽",
+   "tags": [
+    "喀斯特",
+    "石灰岩",
+    "水蚀"
+   ],
+   "group": "岩层与石材",
+   "mode": "面内",
+   "rule": "顺坡延伸，深沟两侧留缓肩。",
+   "relief": -0.9,
+   "section": "自然"
+  },
+  {
+   "id": "nat-marble",
+   "name": "大理石乱脉",
+   "tags": [
+    "云石",
+    "石纹",
+    "矿脉"
+   ],
+   "group": "岩层与石材",
+   "mode": "面内",
+   "rule": "主脉周围带出断续细纹。",
+   "relief": 0,
+   "section": "自然"
+  },
+  {
+   "id": "nat-basalt",
+   "name": "玄武岩柱端",
+   "tags": [
+    "柱状节理",
+    "六角石",
+    "岩柱"
+   ],
+   "group": "岩层与石材",
+   "mode": "面内",
+   "rule": "依柱端大小调整缝宽。",
+   "relief": -0.92,
+   "section": "自然"
+  },
+  {
+   "id": "nat-agate",
+   "name": "玛瑙同心带",
+   "tags": [
+    "玉髓",
+    "缠丝",
+    "宝石"
+   ],
+   "group": "矿物与宝石",
+   "mode": "局部",
+   "rule": "沿晶洞外缘逐层包裹。",
+   "relief": 0,
+   "section": "自然"
+  },
+  {
+   "id": "nat-malachite",
+   "name": "孔雀石眼",
+   "tags": [
+    "铜矿",
+    "眼状矿纹",
+    "绿矿"
+   ],
+   "group": "矿物与宝石",
+   "mode": "面内",
+   "rule": "多个斑眼彼此挤压。",
+   "relief": 0,
+   "section": "自然"
+  },
+  {
+   "id": "nat-quartz",
+   "name": "水晶棱柱",
+   "tags": [
+    "石英",
+    "晶簇",
+    "晶面"
+   ],
+   "group": "矿物与宝石",
+   "mode": "面内",
+   "rule": "晶面保持平整，尖端方向错开。",
+   "relief": 0.82,
+   "section": "自然"
+  },
+  {
+   "id": "nat-pyrite",
+   "name": "黄铁矿方晶",
+   "tags": [
+    "立方晶",
+    "黄铁矿",
+    "矿石"
+   ],
+   "group": "矿物与宝石",
+   "mode": "面内",
+   "rule": "方晶面保留交替条纹。",
+   "relief": 0.91,
+   "section": "自然"
+  },
+  {
+   "id": "nat-mica",
+   "name": "云母闪片",
+   "tags": [
+    "片晶",
+    "花岗石",
+    "亮片"
+   ],
+   "group": "矿物与宝石",
+   "mode": "面内",
+   "rule": "利用片状分布控制光泽。",
+   "relief": 0.29,
+   "section": "自然"
+  },
+  {
+   "id": "nat-rutile",
+   "name": "发晶针束",
+   "tags": [
+    "金红石",
+    "针晶",
+    "水晶"
+   ],
+   "group": "矿物与宝石",
+   "mode": "面内",
+   "rule": "针束包裹在晶体内部。",
+   "relief": 0,
+   "section": "自然"
+  },
+  {
+   "id": "nat-geode",
+   "name": "晶洞内壁",
+   "tags": [
+    "紫晶洞",
+    "空腔",
+    "晶簇"
+   ],
+   "group": "矿物与宝石",
+   "mode": "局部",
+   "rule": "碎晶只沿空腔内壁聚集。",
+   "relief": 0.88,
+   "section": "自然"
+  },
+  {
+   "id": "nat-jade",
+   "name": "玉石飘花",
+   "tags": [
+    "翡翠",
+    "玉髓",
+    "色根"
+   ],
+   "group": "矿物与宝石",
+   "mode": "面内",
+   "rule": "色根随云絮聚散，压低表面起伏。",
+   "relief": 0,
+   "section": "自然"
+  },
+  {
+   "id": "nat-opal",
+   "name": "蛋白石碎彩",
+   "tags": [
+    "欧泊",
+    "火彩",
+    "宝石"
+   ],
+   "group": "矿物与宝石",
+   "mode": "面内",
+   "rule": "碎彩作为分区遮罩，另设角度响应。",
+   "relief": 0,
+   "section": "自然"
+  },
+  {
+   "id": "nat-stalactite",
+   "name": "钟乳石流帘",
+   "tags": [
+    "钙华",
+    "石幔",
+    "洞穴"
+   ],
+   "group": "矿物与宝石",
+   "mode": "面内",
+   "rule": "层叠垂幔朝重力方向展开。",
+   "relief": 0.84,
+   "section": "自然"
+  },
+  {
+   "id": "nat-dune",
+   "name": "沙丘脊线",
+   "tags": [
+    "沙漠",
+    "风成",
+    "沙脊"
+   ],
+   "group": "沙土与地貌",
+   "mode": "面内",
+   "rule": "统一背风陡坡的朝向。",
+   "relief": 0.82,
+   "section": "自然"
+  },
+  {
+   "id": "nat-ripple",
+   "name": "潮滩沙波",
+   "tags": [
+    "滩涂",
+    "沙纹",
+    "浅滩"
+   ],
+   "group": "沙土与地貌",
+   "mode": "面内",
+   "rule": "分叉波纹沿潮流转折。",
+   "relief": 0.54,
+   "section": "自然"
+  },
+  {
+   "id": "nat-clay",
+   "name": "干泥翘边",
+   "tags": [
+    "泥裂",
+    "干涸",
+    "黏土"
+   ],
+   "group": "沙土与地貌",
+   "mode": "面内",
+   "rule": "突出泥片卷边，裂隙处留暗。",
+   "relief": 0.73,
+   "section": "自然"
+  },
+  {
+   "id": "nat-loam",
+   "name": "团粒壤土",
+   "tags": [
+    "田土",
+    "土块",
+    "耕地"
+   ],
+   "group": "沙土与地貌",
+   "mode": "面内",
+   "rule": "土团中夹杂疏松细粒。",
+   "relief": 0.93,
+   "section": "自然"
+  },
+  {
+   "id": "nat-gravel",
+   "name": "河床卵石",
+   "tags": [
+    "砾石",
+    "鹅卵石",
+    "河滩"
+   ],
+   "group": "沙土与地貌",
+   "mode": "面内",
+   "rule": "卵石之间留砂砾缝。",
+   "relief": 1.06,
+   "section": "自然"
+  },
+  {
+   "id": "nat-saltpan",
+   "name": "盐滩棱边",
+   "tags": [
+    "盐碱地",
+    "盐壳",
+    "盐湖"
+   ],
+   "group": "沙土与地貌",
+   "mode": "面内",
+   "rule": "交汇处堆积更厚的结晶。",
+   "relief": 0.64,
+   "section": "自然"
+  },
+  {
+   "id": "nat-terrace",
+   "name": "梯田等高线",
+   "tags": [
+    "山坡",
+    "等高",
+    "地形"
+   ],
+   "group": "沙土与地貌",
+   "mode": "面内",
+   "rule": "田埂围绕坡面高程展开。",
+   "relief": 0.69,
+   "section": "自然"
+  },
+  {
+   "id": "nat-furrow",
+   "name": "翻耕垄沟",
+   "tags": [
+    "农田",
+    "犁沟",
+    "土垄"
+   ],
+   "group": "沙土与地貌",
+   "mode": "面内",
+   "rule": "顺耕作方向铺开，打散土块边界。",
+   "relief": 1.13,
+   "section": "自然"
+  },
+  {
+   "id": "nat-rill",
+   "name": "雨蚀冲沟",
+   "tags": [
+    "冲刷",
+    "坡面",
+    "水道"
+   ],
+   "group": "沙土与地貌",
+   "mode": "局部",
+   "rule": "支沟沿坡面汇入主沟。",
+   "relief": -0.98,
+   "section": "自然"
+  },
+  {
+   "id": "nat-crater",
+   "name": "撞击环坑",
+   "tags": [
+    "陨石坑",
+    "月表",
+    "火山口"
+   ],
+   "group": "沙土与地貌",
+   "mode": "局部",
+   "rule": "外圈堆积喷出物，坑底留空。",
+   "relief": 0.88,
+   "section": "自然"
+  },
+  {
+   "id": "nat-caustic",
+   "name": "水底焦散",
+   "tags": [
+    "泳池",
+    "折射",
+    "水光"
+   ],
+   "group": "水面与水迹",
+   "mode": "面内",
+   "rule": "用于照明遮罩，保持底面法线。",
+   "relief": 0,
+   "section": "自然"
+  },
+  {
+   "id": "nat-drop",
+   "name": "落水涟漪",
+   "tags": [
+    "雨滴",
+    "同心波",
+    "水环"
+   ],
+   "group": "水面与水迹",
+   "mode": "局部",
+   "rule": "从落点向外逐渐衰减。",
+   "relief": 0.43,
+   "section": "自然"
+  },
+  {
+   "id": "nat-crosswave",
+   "name": "交叠波场",
+   "tags": [
+    "干涉",
+    "水面",
+    "双波源"
+   ],
+   "group": "水面与水迹",
+   "mode": "面内",
+   "rule": "两处波源处于同一水面。",
+   "relief": 0.34,
+   "section": "自然"
+  },
+  {
+   "id": "nat-foam",
+   "name": "浪花泡沫",
+   "tags": [
+    "海浪",
+    "白沫",
+    "泡膜"
+   ],
+   "group": "水面与水迹",
+   "mode": "面内",
+   "rule": "泡膜聚在浪尖，保留大小气孔。",
+   "relief": 0.46,
+   "section": "自然"
+  },
+  {
+   "id": "nat-meniscus",
+   "name": "贴壁弯月面",
+   "tags": [
+    "水边",
+    "液面",
+    "液膜"
+   ],
+   "group": "水面与水迹",
+   "mode": "沿边",
+   "rule": "对准容器内壁接触线。",
+   "relief": 0.53,
+   "section": "自然"
+  },
+  {
+   "id": "nat-surf",
+   "name": "浪花前缘",
+   "tags": [
+    "沙滩",
+    "海岸",
+    "潮沫"
+   ],
+   "group": "水面与水迹",
+   "mode": "沿边",
+   "rule": "泡沫在水线内侧断续展开。",
+   "relief": 0.37,
+   "section": "自然"
+  },
+  {
+   "id": "nat-droplet",
+   "name": "凝露水珠",
+   "tags": [
+    "冷凝",
+    "露水",
+    "水滴"
+   ],
+   "group": "水面与水迹",
+   "mode": "面内",
+   "rule": "水珠中间鼓起，向边缘收紧。",
+   "relief": 1.05,
+   "section": "自然"
+  },
+  {
+   "id": "nat-waterfall",
+   "name": "瀑布流丝",
+   "tags": [
+    "瀑布",
+    "水帘",
+    "急流"
+   ],
+   "group": "水面与水迹",
+   "mode": "面内",
+   "rule": "细丝在下落方向分束。",
+   "relief": 0.45,
+   "section": "自然"
+  },
+  {
+   "id": "nat-whirlpool",
+   "name": "水面旋流",
+   "tags": [
+    "涡流",
+    "漩涡",
+    "河面"
+   ],
+   "group": "水面与水迹",
+   "mode": "局部",
+   "rule": "旋臂围绕中心收拢。",
+   "relief": 0.4,
+   "section": "自然"
+  },
+  {
+   "id": "nat-wake",
+   "name": "船尾波",
+   "tags": [
+    "船迹",
+    "尾流",
+    "航道"
+   ],
+   "group": "水面与水迹",
+   "mode": "局部",
+   "rule": "尖端朝船头，波列向后展开。",
+   "relief": 0.52,
+   "section": "自然"
+  },
+  {
+   "id": "nat-snowflake",
+   "name": "六枝雪晶",
+   "tags": [
+    "雪花",
+    "冰晶",
+    "霜花"
+   ],
+   "group": "冰霜与积雪",
+   "mode": "局部",
+   "rule": "单枚晶体可用于近景特写。",
+   "relief": 0.64,
+   "section": "自然"
+  },
+  {
+   "id": "nat-frost",
+   "name": "窗霜羽枝",
+   "tags": [
+    "玻璃",
+    "冰花",
+    "树挂"
+   ],
+   "group": "冰霜与积雪",
+   "mode": "面内",
+   "rule": "羽枝从低温边缘向内生长。",
+   "relief": 0.56,
+   "section": "自然"
+  },
+  {
+   "id": "nat-icicle",
+   "name": "冰挂尖锥",
+   "tags": [
+    "冰柱",
+    "屋檐",
+    "冰凌"
+   ],
+   "group": "冰霜与积雪",
+   "mode": "沿边",
+   "rule": "尖锥向下，外轮廓另配几何。",
+   "relief": 1.2,
+   "section": "自然"
+  },
+  {
+   "id": "nat-glacier",
+   "name": "冰川裂隙",
+   "tags": [
+    "冰隙",
+    "冰原",
+    "冰河"
+   ],
+   "group": "冰霜与积雪",
+   "mode": "面内",
+   "rule": "裂隙在受拉带成排展开。",
+   "relief": -1.1,
+   "section": "自然"
+  },
+  {
+   "id": "nat-pack",
+   "name": "浮冰断片",
+   "tags": [
+    "冰排",
+    "海冰",
+    "冰块"
+   ],
+   "group": "冰霜与积雪",
+   "mode": "面内",
+   "rule": "浮冰块之间保留开阔水道。",
+   "relief": 0.72,
+   "section": "自然"
+  },
+  {
+   "id": "nat-ice-air",
+   "name": "封冻气泡",
+   "tags": [
+    "湖冰",
+    "气柱",
+    "冰泡"
+   ],
+   "group": "冰霜与积雪",
+   "mode": "面内",
+   "rule": "气泡在透明冰层内部叠放。",
+   "relief": 0,
+   "section": "自然"
+  },
+  {
+   "id": "nat-snowbank",
+   "name": "檐边积雪",
+   "tags": [
+    "积雪",
+    "雪檐",
+    "覆雪"
+   ],
+   "group": "冰霜与积雪",
+   "mode": "沿边",
+   "rule": "积雪在朝上的边缘连成厚带。",
+   "relief": 1.21,
+   "section": "自然"
+  },
+  {
+   "id": "nat-sastrugi",
+   "name": "风蚀雪脊",
+   "tags": [
+    "风吹雪",
+    "雪垄",
+    "风积"
+   ],
+   "group": "冰霜与积雪",
+   "mode": "面内",
+   "rule": "梭形脊线顺强风延伸。",
+   "relief": 0.83,
+   "section": "自然"
+  },
+  {
+   "id": "nat-hoar",
+   "name": "针状白霜",
+   "tags": [
+    "白霜",
+    "霜针",
+    "冻雾"
+   ],
+   "group": "冰霜与积雪",
+   "mode": "面内",
+   "rule": "针晶成簇，底层保留空隙。",
+   "relief": 0.61,
+   "section": "自然"
+  },
+  {
+   "id": "nat-blackice",
+   "name": "冰面放射裂",
+   "tags": [
+    "冰湖",
+    "冰裂",
+    "破冰"
+   ],
+   "group": "冰霜与积雪",
+   "mode": "局部",
+   "rule": "裂线从承压中心向外延伸。",
+   "relief": -0.57,
+   "section": "自然"
+  },
+  {
+   "id": "nat-pinnate",
+   "name": "羽状叶脉",
+   "tags": [
+    "叶筋",
+    "树叶",
+    "侧脉"
+   ],
+   "group": "叶片与植被",
+   "mode": "局部",
+   "rule": "主脉顺叶柄，次脉逐渐收细。",
+   "relief": 0.41,
+   "section": "自然"
+  },
+  {
+   "id": "nat-lotus",
+   "name": "荷叶辐脉",
+   "tags": [
+    "莲叶",
+    "叶脉",
+    "荷塘"
+   ],
+   "group": "叶片与植被",
+   "mode": "局部",
+   "rule": "以叶柄着生点为放射中心。",
+   "relief": 0.42,
+   "section": "自然"
+  },
+  {
+   "id": "nat-grass",
+   "name": "草叶平行脉",
+   "tags": [
+    "禾本科",
+    "细脉",
+    "草茎"
+   ],
+   "group": "叶片与植被",
+   "mode": "面内",
+   "rule": "由叶基到叶尖平行延伸。",
+   "relief": 0.32,
+   "section": "自然"
+  },
+  {
+   "id": "nat-fern",
+   "name": "蕨叶羽片",
+   "tags": [
+    "蕨类",
+    "羽叶",
+    "林下"
+   ],
+   "group": "叶片与植被",
+   "mode": "局部",
+   "rule": "沿中轴交替排布小叶片。",
+   "relief": 0.49,
+   "section": "自然"
+  },
+  {
+   "id": "nat-monstera",
+   "name": "龟背竹裂孔",
+   "tags": [
+    "天南星科",
+    "叶孔",
+    "热带"
+   ],
+   "group": "叶片与植被",
+   "mode": "局部",
+   "rule": "裂孔顺叶脉排列，镂空另接透明度。",
+   "relief": -0.5,
+   "section": "自然"
+  },
+  {
+   "id": "nat-ginkgo",
+   "name": "银杏扇脉",
+   "tags": [
+    "扇叶",
+    "叉状",
+    "叶脉"
+   ],
+   "group": "叶片与植被",
+   "mode": "局部",
+   "rule": "叶脉从叶柄分叉至扇缘。",
+   "relief": 0.38,
+   "section": "自然"
+  },
+  {
+   "id": "nat-reticle",
+   "name": "网状细脉",
+   "tags": [
+    "叶肉",
+    "叶脉",
+    "细胞"
+   ],
+   "group": "叶片与植被",
+   "mode": "面内",
+   "rule": "主网内部再铺细小支脉。",
+   "relief": 0.34,
+   "section": "自然"
+  },
+  {
+   "id": "nat-lichen",
+   "name": "地衣轮斑",
+   "tags": [
+    "岩生地衣",
+    "树衣",
+    "斑块"
+   ],
+   "group": "叶片与植被",
+   "mode": "面内",
+   "rule": "边缘浅裂，中心保留裸露区。",
+   "relief": 0.46,
+   "section": "自然"
+  },
+  {
+   "id": "nat-moss",
+   "name": "绒苔团簇",
+   "tags": [
+    "苔藓",
+    "青苔",
+    "潮湿"
+   ],
+   "group": "叶片与植被",
+   "mode": "面内",
+   "rule": "短绒团在潮湿区聚集。",
+   "relief": 0.87,
+   "section": "自然"
+  },
+  {
+   "id": "nat-ivy",
+   "name": "藤蔓对叶",
+   "tags": [
+    "常春藤",
+    "蔓生",
+    "叶片"
+   ],
+   "group": "叶片与植被",
+   "mode": "局部",
+   "rule": "让茎蔓顺攀爬路线起伏。",
+   "relief": 0.54,
+   "section": "自然"
+  },
+  {
+   "id": "nat-citrus",
+   "name": "柑橘油胞",
+   "tags": [
+    "橙皮",
+    "柚皮",
+    "油腺"
+   ],
+   "group": "花果与种子",
+   "mode": "面内",
+   "rule": "小油胞夹在起伏果皮间。",
+   "relief": -0.46,
+   "section": "自然"
+  },
+  {
+   "id": "nat-melon",
+   "name": "哈密瓜网纹",
+   "tags": [
+    "甜瓜",
+    "瓜皮",
+    "果皮"
+   ],
+   "group": "花果与种子",
+   "mode": "面内",
+   "rule": "网纹隆起，交界处略增厚。",
+   "relief": 0.63,
+   "section": "自然"
+  },
+  {
+   "id": "nat-strawberry",
+   "name": "草莓籽窝",
+   "tags": [
+    "瘦果",
+    "草莓",
+    "果粒"
+   ],
+   "group": "花果与种子",
+   "mode": "面内",
+   "rule": "籽窝围住凸起的小籽。",
+   "relief": -0.62,
+   "section": "自然"
+  },
+  {
+   "id": "nat-pineapple",
+   "name": "菠萝果眼",
+   "tags": [
+    "凤梨",
+    "果眼",
+    "鳞状"
+   ],
+   "group": "花果与种子",
+   "mode": "面内",
+   "rule": "斜向相连的果眼中留出芽点。",
+   "relief": 0.83,
+   "section": "自然"
+  },
+  {
+   "id": "nat-slice",
+   "name": "柑橘瓣膜",
+   "tags": [
+    "橙子",
+    "横切面",
+    "果肉"
+   ],
+   "group": "花果与种子",
+   "mode": "局部",
+   "rule": "瓣膜延伸到外皮内侧。",
+   "relief": 0.37,
+   "section": "自然"
+  },
+  {
+   "id": "nat-sunflower",
+   "name": "葵花籽盘",
+   "tags": [
+    "葵花",
+    "向日葵",
+    "螺旋"
+   ],
+   "group": "花果与种子",
+   "mode": "局部",
+   "rule": "籽粒按两组螺旋交织。",
+   "relief": 0.72,
+   "section": "自然"
+  },
+  {
+   "id": "nat-kiwi",
+   "name": "猕猴桃籽环",
+   "tags": [
+    "奇异果",
+    "果心",
+    "种子"
+   ],
+   "group": "花果与种子",
+   "mode": "局部",
+   "rule": "深色种子围绕浅色髓心。",
+   "relief": 0.23,
+   "section": "自然"
+  },
+  {
+   "id": "nat-pomegranate",
+   "name": "石榴籽粒",
+   "tags": [
+    "浆果",
+    "果粒",
+    "果肉"
+   ],
+   "group": "花果与种子",
+   "mode": "面内",
+   "rule": "籽粒挤压处保留薄膜。",
+   "relief": 0.88,
+   "section": "自然"
+  },
+  {
+   "id": "nat-daisy",
+   "name": "雏菊舌瓣",
+   "tags": [
+    "菊花",
+    "花瓣",
+    "花盘"
+   ],
+   "group": "花果与种子",
+   "mode": "局部",
+   "rule": "花瓣从花盘边缘向外舒展。",
+   "relief": 0.63,
+   "section": "自然"
+  },
+  {
+   "id": "nat-pollen",
+   "name": "花粉刺粒",
+   "tags": [
+    "花药",
+    "花粉",
+    "刺球"
+   ],
+   "group": "花果与种子",
+   "mode": "面内",
+   "rule": "近景保留颗粒边缘短刺。",
+   "relief": 0.51,
+   "section": "自然"
+  },
+  {
+   "id": "nat-zebra",
+   "name": "斑马条带",
+   "tags": [
+    "斑马",
+    "兽皮",
+    "条纹"
+   ],
+   "group": "兽皮与毛发",
+   "mode": "面内",
+   "rule": "条带随躯干弧度偏转。",
+   "relief": 0,
+   "section": "自然"
+  },
+  {
+   "id": "nat-tiger",
+   "name": "虎皮尖纹",
+   "tags": [
+    "老虎",
+    "虎斑",
+    "条纹"
+   ],
+   "group": "兽皮与毛发",
+   "mode": "面内",
+   "rule": "斑纹从背脊向体侧收尖。",
+   "relief": 0,
+   "section": "自然"
+  },
+  {
+   "id": "nat-leopard",
+   "name": "豹纹玫瑰斑",
+   "tags": [
+    "花豹",
+    "豹斑",
+    "兽纹"
+   ],
+   "group": "兽皮与毛发",
+   "mode": "面内",
+   "rule": "环斑保留不闭合缺口。",
+   "relief": 0,
+   "section": "自然"
+  },
+  {
+   "id": "nat-giraffe",
+   "name": "长颈鹿斑块",
+   "tags": [
+    "长颈鹿",
+    "兽斑",
+    "网纹"
+   ],
+   "group": "兽皮与毛发",
+   "mode": "面内",
+   "rule": "斑块之间留浅色网带。",
+   "relief": 0,
+   "section": "自然"
+  },
+  {
+   "id": "nat-cow",
+   "name": "奶牛云斑",
+   "tags": [
+    "牛皮",
+    "荷斯坦",
+    "奶牛"
+   ],
+   "group": "兽皮与毛发",
+   "mode": "面内",
+   "rule": "大块斑纹边缘留少量碎斑。",
+   "relief": 0,
+   "section": "自然"
+  },
+  {
+   "id": "nat-fawn",
+   "name": "幼鹿背斑",
+   "tags": [
+    "梅花鹿",
+    "白斑",
+    "鹿皮"
+   ],
+   "group": "兽皮与毛发",
+   "mode": "面内",
+   "rule": "白点沿背脊两侧成行。",
+   "relief": 0,
+   "section": "自然"
+  },
+  {
+   "id": "nat-fur",
+   "name": "针毛分束",
+   "tags": [
+    "狼毛",
+    "皮草",
+    "毛流"
+   ],
+   "group": "兽皮与毛发",
+   "mode": "面内",
+   "rule": "粗针毛随下层绒毛分束。",
+   "relief": 0.54,
+   "section": "自然"
+  },
+  {
+   "id": "nat-whorl",
+   "name": "毛流旋心",
+   "tags": [
+    "发旋",
+    "毛发",
+    "头皮"
+   ],
+   "group": "兽皮与毛发",
+   "mode": "局部",
+   "rule": "发束绕旋心改变方向。",
+   "relief": 0.48,
+   "section": "自然"
+  },
+  {
+   "id": "nat-fleece",
+   "name": "羊毛卷束",
+   "tags": [
+    "羊羔毛",
+    "绒卷",
+    "卷毛"
+   ],
+   "group": "兽皮与毛发",
+   "mode": "面内",
+   "rule": "卷束间留暗缝，避免整面发亮。",
+   "relief": 0.73,
+   "section": "自然"
+  },
+  {
+   "id": "nat-hide",
+   "name": "象皮褶沟",
+   "tags": [
+    "象皮",
+    "厚皮",
+    "皱褶"
+   ],
+   "group": "兽皮与毛发",
+   "mode": "面内",
+   "rule": "主皱褶围绕关节弯折。",
+   "relief": -0.81,
+   "section": "自然"
+  },
+  {
+   "id": "nat-carp",
+   "name": "鲤鱼圆鳞",
+   "tags": [
+    "鱼鳞",
+    "圆鳞",
+    "鲤鱼"
+   ],
+   "group": "鳞片与甲羽",
+   "mode": "面内",
+   "rule": "鳞片下弧沿鱼身叠压。",
+   "relief": 0.54,
+   "section": "自然"
+  },
+  {
+   "id": "nat-snake",
+   "name": "蛇腹横鳞",
+   "tags": [
+    "爬虫",
+    "腹板",
+    "蛇皮"
+   ],
+   "group": "鳞片与甲羽",
+   "mode": "面内",
+   "rule": "腹板横贯腹面，中间略宽。",
+   "relief": 0.69,
+   "section": "自然"
+  },
+  {
+   "id": "nat-viper",
+   "name": "蝮蛇菱鳞",
+   "tags": [
+    "蛇皮",
+    "背鳞",
+    "蛇纹"
+   ],
+   "group": "鳞片与甲羽",
+   "mode": "面内",
+   "rule": "每片菱鳞中央带纵脊。",
+   "relief": 0.66,
+   "section": "自然"
+  },
+  {
+   "id": "nat-croc",
+   "name": "鳄鱼背甲",
+   "tags": [
+    "鳄鱼皮",
+    "骨板",
+    "甲片"
+   ],
+   "group": "鳞片与甲羽",
+   "mode": "面内",
+   "rule": "方形甲板中部保留硬脊。",
+   "relief": 0.98,
+   "section": "自然"
+  },
+  {
+   "id": "nat-turtle",
+   "name": "龟甲生长纹",
+   "tags": [
+    "龟壳",
+    "盾片",
+    "甲壳"
+   ],
+   "group": "鳞片与甲羽",
+   "mode": "面内",
+   "rule": "生长纹贴合盾片轮廓。",
+   "relief": 0.69,
+   "section": "自然"
+  },
+  {
+   "id": "nat-feather",
+   "name": "羽轴斜枝",
+   "tags": [
+    "羽毛",
+    "鸟羽",
+    "羽枝"
+   ],
+   "group": "鳞片与甲羽",
+   "mode": "局部",
+   "rule": "羽枝沿中央羽轴向两侧斜伸。",
+   "relief": 0.52,
+   "section": "自然"
+  },
+  {
+   "id": "nat-peacock",
+   "name": "孔雀眼羽",
+   "tags": [
+    "尾羽",
+    "翠羽",
+    "眼斑"
+   ],
+   "group": "鳞片与甲羽",
+   "mode": "局部",
+   "rule": "内斑略向羽根偏移。",
+   "relief": 0,
+   "section": "自然"
+  },
+  {
+   "id": "nat-quill",
+   "name": "羽端横斑",
+   "tags": [
+    "横斑",
+    "羽尖",
+    "飞羽"
+   ],
+   "group": "鳞片与甲羽",
+   "mode": "局部",
+   "rule": "深浅横斑沿羽轴两侧错开。",
+   "relief": 0,
+   "section": "自然"
+  },
+  {
+   "id": "nat-wing",
+   "name": "蝶翼鳞粉",
+   "tags": [
+    "蝴蝶",
+    "粉鳞",
+    "翅膀"
+   ],
+   "group": "鳞片与甲羽",
+   "mode": "面内",
+   "rule": "翅鳞末端保留齿状轮廓。",
+   "relief": 0.4,
+   "section": "自然"
+  },
+  {
+   "id": "nat-carapace",
+   "name": "甲虫鞘翅",
+   "tags": [
+    "甲壳虫",
+    "虫翅",
+    "鞘翅"
+   ],
+   "group": "鳞片与甲羽",
+   "mode": "局部",
+   "rule": "点刻纵列对称分布在翅缝两侧。",
+   "relief": -0.63,
+   "section": "自然"
+  },
+  {
+   "id": "nat-scallop",
+   "name": "扇贝放射肋",
+   "tags": [
+    "扇贝",
+    "贝壳",
+    "海贝"
+   ],
+   "group": "贝壳与海生物",
+   "mode": "局部",
+   "rule": "放射肋从铰合端展开。",
+   "relief": 0.94,
+   "section": "自然"
+  },
+  {
+   "id": "nat-oyster",
+   "name": "牡蛎层唇",
+   "tags": [
+    "生蚝",
+    "牡蛎",
+    "贝壳"
+   ],
+   "group": "贝壳与海生物",
+   "mode": "局部",
+   "rule": "壳层不均匀叠生。",
+   "relief": 0.8,
+   "section": "自然"
+  },
+  {
+   "id": "nat-nautilus",
+   "name": "鹦鹉螺隔室",
+   "tags": [
+    "螺旋",
+    "贝壳",
+    "螺室"
+   ],
+   "group": "贝壳与海生物",
+   "mode": "局部",
+   "rule": "隔室宽度随螺旋向外增大。",
+   "relief": 0.61,
+   "section": "自然"
+  },
+  {
+   "id": "nat-cowrie",
+   "name": "宝螺齿沟",
+   "tags": [
+    "宝螺",
+    "齿纹",
+    "海贝"
+   ],
+   "group": "贝壳与海生物",
+   "mode": "局部",
+   "rule": "齿沟在壳口两侧相对排列。",
+   "relief": -0.64,
+   "section": "自然"
+  },
+  {
+   "id": "nat-urchin",
+   "name": "海胆疣粒",
+   "tags": [
+    "海胆",
+    "棘座",
+    "海生物"
+   ],
+   "group": "贝壳与海生物",
+   "mode": "局部",
+   "rule": "疣粒沿步带呈放射状排列。",
+   "relief": 0.84,
+   "section": "自然"
+  },
+  {
+   "id": "nat-starfish",
+   "name": "海星棘沟",
+   "tags": [
+    "海星",
+    "五腕",
+    "管足"
+   ],
+   "group": "贝壳与海生物",
+   "mode": "局部",
+   "rule": "步带沟从中心延伸到五腕。",
+   "relief": 0.64,
+   "section": "自然"
+  },
+  {
+   "id": "nat-brain",
+   "name": "脑珊瑚回沟",
+   "tags": [
+    "珊瑚",
+    "石珊瑚",
+    "脑纹"
+   ],
+   "group": "贝壳与海生物",
+   "mode": "面内",
+   "rule": "连续回沟之间留出圆钝脊。",
+   "relief": 0.86,
+   "section": "自然"
+  },
+  {
+   "id": "nat-polyp",
+   "name": "珊瑚虫杯",
+   "tags": [
+    "花珊瑚",
+    "珊瑚",
+    "礁石"
+   ],
+   "group": "贝壳与海生物",
+   "mode": "面内",
+   "rule": "杯口隔片围绕中央凹心。",
+   "relief": 0.92,
+   "section": "自然"
+  },
+  {
+   "id": "nat-barnacle",
+   "name": "藤壶锥口",
+   "tags": [
+    "海蛎",
+    "附着物",
+    "礁石"
+   ],
+   "group": "贝壳与海生物",
+   "mode": "面内",
+   "rule": "锥口中空，基部相互挤压。",
+   "relief": 1.18,
+   "section": "自然"
+  },
+  {
+   "id": "nat-kelp",
+   "name": "海带波褶",
+   "tags": [
+    "海草",
+    "海藻",
+    "裙带菜"
+   ],
+   "group": "贝壳与海生物",
+   "mode": "面内",
+   "rule": "带状褶边顺水流方向弯曲。",
+   "relief": 0.53,
+   "section": "自然"
+  }
+ ]
+}

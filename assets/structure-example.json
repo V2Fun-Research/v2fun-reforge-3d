@@ -1,0 +1,300 @@
+{
+  "kind": "articulated",
+  "basis": "Mechanical socket on a fork",
+  "features": {
+    "moving": true,
+    "stacked": true,
+    "obscured": true,
+    "openings": true
+  },
+  "study": {
+    "mode": "local",
+    "reason": "See behind the spindle",
+    "images": [
+      "evidence/study/a.png",
+      "evidence/study/b.png"
+    ],
+    "findings": "Spindle projects through the hole",
+    "uncertain": "Hidden retainer"
+  },
+  "size": [
+    400,
+    400
+  ],
+  "cloud": [
+    [
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "candidate": [
+    [
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "cameras": {
+    "front": {
+      "eye": [
+        0,
+        -8,
+        0
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "height": 4
+    },
+    "right": {
+      "eye": [
+        8,
+        0,
+        0
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "height": 4
+    },
+    "back": {
+      "eye": [
+        0,
+        8,
+        0
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "height": 4
+    }
+  },
+  "zones": {
+    "hinge": {
+      "role": "joint",
+      "construction": "Round pin through a bored side",
+      "chain": [
+        "Spindle",
+        "ForkRight"
+      ],
+      "fit": "slip fit",
+      "axis": "Y",
+      "clearance": "0.009 units"
+    },
+    "frame": {
+      "role": "body",
+      "construction": "Fork and rails"
+    }
+  },
+  "checks": [
+    {
+      "id": "window",
+      "zone": "frame",
+      "type": "gap",
+      "view": "front",
+      "box": [
+        80,
+        90,
+        320,
+        125
+      ],
+      "limits": [
+        179,
+        181
+      ],
+      "basis": "Measured window",
+      "direction": "x",
+      "cloud_delta": 0.002
+    },
+    {
+      "id": "wall",
+      "zone": "frame",
+      "type": "span",
+      "view": "right",
+      "box": [
+        120,
+        310,
+        295,
+        345
+      ],
+      "limits": [
+        59,
+        61
+      ],
+      "basis": "Measured wall",
+      "direction": "x",
+      "cloud_delta": 0.002
+    },
+    {
+      "id": "recess",
+      "zone": "frame",
+      "type": "step",
+      "view": "front",
+      "box": [
+        180,
+        310,
+        220,
+        340
+      ],
+      "limits": [
+        0.218,
+        0.222
+      ],
+      "basis": "Measured recess",
+      "support": [
+        127,
+        310,
+        160,
+        340
+      ],
+      "cloud_delta": 0.002
+    },
+    {
+      "id": "projection",
+      "zone": "hinge",
+      "type": "step",
+      "view": "front",
+      "box": [
+        305,
+        150,
+        325,
+        170
+      ],
+      "limits": [
+        -0.302,
+        -0.298
+      ],
+      "basis": "Measured projection",
+      "support": [
+        298,
+        86,
+        334,
+        111
+      ],
+      "cloud_delta": 0.002
+    },
+    {
+      "id": "pin_front",
+      "zone": "hinge",
+      "type": "exposed",
+      "view": "front",
+      "box": [
+        305,
+        150,
+        325,
+        170
+      ],
+      "limits": [
+        0.98,
+        1
+      ],
+      "basis": "Measured pin_front",
+      "parts": [
+        "Spindle"
+      ]
+    },
+    {
+      "id": "pin_back",
+      "zone": "hinge",
+      "type": "exposed",
+      "view": "back",
+      "box": [
+        75,
+        150,
+        95,
+        170
+      ],
+      "limits": [
+        0.98,
+        1
+      ],
+      "basis": "Measured pin_back",
+      "parts": [
+        "Spindle"
+      ]
+    },
+    {
+      "id": "pivot",
+      "zone": "hinge",
+      "type": "pivot",
+      "view": "front",
+      "box": [
+        285,
+        130,
+        345,
+        190
+      ],
+      "limits": [
+        0.01,
+        1.0
+      ],
+      "basis": "Projected shaft axis",
+      "parts": [
+        "Spindle"
+      ],
+      "center": [
+        315,
+        160
+      ],
+      "tolerance": 1.0
+    }
+  ],
+  "detail_regions": [
+    {
+      "zone": "hinge",
+      "parts": [
+        "Spindle"
+      ],
+      "feature_mm": 2.5,
+      "view": {"height_mm": 240, "height_px": 480, "texels_per_pixel": 1.1},
+      "probe_mm": 0.35,
+      "minimum_px": 3,
+      "reason": "Small exposed machining marks near the bearing rim"
+    }
+  ]
+}

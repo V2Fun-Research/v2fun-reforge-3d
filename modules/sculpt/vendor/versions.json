@@ -1,0 +1,70 @@
+{
+  "scenario-blender-sculpting": {
+    "repo": "https://github.com/scenario-labs/skills",
+    "commit": "208936255772598e9e64f83a5f6873ea882c474f",
+    "files": {
+      "upstream.md": {
+        "source": "skills/dcc/blender/scenario-blender-sculpting/SKILL.md",
+        "sha256": "7ac5f27f2ddd320f38f9d47993eedaa8f0e5988b0004ef64ea7d1e188bbdb699"
+      },
+      "references/critique.md": {
+        "source": "skills/dcc/blender/scenario-blender-sculpting/references/critique.md",
+        "sha256": "4289b53500cf6d20998276280c397132dd9b7532e4327796f5ec5c7698c4a2ef"
+      },
+      "references/expert-notes.md": {
+        "source": "skills/dcc/blender/scenario-blender-sculpting/references/expert-notes.md",
+        "sha256": "5d53505160bf048186e63f35cecc25800fd0389da10f094469a5c21028d599b5"
+      },
+      "references/procedures.md": {
+        "source": "skills/dcc/blender/scenario-blender-sculpting/references/procedures.md",
+        "sha256": "ea32ebb2682a90389fa760e76a6a52403a539b0af42c3e4cbddf948a0fcf4c6b"
+      },
+      "references/sources.md": {
+        "source": "skills/dcc/blender/scenario-blender-sculpting/references/sources.md",
+        "sha256": "a845b86bed121bf1f3c6c1c771b28f0198c1da8e2ea715d345f9dafa2fbcd7ed"
+      },
+      "scripts/bx_sculpt.py": {
+        "source": "skills/dcc/blender/scenario-blender-sculpting/scripts/bx_sculpt.py",
+        "sha256": "3921f0a2fde493be94ae0c454d3e5cafc1433e0dc5be08adc6763d78a3d4f603"
+      },
+      "LICENSE": {
+        "source": "LICENSE",
+        "sha256": "26f54ae8c2f3d1fb0e3f810a599e6fb51852d1f176b97578961826be3bb98cef"
+      },
+      "scripts/bx_gui.py": {
+        "source": "skills/dcc/blender/scenario-blender-expert/scripts/bx_gui.py",
+        "sha256": "d5c020f27d2714f7f773da30cfa190017be453a621bb45f1eccececa3a33d60c"
+      }
+    }
+  },
+  "blender-sculpting": {
+    "repo": "https://github.com/EL4CTEO/blender-skills",
+    "commit": "164b01d081a3a45920402b527c0dddb4b02a3b14",
+    "files": {
+      "upstream.md": {
+        "source": "skills/blender-sculpting/SKILL.md",
+        "sha256": "36f6ae8d17b29e600d40f3b800f52ad195714e61512dde393f64470655079165"
+      },
+      "agents/openai.yaml": {
+        "source": "skills/blender-sculpting/agents/openai.yaml",
+        "sha256": "f1ab0270569283522c61abd38238944745571734125aa83574ebe3f4f64c0344"
+      },
+      "references/forms-and-bake-sources.md": {
+        "source": "skills/blender-sculpting/references/forms-and-bake-sources.md",
+        "sha256": "e55ecdd43201ec1bc530e0a8529c405ea53b94e79bf0dfde8b67d9995f52815e"
+      },
+      "scripts/_bpyx.py": {
+        "source": "skills/blender-sculpting/scripts/_bpyx.py",
+        "sha256": "9f7934d3cc15d8da31c0a737290fab3e18fa0b64f11f3aba2c4c68a629f281bc"
+      },
+      "scripts/sculpt_ops.py": {
+        "source": "skills/blender-sculpting/scripts/sculpt_ops.py",
+        "sha256": "6adb0bcb4322900dad1b6f00c17c0f14507085e44017a3c162e26f29bcf8c7aa"
+      },
+      "LICENSE": {
+        "source": "LICENSE",
+        "sha256": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5"
+      }
+    }
+  }
+}

@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>__TITLE__ · 三方对照</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;color:#f1eee6;background:#141615;font:14px/1.5 "Segoe UI","Microsoft YaHei UI",sans-serif;--sage:#c5e0b5;--muted:#afb5ad}
+main{height:100vh;height:100dvh;min-height:385px;padding:0 clamp(12px,2vw,40px);display:flex;flex-direction:column;max-width:3000px;margin:auto}
+header,footer,.tools,nav,button,.tag,.angles,label,.links{display:flex;align-items:center;gap:10px}
+header,footer{justify-content:space-between;flex-wrap:wrap;padding:15px 0}
+h1{font-size:18px;font-weight:600;margin:0;letter-spacing:.07em;white-space:nowrap}h1 svg{color:var(--sage);vertical-align:middle;margin-right:11px}svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+nav,.zoom{border:1px solid #3b3d39;border-radius:10px;background:#20221f;gap:2px;padding:3px}
+button{font:inherit;white-space:nowrap;border:0;border-radius:7px;justify-content:center;padding:0 14px;height:34px;background:none;color:#cecfca;cursor:pointer;touch-action:manipulation}
+button[aria-pressed=true]{background:var(--sage);color:#20291e;font-weight:600}button:hover{background:#42473f;color:white}button:focus-visible{outline:2px solid var(--sage)}button:disabled{opacity:.42;cursor:default}input{accent-color:var(--sage);margin:0}input[type=range]{width:80px}
+label{font-size:13px;color:#c8cdc5;gap:6px;cursor:pointer}.tools{gap:18px}
+#stage{flex:1;min-height:0;display:flex;position:relative;border:1px solid #393d37;border-radius:12px;overflow:hidden;background:#1b1d1b}
+#canvas{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+.pane,#art{position:relative;flex:1 1 0;min-width:0;overflow:hidden;touch-action:none;}
+.pane{cursor:grab;background:transparent}.pane:active{cursor:grabbing}
+#stage:before{position:absolute;content:"";inset:0;background-image:radial-gradient(ellipse at 51% 43%,#424441,#252725 63%,#191b1a 96%);background-size:33.33333% 100%}
+#stage.wide:before{background-size:50% 100%}
+.pane:after{content:"";background:#484c45;position:absolute;inset:0 auto 0 0;width:1px}
+#art{background:#1a1a1a;touch-action:manipulation}
+#art img{width:100%;height:100%;object-fit:contain;display:block;position:absolute;user-select:none;pointer-events:none}
+.tag{position:absolute;top:16px;left:16px;gap:10px;background:#101210dd;border:1px solid #50534a98;backdrop-filter:blur(8px);font-weight:500;padding:6px 12px;border-radius:7px;font-size:13px;pointer-events:none}
+.tag b{font:600 11px Consolas;color:#ccdbbe;letter-spacing:.06em;border-right:1px solid #ffffff32;padding-right:10px}.tag.final b{color:#abe891}
+.missing{position:absolute;left:50%;bottom:16px;transform:translate(-50%,0);text-align:center;width:max-content;max-width:94%;font-size:12px;background:#151615e6;border-radius:6px;color:#f3d59e;padding:6px 9px}
+#status{position:absolute;inset:0 0 0 33.333%;display:grid;place-items:center;z-index:3;background-color:#1d201efa;color:#cadcc4}
+output{font:14px Consolas,monospace;min-width:50px;text-align:center}
+footer button{padding:0 10px}#spin{border:1px solid #454940}.links{font-size:12px;color:var(--muted)}.angles{gap:4px;flex-wrap:wrap}
+#showart{font-size:13px;border:1px solid #474d44}.zoom button{font-size:20px;height:29px;width:30px}
+@media(max-width:1200px){footer .links{display:none}header,footer{gap:9px;padding:11px 0}button{padding:0 10px}.tools{gap:10px}}
+@media(max-width:980px){nav{order:3;width:100%}nav button{flex:1;padding:0 5px;height:28px}header{font-size:13px}footer{font-size:12px}.tag{top:9px;left:9px;padding:5px 9px;gap:6px}.tag b{padding-right:6px}.angles{gap:3px}footer button{padding:0 7px}h1{font-size:16px}}
+@media(max-width:700px) and (orientation:portrait){.tag{font-size:11px;top:6px;left:5px;padding:3px 5px}.tag b{display:none}.angles{width:100%;justify-content:space-between}.angles button{padding:0 5px;height:28px}h1 svg{display:none}h1{font-size:14px}.tools label{font-size:11px}.tools{gap:6px}input[type=range]{width:48px}nav button{font-size:12px;padding:0 3px}.missing{font-size:10px}footer,header{padding:9px 0;gap:7px}#showart{font-size:12px}.links{display:none}.zoom{margin-left:auto}#stage:not(.wide){flex-wrap:wrap}#stage:not(.wide) #art{flex-basis:100%;height:41%;border-bottom:1px solid #424442}#stage:not(.wide) .pane{height:59%}#stage:not(.wide):before{background-size:50% 59%;background-position:bottom center}#status{inset:41% 0 0}}
+@media(max-height:510px){main{min-height:295px}header,footer{padding:5px 0;gap:5px}nav{order:0;width:auto}button,nav button{font-size:12px;height:27px;padding:0 5px}.tools label:last-child,.tag b{display:none}.tools{gap:4px}h1{font-size:13px}h1 svg{display:none}input[type=range]{width:45px}.tag{font-size:11px}}
+__WIRECSS__
+@media(max-width:700px) and (orientation:portrait){
+  #stage:not(.wide) .pane{flex:0 0 50%}
+  #stage:not(.wide) #art{flex:0 0 100%}
+}
+</style>
+<body><main>
+<header><h1><svg width="26" height="26" viewBox="0 0 24 24"><path d="m2 6 10-5 10 5v12l-10 5-10-5zm0 0 10 5 10-5M12 11v12M7 3.5l10 5V14"/></svg>__TITLE__</h1>
+<nav id="channel" aria-label="材质通道"><button aria-pressed="true">PBR</button><button>底色</button><button>法线</button><button>粗糙度</button><button>金属度</button><button>AO</button><button>白模</button></nav>
+<div class="tools"><label>灯光<input type="range" min="-165" max="165" value="0" step="5" id="light"></label><label><input type="checkbox" id="normals" checked>法线贴图</label><label><input type="checkbox" id="shadow" checked>投影</label></div></header>
+__WIREBAR__
+<div id="stage"><canvas id="canvas"></canvas>
+<div id="art"><img src="__ART__" id="drawing" alt="__ARTLABEL__"><div class="tag"><b>01</b>__ARTLABEL__</div></div>
+<div class="pane"><div class="tag"><b>02</b>__SOURCELABEL__</div><div class="missing" hidden></div></div>
+<div class="pane"><div class="tag final"><b>03</b>当前模型</div><div class="missing" hidden></div></div>
+<div id="status" role="status">正在载入原始模型和成品…</div></div>
+<footer><div class="angles" id="angles"><button id="spin" aria-pressed="false"><span>自动旋转</span></button></div>
+<div class="links">双模型同步　·　拖动旋转　滚轮缩放　右键平移</div>
+<div class="tools"><button id="showart">收起__ARTLABEL__</button><nav class="zoom"><button id="minus" aria-label="缩小">−</button><output id="zoom">100%</output><button id="plus" aria-label="放大">+</button></nav></div></footer></main>
+<script type="importmap">__IMPORTS__</script>
+__MODELS__
+<script type="module">
+import * as T from 'three'
+import {GLTFLoader} from 'load'
+import {OrbitControls} from 'orbit'
+import {RectAreaLightUniformsLib} from 'rect'
+const $=id=>document.getElementById(id), V=(...args)=>new T.Vector3(...args)
+const status=$('status'), panes=[...document.querySelectorAll('.pane')], tabs=[...$('channel').children]
+// Project the static, evaluated bounds on the optical axis. Fit once for all linked views.
+__WIREJS__
+function fitDepth(camera,box){
+ if(!box||box.isEmpty())return
+ const dir=camera.getWorldDirection(new T.Vector3())
+ const center=box.getCenter(new T.Vector3()).sub(camera.position).dot(dir)
+ const size=box.getSize(new T.Vector3()),r=Math.max(1e-9,size.length()*.5)
+ const half=.5*(Math.abs(dir.x)*size.x+Math.abs(dir.y)*size.y+Math.abs(dir.z)*size.z)
+ const min=center-half,max=center+half
+ const near=Math.max(.00009*r, min>0 ? .78*min : .00016*r)
+ const far=Math.max(near+2*r, max+.15*r)
+ if(!Number.isFinite(far+near))return
+ camera.near=near;camera.far=far;camera.updateProjectionMatrix()
+}
+const depthBounds=new T.Box3()
+const camera=new T.PerspectiveCamera(39,1,.04,18)
+const settings=__PROFILE__, lights=[], available=[]
+const pos3=a=>Array.isArray(a)&&a.length===3&&a.every(Number.isFinite)
+const fallback=[{label:'全景',target:[0,0,0],dir:[-.72,.21,.65],span:2.72},{label:'正面',target:[0,0,0],dir:[0,0,1],span:2.5},{label:'侧面',target:[0,0,0],dir:[-1,0,0],span:2.5},{label:'背面',target:[0,0,0],dir:[0,0,-1],span:2.5}]
+const shots=settings.views||fallback
+if(!Array.isArray(shots)||!shots.length||shots.length>12||!shots.every(s=>typeof s.label==='string'&&pos3(s.target)&&pos3(s.dir)&&Math.hypot(...s.dir)>0&&s.span>0&&isFinite(s.span)&&(!s.art||pos3(s.art)&&s.art[2]>0)))throw Error('请检查机位设置')
+const controls=[], scenes=[], variants=[]
+__TEXINFO__
+const texturePivots=[], modelDigests=__TEXHASH__
+window.textureInspection=(index=1,height)=>textureInspectionRecord(renderer,camera,controls[0]?.target,
+  texturePivots[index],panes[index],modelDigests[index],height)
+let renderer, env, dirty=true, ready=false, aspect, mode=0, hasNormal=false
+__STUDIO__
+async function unpack(index){
+  const nodes=[...document.querySelectorAll('[data-glb="'+index+'"]')]
+  const bytes=new Uint8Array(Number(nodes[0].dataset.size))
+  const stream=new ReadableStream({
+    pull(controller){
+      if(!nodes.length){controller.close();return}
+      const node=nodes.shift(), raw=node.textContent
+      node.remove()
+      if(Uint8Array.fromBase64)controller.enqueue(Uint8Array.fromBase64(raw))
+      else{
+        const str=atob(raw), chunk=new Uint8Array(str.length)
+        for(let j=0;j<chunk.length;j++)chunk[j]=str.charCodeAt(j)
+        controller.enqueue(chunk)
+      }
+    }
+  }).pipeThrough(new DecompressionStream('gzip'))
+  const reader=stream.getReader()
+  let offset=0
+  for(;;){
+    const {value,done}=await reader.read()
+    if(done)break
+    bytes.set(value,offset);offset+=value.length
+  }
+  if(offset!==bytes.length)throw Error('Invalid GLB size')
+  return bytes.buffer
+}
+function studio(){
+  const scene=new T.Scene()
+  scene.environment=env;scene.environmentIntensity=.355
+  const lamp=new T.RectAreaLight(0xfff3e2,4.1,1.55,2.35), a=-32*Math.PI/180
+  lamp.position.set(Math.sin(a)*3.2,1.83,Math.cos(a)*3.2);lamp.lookAt(0,0,0)
+  const rim=new T.RectAreaLight(0xd6e5ff,2.35,1.12,2.8)
+  rim.position.set(1.45,2.62,-2.9);rim.lookAt(0,0,0)
+  const key=new T.DirectionalLight(0xfff7ef,1.24)
+  key.position.set(-3.4,2.4,2.35);key.castShadow=true
+  const shadow=key.shadow
+  shadow.mapSize.set(3072,3072)
+  Object.assign(shadow.camera,{left:-1.6,right:1.6,top:1.6,bottom:-1.6,near:.1,far:9})
+  shadow.camera.updateProjectionMatrix()
+  shadow.radius=5.5;shadow.normalBias=.0016;shadow.bias=-.00012
+  // Only the camera moves, so the two shadow maps can stay cached.
+  shadow.autoUpdate=false;shadow.needsUpdate=true
+  lights.push({key,lamp,initial:key.position.clone(),fill:lamp.position.clone()})
+  scene.add(lamp,rim,key)
+  return scene
+}
+function materials(m){
+  const common={side:m.side,toneMapped:false,transparent:m.transparent,opacity:m.opacity,alphaTest:m.alphaTest}
+  const color=new T.MeshBasicMaterial({...common,map:m.map,color:m.color,vertexColors:m.vertexColors})
+  const normal=new T.MeshBasicMaterial({...common,map:m.normalMap||null})
+  // Non-color data must bypass the final linear-to-sRGB conversion.
+  normal.onBeforeCompile=shader=>{
+    shader.fragmentShader=shader.fragmentShader.replace('#include <colorspace_fragment>','')
+  }
+  if(!m.normalMap)normal.color.setRGB(.5,.5,1)
+  else hasNormal=true
+  for(const key of ['map','normalMap','roughnessMap','metalnessMap','aoMap']){
+    if(m[key])m[key].anisotropy=Math.min(16,renderer.capabilities.getMaxAnisotropy())
+  }
+  function scalar(map,factor,component){
+    const output=new T.MeshBasicMaterial({...common,map:map||null})
+    const n=Number(factor??1).toFixed(7)
+    const code=component==='r'?'mix(1.0,gl_FragColor.r,'+n+')':'gl_FragColor.'+component+'*'+n
+    output.customProgramCacheKey=()=>'mill-'+code
+    output.onBeforeCompile=s=>{
+      s.fragmentShader=s.fragmentShader.replace('#include <colorspace_fragment>','gl_FragColor.rgb=vec3('+code+');')
+    }
+    return output
+  }
+  const white=new T.MeshStandardMaterial({color:0x999c9f,metalness:0,roughness:.62,side:m.side})
+  return {mats:[m,color,normal,scalar(m.roughnessMap,m.roughness,'g'),scalar(m.metalnessMap,m.metalness,'b'),scalar(m.aoMap,m.aoMapIntensity,'r'),white],map:m.normalMap}
+}
+let chosen=0,zoomBase=1
+async function load(i){
+  status.textContent=i?'正在加载当前模型　2 / 2':'正在加载 __SOURCELABEL__　1 / 2'
+  const data=await unpack(i)
+  const manager=new T.LoadingManager()
+  manager.setURLModifier(url=>{
+    if(!/^(blob:|data:)/i.test(url))throw Error('External resources disabled')
+    return url
+  })
+  let failed=false
+  manager.onError=()=>{failed=true}
+  const gltf=await new GLTFLoader(manager).parseAsync(data,'')
+  const model=gltf.scene
+  await wire.bind(i,gltf,panes[i])
+  if(failed)throw Error('Embedded texture could not be decoded')
+  const scene=studio(), pivot=new T.Group()
+  pivot.rotation.y=(i?0:Number(settings.cloudYaw||0))*Math.PI/180
+  pivot.add(model)
+  const box=new T.Box3().setFromObject(pivot,true),size=box.getSize(V())
+  const scale=2/(settings.fit==='height'?size.y:Math.max(size.x,size.y,size.z))
+  if(!isFinite(scale)||scale<=0) throw Error('模型尺寸无效')
+  pivot.scale.setScalar(scale)
+  pivot.position.copy(box.getCenter(V())).multiplyScalar(-scale)
+  const offset=i?settings.currentOffset:settings.cloudOffset
+  if(pos3(offset))pivot.position.add(V(...offset))
+  scene.add(pivot)
+  texturePivots[i]=pivot
+  depthBounds.union(new T.Box3().setFromObject(pivot,true))
+  let counts=[0,0,0,0,0,0,0],total=0
+  const cache=new Map()
+  model.traverse(o=>{
+    if(!o.isMesh)return
+    o.castShadow=o.receiveShadow=true
+    if(!o.geometry.attributes.normal)o.geometry.computeVertexNormals()
+    const m=o.material;total++
+    for(const [j,v] of [true,true,m.normalMap,m.roughnessMap||Number.isFinite(m.roughness),m.metalnessMap||Number.isFinite(m.metalness),m.aoMap,true].entries())if(v)counts[j]++
+    if(!cache.has(m))cache.set(m,materials(m))
+    variants.push({mesh:o,...cache.get(m)})
+  })
+  available.push({counts,total,pivot});scenes.push(scene)
+}
+function channel(next){
+  mode=next
+  if(wire.active)next=0
+  tabs.forEach((button,i)=>button.setAttribute('aria-pressed',!wire.active&&i===next))
+  $('normals').disabled=next!==0||!hasNormal||(wire.active&&!wire.paint)
+  for(const {mesh,mats,map} of variants){
+    const old=mats[0], normal=$('normals').checked?map:null
+    if(old.normalMap!==normal){old.normalMap=normal;old.needsUpdate=true}
+    mesh.material=mats[next]
+  }
+  for(const v of wire.views)wire.render(v)
+  for(const [i,r] of available.entries()){
+   const note=panes[i].querySelector('.missing')
+   note.hidden=r.counts[next]===r.total
+   const what=next===5?'AO':next===2?'法线贴图':'通道'
+   note.textContent=r.counts[next]?'部分材质没有'+what:'未提供'+what
+   r.pivot.visible=r.counts[next]>0
+  }
+  $('light').disabled=$('shadow').disabled=![0,6].includes(next)
+  dirty=true
+}
+function rotate(on){
+  controls[0].autoRotate=on
+  $('spin').setAttribute('aria-pressed',on)
+  $('spin').querySelector('span').textContent=on?'暂停旋转':'自动旋转'
+}
+function zoom(factor){
+  const c=controls[0], d=T.MathUtils.clamp(c.getDistance()*factor,c.minDistance,c.maxDistance)
+  camera.position.sub(c.target).setLength(d).add(c.target)
+  c.update(0);dirty=true
+}
+
+function artwork(){
+ const image=$('drawing'),art=$('art'), crop=shots[chosen].art
+ if(!crop||art.hidden){image.style.cssText='';return}
+ const [x,y,f]=crop,w=art.clientWidth,h=art.clientHeight
+ const ratio=(image.naturalWidth||1)/(image.naturalHeight||1)
+ const H=Math.min(w/ratio,h)/f,W=H*ratio
+ image.style.cssText='width:'+W+'px;height:'+H+'px;left:'+(w/2-x*W)+'px;top:'+(h/2-y*H)+'px'
+}
+function shot(index){
+ rotate(false);chosen=index
+ const preset=shots[index],c=controls[0]
+ c.target.copy(V(...preset.target))
+ const d=Number(preset.d)||3.5
+ const frame=Math.min(1,aspect/(preset.aspect||.89))
+ camera.fov=2*Math.atan(preset.span/(2*d*frame))*180/Math.PI
+ zoomBase=d
+ camera.position.copy(V(...preset.dir).setLength(d).add(c.target))
+ camera.updateProjectionMatrix()
+ c.update(0)
+ document.querySelectorAll('button[data-view]').forEach((b,i)=>b.setAttribute('aria-pressed',i===index))
+ artwork();dirty=true
+}
+function resize(){
+ const w=$('stage').clientWidth,h=$('stage').clientHeight
+ if(!w||!h)return
+ renderer.setSize(w,h,false)
+ aspect=panes[0].clientWidth/Math.max(1,panes[0].clientHeight)
+ camera.aspect=aspect
+ const preset=shots[chosen]
+ camera.fov=2*Math.atan(preset.span/(2*(preset.d||3.5)*Math.min(1,aspect/(preset.aspect||.89))))*180/Math.PI
+ camera.updateProjectionMatrix()
+ for(const c of controls)c.maxDistance=Math.max(14,zoomBase*4)
+ artwork();dirty=true
+}
+function relight(){
+ const angle=Number($('light').value)*Math.PI/180
+ for(const {key,lamp,initial,fill} of lights){
+  key.position.copy(initial).applyAxisAngle(V(0,1,0),angle)
+  lamp.position.copy(fill).applyAxisAngle(V(0,1,0),angle);lamp.lookAt(0,0,0)
+  key.shadow.needsUpdate=true
+ }
+ for(const {mesh} of variants)mesh.receiveShadow=$('shadow').checked
+ dirty=true
+}
+let last=0
+function draw(time){
+  const dt=Math.max(0,Math.min(.1,(time-last)*.001));last=time
+  if(!ready)return
+  const c=controls[0]
+  if(c.autoRotate&& !document.hidden)c.update(dt)
+  if(!dirty)return
+  fitDepth(camera,depthBounds)
+  document.body.dataset.clip=[camera.near,camera.far].map(x=>x.toFixed(6)).join(',')
+  renderer.setScissorTest(false);renderer.clear();renderer.setScissorTest(true)
+  for(let i=0;i<2;i++){
+    const {offsetLeft:x,offsetTop:y,clientWidth:w,clientHeight:h}=panes[i]
+    const bottom=$('stage').clientHeight-y-h
+    renderer.setViewport(x,bottom,w,h)
+    renderer.setScissor(x,bottom,w,h)
+    renderer.render(scenes[i],camera)
+  }
+  $('zoom').textContent=Math.round(100*zoomBase/c.getDistance())+'%'
+  dirty=false
+  document.body.dataset.frame=String((+document.body.dataset.frame||0)+1)
+  status.hidden=true
+}
+async function start(){
+  renderer=new T.WebGLRenderer({canvas:$('canvas'),antialias:true,alpha:true,powerPreference:'high-performance'})
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2))
+  renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.66
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap
+  RectAreaLightUniformsLib.init()
+  env=softboxes()
+  await load(0);await load(1)
+  status.textContent='正在准备同步视图…'
+  // Each pane supplies its own cursor coordinates for dolly-to-cursor.
+  for(const pane of panes){
+    const c=new OrbitControls(camera,pane)
+    if(controls.length)c.target=controls[0].target
+    c.minDistance=.026;c.zoomToCursor=true;c.autoRotateSpeed=1.25
+    c.addEventListener('change',()=>{dirty=true})
+    c.addEventListener('start',()=>rotate(false))
+    pane.ondblclick=()=>shot(chosen)
+    controls.push(c)
+  }
+  $('spin').onclick=()=>rotate(!controls[0].autoRotate)
+  for(const [i,s] of shots.entries()){
+   const button=document.createElement('button');button.dataset.view=i;button.textContent=s.label;button.onclick=()=>shot(i);$('angles').append(button)
+  }
+  $('light').oninput=relight;$('shadow').onchange=relight
+  $('drawing').onload=artwork
+  $('showart').onclick=()=>{
+    $('art').hidden=!$('art').hidden
+    $('stage').classList.toggle('wide',$('art').hidden)
+    $('showart').textContent=($('art').hidden?'展开':'收起')+'__ARTLABEL__'
+    resize()
+  }
+  $('plus').onclick=()=>zoom(.8)
+  $('minus').onclick=()=>zoom(1.25)
+  $('normals').onchange=()=>channel(mode)
+  tabs.forEach((button,i)=>button.onclick=()=>channel(i))
+  tabs[2].disabled=!hasNormal
+  channel(0);wire.mount(()=>channel(mode));resize();shot(0)
+  new ResizeObserver(resize).observe($('stage'))
+  renderer.setScissorTest(true)
+  ready=true;draw(performance.now())
+  renderer.setAnimationLoop(draw)
+  $('canvas').addEventListener('webglcontextlost',()=>{
+    ready=false;status.hidden=false;status.textContent='图形内存不足，请关闭其他三维页面后刷新。'
+  })
+}
+start().catch(error=>{
+  console.error(error)
+  status.hidden=false;status.textContent='三维模型载入失败，请使用支持 WebGL 2 的新版桌面浏览器打开。'
+})
+</script>
+<!-- Three.js
+__LICENSE__
+-->
+</body></html>

@@ -1,0 +1,9 @@
+<div id="wireBar" data-wire="v1">
+ <button type="button" id="wireToggle" title="切换布线 (W)" aria-keyshortcuts="W" aria-controls="wireTools" aria-pressed="false" disabled>布线</button>
+ <span id="wireHint">按 W 查看布线，保留当前视角</span>
+ <div id="wireTools" hidden>
+  <div role="group" aria-label="网格来源"><button data-edge="source" aria-pressed="true">源布线</button><button data-edge="glb" aria-pressed="false">GLB 三角面</button></div>
+  <div role="group" aria-label="布线底图"><button data-base="clay" aria-pressed="true">白模</button><button data-base="pbr" aria-pressed="false">材质</button></div>
+  <label>线宽<input id="wireWidth" type="range" min="0.4" max="2.4" step="0.1" value="1"><output id="wireRead">1.0 px</output></label>
+ </div>
+</div>

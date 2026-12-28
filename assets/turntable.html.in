@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>三维材质图鉴 · 同步对照</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--gold:#f4cc95;--text:#f2f1ec;--mute:#b4b4ae;--line:#3b3c39}
+body{margin:0;background:#161716;color:var(--text);font:14px/1.5 system-ui,"Microsoft YaHei UI",sans-serif}
+main{margin:auto;max-width:2400px;padding:0 clamp(14px,2.2vw,48px);height:100vh;height:100dvh;min-height:390px;display:flex;flex-direction:column}
+header,footer,h1,nav,button,a,label,.row,.tag{display:flex;align-items:center;gap:9px}
+header,footer{justify-content:space-between;gap:14px;padding:17px 0}
+h1{font-size:19px;letter-spacing:.08em;margin:0;white-space:nowrap;font-weight:600;gap:12px}
+svg{fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;width:18px;height:18px}
+h1 svg{color:var(--gold);width:29px;height:29px;stroke-width:1.4}
+nav,.zoom{padding:3px;border:1px solid var(--line);border-radius:9px;background:#20211f;gap:3px}
+button,a,label{font:inherit;white-space:nowrap;height:35px;justify-content:center;background:none;cursor:pointer;color:#d2d3ce;padding:0 14px;border:0;border-radius:6px;text-decoration:none;touch-action:manipulation}
+button:hover,a:hover,label:hover{background:#363733;color:white}
+button[aria-pressed=true]{color:#292019;background:var(--gold);font-weight:600}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+label{padding:0 7px}
+label:has(:disabled){opacity:.43;cursor:default}
+input{appearance:none;display:block;position:relative;width:31px;height:18px;margin:0;border-radius:12px;background:#60605c;cursor:inherit}
+input:after{content:"";position:absolute;width:12px;height:12px;top:3px;left:3px;background:#eaeae7;border-radius:50%}
+input:checked{background:var(--gold)}input:checked:after{left:16px;background:#302820}
+a{border-left:1px solid var(--line);border-radius:0;padding-right:6px;font-size:13px;color:var(--mute)}
+#stage{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--line);border-radius:14px;flex:1;min-height:0;display:flex}
+.pane{position:relative;flex:1;min-height:0;min-width:0;cursor:grab;user-select:none;touch-action:none}
+.pane:active{cursor:grabbing}
+.pane:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 45%,#4b4b47 0%,#333432 49%,#202121 95%)}
+.pane+.pane:after{content:"";position:absolute;left:0;top:0;height:100%;width:1px;background:#ffffff29}
+.tag{position:absolute;top:18px;left:18px;border:1px solid #ffffff17;background:#191a19db;border-radius:6px;padding:6px 11px;font-size:13px;pointer-events:none}
+.tag b{font:600 12px Consolas,monospace;color:#b4b5ae;padding-right:9px;border-right:1px solid #ffffff3b}
+.pane+.pane .tag b{color:var(--gold)}
+canvas{display:block;width:100%;height:100%;position:absolute;inset:0;z-index:-1;pointer-events:none}
+#status{position:absolute;inset:0;display:grid;place-items:center;background:#222320f5;color:var(--gold);padding:20px;text-align:center}
+footer{color:var(--mute);font-size:13px}
+footer button{border:1px solid var(--line);height:39px;border-radius:8px}
+.zoom button{border:0;height:31px;padding:0;width:32px;font-size:20px}
+output{text-align:center;min-width:48px;font:14px Consolas,monospace;color:var(--text)}
+#spin{min-width:116px;color:var(--gold);border-color:#8b7659}
+#spin[aria-pressed=true]{color:#262019}
+.hint{display:flex;align-items:center;gap:12px}
+.touch{display:none}
+@media(max-width:960px){
+  h1{font-size:17px}header,footer{gap:8px}button,a{padding:0 10px}.hint{font-size:12px;gap:6px}
+  .hint span{display:none}.row{gap:6px}
+}
+@media(max-width:790px){
+  header{flex-wrap:wrap;padding:10px 0}
+  nav{order:3;width:100%}nav button{flex:1;font-size:13px;height:30px}
+  header .row{font-size:12px}h1{font-size:16px;gap:7px}h1 svg{width:23px}
+  .tag{left:10px;top:10px;font-size:12px;padding:4px 8px}footer{padding:10px 0;flex-wrap:wrap}
+  .hint{width:100%;order:3;justify-content:center;font-size:11px}
+  .zoom button{width:25px}output{min-width:39px;font-size:12px}
+}
+@media(max-width:620px) and (orientation:portrait){
+  #stage{flex-direction:column}.pane+.pane:after{width:100%;height:1px}
+}
+@media(max-width:440px){
+  main{padding:0 9px}header,footer{gap:5px}h1{letter-spacing:0;font-size:15px}
+  label,a{padding:0 3px;gap:4px;font-size:12px}a{padding-left:7px}
+  footer button{padding:0 8px;font-size:12px;gap:4px}#spin{min-width:92px}
+  .row{gap:4px}.tag{top:7px;left:7px;font-size:11px;gap:6px}.tag b{padding-right:6px}
+}
+@media(max-width:355px){
+  h1 svg,#reset svg{display:none}nav button{padding:0 4px}input{width:26px}input:checked:after{left:11px}
+}
+@media(pointer:coarse){.touch{display:flex}.mouse{display:none}}
+@media(max-height:510px) and (orientation:landscape){
+  main{min-height:280px;padding:0 8px}header,footer{padding:5px 0}
+  nav{order:0;width:auto}nav button{padding:0 6px}a,h1 svg,.hint{display:none}
+}
+__WIRECSS__
+</style>
+</head>
+<body>
+<main>
+<header>
+ <h1><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg>三维材质图鉴</h1>
+ <nav id="channel" aria-label="材质通道">
+  <button aria-pressed="true">完整材质</button><button aria-pressed="false">固有色</button><button aria-pressed="false">切线法线</button>
+ </nav>
+ <div class="row"><label title="在完整材质中开关法线贴图"><input type="checkbox" role="switch" checked id="normals">法线贴图</label>__STILL__</div>
+</header>
+__WIREBAR__
+<div id="stage">
+ <canvas id="canvas" aria-label="两个版本的三维模型"></canvas>
+ <div class="pane"><div class="tag"><b>A</b>调整前</div></div>
+ <div class="pane"><div class="tag"><b>B</b>调整后</div></div>
+ <div id="status" role="status">正在读取本地模型…</div>
+</div>
+<footer>
+ <div class="row">
+  <button id="spin" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12H1v-5M2 12a10 6 0 1 1 3 4.3"/><circle cx="12" cy="12" r="1.5"/></svg><span>自动旋转</span></button>
+  <button id="reset" title="恢复初始视角"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V3m0 5h5m-5 0a9 9 0 1 1 .7 9"/></svg>复位</button>
+ </div>
+ <div class="hint mouse"><span>左右同步　 ·</span>拖动旋转　滚轮缩放　右键平移</div>
+ <div class="hint touch">同步视角　·　单指旋转　双指缩放或平移</div>
+ <div class="row zoom"><button id="minus" aria-label="缩小">−</button><output id="zoom">100%</output><button id="plus" aria-label="放大">+</button></div>
+</footer>
+</main>
+<script type="importmap">__IMPORTS__</script>
+__MODELS__
+<script type="module">
+import * as T from 'three'
+import {GLTFLoader} from 'load'
+import {OrbitControls} from 'orbit'
+import {RectAreaLightUniformsLib} from 'rect'
+const $=id=>document.getElementById(id), V=(...args)=>new T.Vector3(...args)
+const status=$('status'), panes=[...document.querySelectorAll('.pane')], tabs=[...$('channel').children]
+// Project the static, evaluated bounds on the optical axis. Fit once for all linked views.
+__WIREJS__
+function fitDepth(camera,box){
+ if(!box||box.isEmpty())return
+ const dir=camera.getWorldDirection(new T.Vector3())
+ const center=box.getCenter(new T.Vector3()).sub(camera.position).dot(dir)
+ const size=box.getSize(new T.Vector3()),r=Math.max(1e-9,size.length()*.5)
+ const half=.5*(Math.abs(dir.x)*size.x+Math.abs(dir.y)*size.y+Math.abs(dir.z)*size.z)
+ const min=center-half,max=center+half
+ const near=Math.max(.00009*r, min>0 ? .78*min : .00016*r)
+ const far=Math.max(near+2*r, max+.15*r)
+ if(!Number.isFinite(far+near))return
+ camera.near=near;camera.far=far;camera.updateProjectionMatrix()
+}
+const depthBounds=new T.Box3()
+const camera=new T.PerspectiveCamera(21,1,.04,16)
+const controls=[], scenes=[], variants=[]
+__TEXINFO__
+const texturePivots=[], modelDigests=__TEXHASH__
+window.textureInspection=(index=1,height)=>textureInspectionRecord(renderer,camera,controls[0]?.target,
+  texturePivots[index],panes[index],modelDigests[index],height)
+let renderer, env, dirty=true, ready=false, fitDistance, aspect, mode=0, hasNormal=false
+__STUDIO__
+async function unpack(index){
+  const nodes=[...document.querySelectorAll('[data-glb="'+index+'"]')]
+  const bytes=new Uint8Array(Number(nodes[0].dataset.size))
+  const stream=new ReadableStream({
+    pull(controller){
+      if(!nodes.length){controller.close();return}
+      const node=nodes.shift(), raw=node.textContent
+      node.remove()
+      if(Uint8Array.fromBase64)controller.enqueue(Uint8Array.fromBase64(raw))
+      else{
+        const str=atob(raw), chunk=new Uint8Array(str.length)
+        for(let j=0;j<chunk.length;j++)chunk[j]=str.charCodeAt(j)
+        controller.enqueue(chunk)
+      }
+    }
+  }).pipeThrough(new DecompressionStream('gzip'))
+  const reader=stream.getReader()
+  let offset=0
+  for(;;){
+    const {value,done}=await reader.read()
+    if(done)break
+    bytes.set(value,offset);offset+=value.length
+  }
+  if(offset!==bytes.length)throw Error('Invalid GLB size')
+  return bytes.buffer
+}
+function studio(){
+  const scene=new T.Scene()
+  scene.environment=env;scene.environmentIntensity=.32
+  const lamp=new T.RectAreaLight(0xfff3e2,3.3,1.55,2.35), a=-32*Math.PI/180
+  lamp.position.set(Math.sin(a)*3.2,1.83,Math.cos(a)*3.2);lamp.lookAt(0,0,0)
+  const rim=new T.RectAreaLight(0xd6e5ff,7,1.12,2.8)
+  rim.position.set(2,2,-2);rim.lookAt(0,0,0)
+  const key=new T.DirectionalLight(0xfff7ef,1.85)
+  key.position.set(-3.4,3.6,-.65);key.castShadow=true
+  const shadow=key.shadow
+  shadow.mapSize.set(2048,2048)
+  Object.assign(shadow.camera,{left:-1.6,right:1.6,top:1.6,bottom:-1.6,near:.1,far:9})
+  shadow.camera.updateProjectionMatrix()
+  shadow.normalBias=.0016;shadow.bias=-.00012
+  // Only the camera moves, so the two shadow maps can stay cached.
+  shadow.autoUpdate=false;shadow.needsUpdate=true
+  scene.add(lamp,rim,key)
+  return scene
+}
+function materials(m){
+  const common={side:m.side,toneMapped:false,transparent:m.transparent,opacity:m.opacity,alphaTest:m.alphaTest}
+  const color=new T.MeshBasicMaterial({...common,map:m.map,color:m.color,vertexColors:m.vertexColors})
+  const normal=new T.MeshBasicMaterial({...common,map:m.normalMap||null})
+  // Non-color data must bypass the final linear-to-sRGB conversion.
+  normal.onBeforeCompile=shader=>{
+    shader.fragmentShader=shader.fragmentShader.replace('#include <colorspace_fragment>','')
+  }
+  if(!m.normalMap)normal.color.setRGB(.5,.5,1)
+  else hasNormal=true
+  for(const key of ['map','normalMap','roughnessMap','metalnessMap','aoMap']){
+    if(m[key])m[key].anisotropy=Math.min(16,renderer.capabilities.getMaxAnisotropy())
+  }
+  return {mats:[m,color,normal],map:m.normalMap}
+}
+let widest=0, tallest=0
+async function load(i){
+  status.textContent='正在载入'+(i?'调整后':'调整前')+'的模型　'+(i+1)+' / 2'
+  const data=await unpack(i)
+  const manager=new T.LoadingManager()
+  manager.setURLModifier(url=>{
+    if(!/^(blob:|data:)/i.test(url))throw Error('External resources disabled')
+    return url
+  })
+  let failed=false
+  manager.onError=()=>{failed=true}
+  const gltf=await new GLTFLoader(manager).parseAsync(data,'')
+  const model=gltf.scene
+  await wire.bind(i,gltf,panes[i])
+  if(failed)throw Error('Embedded texture could not be decoded')
+  const box=new T.Box3().setFromObject(model,true), size=box.getSize(V())
+  const scale=2/Math.max(size.x,size.y,size.z)
+  if(!Number.isFinite(scale))throw Error('Empty model')
+  widest=Math.max(widest,scale*Math.hypot(size.x,size.z))
+  tallest=Math.max(tallest,scale*size.y)
+  const scene=studio(), pivot=new T.Group()
+  model.position.sub(box.getCenter(V()))
+  pivot.add(model);pivot.scale.setScalar(scale);scene.add(pivot)
+  texturePivots[i]=pivot.children[0]
+  depthBounds.union(new T.Box3().setFromObject(pivot,true))
+  const cache=new Map()
+  model.traverse(o=>{
+    if(!o.isMesh)return
+    o.castShadow=o.receiveShadow=true
+    if(!o.geometry.attributes.normal)o.geometry.computeVertexNormals()
+    const m=o.material
+    if(!cache.has(m))cache.set(m,materials(m))
+    variants.push({mesh:o,...cache.get(m)})
+  })
+  scenes.push(scene)
+}
+function channel(next){
+  mode=next
+  if(wire.active)next=0
+  tabs.forEach((button,i)=>button.setAttribute('aria-pressed',!wire.active&&i===next))
+  $('normals').disabled=next!==0||!hasNormal||(wire.active&&!wire.paint)
+  for(const {mesh,mats,map} of variants){
+    const old=mats[0], normal=$('normals').checked?map:null
+    if(old.normalMap!==normal){old.normalMap=normal;old.needsUpdate=true}
+    mesh.material=mats[next]
+  }
+  for(const v of wire.views)wire.render(v)
+  dirty=true
+}
+function rotate(on){
+  controls[0].autoRotate=on
+  $('spin').setAttribute('aria-pressed',on)
+  $('spin').querySelector('span').textContent=on?'暂停旋转':'自动旋转'
+}
+function zoom(factor){
+  const c=controls[0], d=T.MathUtils.clamp(c.getDistance()*factor,c.minDistance,c.maxDistance)
+  camera.position.sub(c.target).setLength(d).add(c.target)
+  c.update(0);dirty=true
+}
+function reset(){
+  rotate(false)
+  controls[0].target.set(0,0,0)
+  camera.position.set(-.727,.131,.62).setLength(fitDistance)
+  controls[0].update();dirty=true
+}
+function resize(){
+  const w=$('stage').clientWidth,h=$('stage').clientHeight
+  if(!w||!h)return
+  renderer.setSize(w,h,false)
+  aspect=panes[0].clientWidth/Math.max(1,panes[0].clientHeight)
+  camera.aspect=aspect;camera.updateProjectionMatrix()
+  const old=fitDistance
+  fitDistance=3.075*Math.max(tallest,widest/aspect)
+  for(const c of controls)c.maxDistance=fitDistance*3
+  if(old)zoom(fitDistance/old)
+  dirty=true
+}
+let last=0
+function draw(time){
+  const dt=Math.max(0,Math.min(.1,(time-last)*.001));last=time
+  if(!ready)return
+  const c=controls[0]
+  if(c.autoRotate&& !document.hidden)c.update(dt)
+  if(!dirty)return
+  fitDepth(camera,depthBounds)
+  for(let i=0;i<2;i++){
+    const {offsetLeft:x,offsetTop:y,clientWidth:w,clientHeight:h}=panes[i]
+    const bottom=$('stage').clientHeight-y-h
+    renderer.setViewport(x,bottom,w,h)
+    renderer.setScissor(x,bottom,w,h)
+    renderer.render(scenes[i],camera)
+  }
+  $('zoom').textContent=Math.round(100*fitDistance/c.getDistance())+'%'
+  dirty=false
+  document.body.dataset.frame=String((+document.body.dataset.frame||0)+1)
+  status.hidden=true
+}
+async function start(){
+  renderer=new T.WebGLRenderer({canvas:$('canvas'),antialias:true,alpha:true,powerPreference:'high-performance'})
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2))
+  renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.66
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap
+  RectAreaLightUniformsLib.init()
+  env=softboxes()
+  await load(0);await load(1)
+  status.textContent='正在准备同步视图…'
+  // Each pane supplies its own cursor coordinates for dolly-to-cursor.
+  for(const pane of panes){
+    const c=new OrbitControls(camera,pane)
+    if(controls.length)c.target=controls[0].target
+    c.minDistance=.2;c.zoomToCursor=true;c.autoRotateSpeed=1.25
+    c.addEventListener('change',()=>{dirty=true})
+    c.addEventListener('start',()=>rotate(false))
+    pane.ondblclick=reset
+    controls.push(c)
+  }
+  $('spin').onclick=()=>rotate(!controls[0].autoRotate)
+  $('reset').onclick=reset
+  $('plus').onclick=()=>zoom(.8)
+  $('minus').onclick=()=>zoom(1.25)
+  $('normals').onchange=()=>channel(mode)
+  tabs.forEach((button,i)=>button.onclick=()=>channel(i))
+  tabs[2].disabled=!hasNormal
+  channel(0);wire.mount(()=>channel(mode));resize();reset()
+  new ResizeObserver(resize).observe($('stage'))
+  renderer.setScissorTest(true)
+  ready=true;draw(performance.now())
+  renderer.setAnimationLoop(draw)
+  $('canvas').addEventListener('webglcontextlost',()=>{
+    ready=false;status.hidden=false;status.textContent='图形内存不足，请关闭其他三维页面后刷新。'
+  })
+}
+start().catch(error=>{
+  console.error(error)
+  status.hidden=false;status.textContent='三维模型载入失败，请使用支持 WebGL 2 的新版桌面浏览器打开。'
+})
+</script>
+<!-- Three.js
+__LICENSE__
+-->
+</body></html>
